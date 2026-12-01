@@ -1,0 +1,30 @@
+---
+title: "Research Introduction"
+bibliography: references.bib
+---
+## Project Scope
+
+- **Industry** — NAICS 5416, Management, Scientific, and Technical Consulting Services
+- **Career pathway** — Early-career Business Analyst roles in consulting
+- **Target users** — Graduate students preparing to apply for consulting analytics roles
+- **Primary focus** — Skill and career readiness
+
+## Product Question
+
+Which skills are most frequently requested in early-career Business Analyst postings within NAICS 5416, and which skill gaps should graduate students address first when preparing to apply?
+
+## Research Rationale
+
+Consulting business analysts use data to investigate business problems and communicate recommendations to clients. Graduate students can use this project to identify which skills to build next and which coursework, internships, or portfolio projects to highlight when applying.
+
+## Brief Literature Review
+
+The U.S. Bureau of Labor Statistics describes management analysts as professionals who recommend ways to improve organizational efficiency. This supports including business problem-solving in the student skill assessment [@bls_management_analysts].
+
+O*NET lists Power BI and Tableau among the software examples for management analysts. These examples help define a business intelligence and visualization category for coding skills in job postings [@onet_management_analysts].
+
+NACE identifies communication, critical thinking, and technology as career readiness competencies. These categories help structure the student self-assessment [@nace_career_readiness].
+
+## Planned Data and Expected Analysis
+
+We plan to use MET Career Compass fields for industry code, job title, skills or job description, and experience requirements, subject to availability. We will measure how often each skill appears in the filtered postings and compare those results with a student skill profile to identify learning priorities.
