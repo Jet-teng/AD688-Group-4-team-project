@@ -20,6 +20,8 @@ indicates a higher priority for skill development in this case study.
 | Microsoft Excel | 1 of 3 | 3 | 0.0 |
 | Communication | 1 of 3 | 3 | 0.0 |
 
+![Skill development priorities based on three job postings with usable skill data and one student's self-ratings. Higher scores indicate higher learning priority.](figures/skill_priorities.png)
+
 ## Sensitivity Check
 
 We removed one posting at a time and recalculated the priority scores
