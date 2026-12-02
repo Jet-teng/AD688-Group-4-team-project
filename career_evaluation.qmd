@@ -1,0 +1,59 @@
+---
+title: "Career Readiness Scorecard"
+---
+
+## Scoring Method
+
+The priority score multiplies the share of postings mentioning a skill
+by the student's normalized skill gap. The formula is
+`posting share × (3 − self-rating) ÷ 3 × 100`, where posting share is
+calculated from the exact counts before rounding. A higher score
+indicates a higher priority for skill development in this case study.
+
+## Results
+
+| Skill | Postings mentioning the skill | Self-rating (0–3) | Priority score (0–100) |
+|---|---:|---:|---:|
+| Project Management | 2 of 3 | 2 | 22.2 |
+| Tableau | 1 of 3 | 1 | 22.2 |
+| Power BI | 1 of 3 | 2 | 11.1 |
+| Microsoft Excel | 1 of 3 | 3 | 0.0 |
+| Communication | 1 of 3 | 3 | 0.0 |
+
+![Skill development priorities based on three job postings with usable skill data and one student's self-ratings. Higher scores indicate higher learning priority.](figures/skill_priorities.png)
+
+## Sensitivity Check
+
+We removed one posting at a time and recalculated the priority scores
+using the two remaining postings and the same student self-ratings.
+
+| Scenario | Project Management | Tableau | Power BI |
+|---|---:|---:|---:|
+| All three postings | 22.2 | 22.2 | 11.1 |
+| Exclude the Sia posting | 16.7 | 0.0 | 0.0 |
+| Exclude the Capco posting | 33.3 | 33.3 | 16.7 |
+| Exclude the Cathexis posting | 16.7 | 33.3 | 16.7 |
+
+Project management retained a positive priority score in every scenario.
+Tableau's score dropped to zero when we removed the only posting that
+mentioned it. For this student, project management is the more consistent
+learning priority across the scenarios. A larger sample would help
+assess Tableau's priority.
+
+## Recommended Actions
+
+1. **Project Management.** Create a milestone and risk tracker for a team
+   project. Record deadlines, owners, and how you handled one change.
+2. **Tableau.** Recreate one view from the Microbrewery dashboard in
+   Tableau and practice explaining the main finding without guidance.
+3. **Power BI.** Improve the existing dashboard by documenting how one
+   KPI is calculated and why it matters for an operating decision.
+
+Excel and communication are strengths in the self-assessment. Prepare
+one concrete example of each to discuss in an interview.
+
+## Limitations
+
+This scorecard uses three postings with usable skill information and
+one student's self-ratings. A single posting changes a skill's observed
+share by about 33 percentage points, so the ranking is illustrative.

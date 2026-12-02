@@ -1,0 +1,35 @@
+---
+title: "Skill Gap Analysis"
+---
+
+## Job Posting Sample
+
+We analyzed 2,401 cleaned MET Career Compass postings in NAICS 5416. To identify early-career Business Analyst roles, we selected postings with “Business Analyst” in the title and excluded titles containing Senior, Lead, Staff, or Managing. We kept postings with a reported or text-extracted minimum experience requirement of 0–2 years and excluded imputed experience values.
+
+Five postings met these preliminary criteria. Two lacked usable skill information, so we calculated skill frequencies using the three postings with usable data. The interpretation of recorded zero-year values still needs confirmation.
+
+## Preliminary Skill Benchmark
+
+| Skill | Postings mentioning the skill | Share of postings with usable skill information |
+|---|---:|---:|
+| Project Management | 2 | 66.7% |
+| Microsoft Excel | 1 | 33.3% |
+| Power BI | 1 | 33.3% |
+| Tableau | 1 | 33.3% |
+| Communication | 1 | 33.3% |
+
+The table shows the five skills selected for the student assessment. A posting can mention several skills. The sample provides an illustrative benchmark for the scorecard, and each posting changes a skill's observed share by about 33 percentage points.
+
+## Student Skill Assessment
+
+This case study uses one graduate student's self-assessment. On the 0–3 scale, **0** means no experience, **1** means able to complete tasks with guidance, **2** means able to complete tasks independently, and **3** means able to work independently and explain the results and trade-offs.
+
+| Skill | Postings mentioning the skill | Self-rating (0–3) | Experience or basis for rating |
+|---|---:|---:|---|
+| Project Management | 2 of 3 | 2 | Set up the Quarto site, verified that the initial pages rendered locally, and opened a pull request for team review. |
+| Microsoft Excel | 1 of 3 | 3 | Self-reported ability to complete Excel tasks independently and explain the results and trade-offs. |
+| Power BI | 1 of 3 | 2 | Built a dashboard to present sales and operating KPIs for the Microbrewery project. |
+| Tableau | 1 of 3 | 1 | Self-reported ability to complete basic Tableau tasks with guidance. |
+| Communication | 1 of 3 | 3 | Coordinated with suppliers to confirm purchasing requirements and follow up on shipments. |
+
+Project management and Tableau are the two highest learning priorities in the [Career Readiness Scorecard](career_evaluation.qmd). Project management appeared in more postings, while Tableau had a larger self-assessed skill gap.
