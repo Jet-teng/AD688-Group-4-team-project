@@ -1,0 +1,14 @@
+---
+title: "Consulting Career Readiness"
+---
+
+This project helps graduate students prepare for early-career
+Business Analyst roles in management, scientific, and technical
+consulting services (NAICS 5416).
+
+Using MET Career Compass job postings, we will identify frequently
+requested skills and compare them with a student skill profile.
+The results will help students decide what to learn next and
+which experiences to highlight when applying.
+
+[Read the research introduction](introduction.qmd)
