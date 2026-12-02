@@ -1,0 +1,121 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Consulting Career Readiness",
+    "section": "",
+    "text": "This project helps graduate students prepare for early-career Business Analyst roles in management, scientific, and technical consulting services (NAICS 5416).\nUsing MET Career Compass job postings, we will identify frequently requested skills and compare them with a student skill profile. The results will help students decide what to learn next and which experiences to highlight when applying.\nRead the research introduction"
+  },
+  {
+    "objectID": "career_evaluation.html",
+    "href": "career_evaluation.html",
+    "title": "Career Readiness Scorecard",
+    "section": "",
+    "text": "The priority score multiplies the share of postings mentioning a skill by the student’s normalized skill gap. The formula is posting share × (3 − self-rating) ÷ 3 × 100, where posting share is calculated from the exact counts before rounding. A higher score indicates a higher priority for skill development in this case study."
+  },
+  {
+    "objectID": "career_evaluation.html#scoring-method",
+    "href": "career_evaluation.html#scoring-method",
+    "title": "Career Readiness Scorecard",
+    "section": "",
+    "text": "The priority score multiplies the share of postings mentioning a skill by the student’s normalized skill gap. The formula is posting share × (3 − self-rating) ÷ 3 × 100, where posting share is calculated from the exact counts before rounding. A higher score indicates a higher priority for skill development in this case study."
+  },
+  {
+    "objectID": "career_evaluation.html#results",
+    "href": "career_evaluation.html#results",
+    "title": "Career Readiness Scorecard",
+    "section": "Results",
+    "text": "Results\n\n\n\n\n\n\n\n\n\nSkill\nPostings mentioning the skill\nSelf-rating (0–3)\nPriority score (0–100)\n\n\n\n\nProject Management\n2 of 3\n2\n22.2\n\n\nTableau\n1 of 3\n1\n22.2\n\n\nPower BI\n1 of 3\n2\n11.1\n\n\nMicrosoft Excel\n1 of 3\n3\n0.0\n\n\nCommunication\n1 of 3\n3\n0.0\n\n\n\n\n\n\nSkill development priorities based on three job postings with usable skill data and one student’s self-ratings. Higher scores indicate higher learning priority."
+  },
+  {
+    "objectID": "career_evaluation.html#sensitivity-check",
+    "href": "career_evaluation.html#sensitivity-check",
+    "title": "Career Readiness Scorecard",
+    "section": "Sensitivity Check",
+    "text": "Sensitivity Check\nWe removed one posting at a time and recalculated the priority scores using the two remaining postings and the same student self-ratings.\n\n\n\nScenario\nProject Management\nTableau\nPower BI\n\n\n\n\nAll three postings\n22.2\n22.2\n11.1\n\n\nExclude the Sia posting\n16.7\n0.0\n0.0\n\n\nExclude the Capco posting\n33.3\n33.3\n16.7\n\n\nExclude the Cathexis posting\n16.7\n33.3\n16.7\n\n\n\nProject management retained a positive priority score in every scenario. Tableau’s score dropped to zero when we removed the only posting that mentioned it. For this student, project management is the more consistent learning priority across the scenarios. A larger sample would help assess Tableau’s priority."
+  },
+  {
+    "objectID": "career_evaluation.html#recommended-actions",
+    "href": "career_evaluation.html#recommended-actions",
+    "title": "Career Readiness Scorecard",
+    "section": "Recommended Actions",
+    "text": "Recommended Actions\n\nProject Management. Create a milestone and risk tracker for a team project. Record deadlines, owners, and how you handled one change.\nTableau. Recreate one view from the Microbrewery dashboard in Tableau and practice explaining the main finding without guidance.\nPower BI. Improve the existing dashboard by documenting how one KPI is calculated and why it matters for an operating decision.\n\nExcel and communication are strengths in the self-assessment. Prepare one concrete example of each to discuss in an interview."
+  },
+  {
+    "objectID": "career_evaluation.html#limitations",
+    "href": "career_evaluation.html#limitations",
+    "title": "Career Readiness Scorecard",
+    "section": "Limitations",
+    "text": "Limitations\nThis scorecard uses three postings with usable skill information and one student’s self-ratings. A single posting changes a skill’s observed share by about 33 percentage points, so the ranking is illustrative."
+  },
+  {
+    "objectID": "introduction.html",
+    "href": "introduction.html",
+    "title": "Research Introduction",
+    "section": "",
+    "text": "Industry — NAICS 5416, Management, Scientific, and Technical Consulting Services\nCareer pathway — Early-career Business Analyst roles in consulting\nTarget users — Graduate students preparing to apply for consulting analytics roles\nPrimary focus — Skill and career readiness"
+  },
+  {
+    "objectID": "introduction.html#project-scope",
+    "href": "introduction.html#project-scope",
+    "title": "Research Introduction",
+    "section": "",
+    "text": "Industry — NAICS 5416, Management, Scientific, and Technical Consulting Services\nCareer pathway — Early-career Business Analyst roles in consulting\nTarget users — Graduate students preparing to apply for consulting analytics roles\nPrimary focus — Skill and career readiness"
+  },
+  {
+    "objectID": "introduction.html#product-question",
+    "href": "introduction.html#product-question",
+    "title": "Research Introduction",
+    "section": "Product Question",
+    "text": "Product Question\nWhich skills are most frequently requested in early-career Business Analyst postings within NAICS 5416, and which skill gaps should graduate students address first when preparing to apply?"
+  },
+  {
+    "objectID": "introduction.html#research-rationale",
+    "href": "introduction.html#research-rationale",
+    "title": "Research Introduction",
+    "section": "Research Rationale",
+    "text": "Research Rationale\nConsulting business analysts use data to investigate business problems and communicate recommendations to clients. Graduate students can use this project to identify which skills to build next and which coursework, internships, or portfolio projects to highlight when applying."
+  },
+  {
+    "objectID": "introduction.html#brief-literature-review",
+    "href": "introduction.html#brief-literature-review",
+    "title": "Research Introduction",
+    "section": "Brief Literature Review",
+    "text": "Brief Literature Review\nThe U.S. Bureau of Labor Statistics describes management analysts as professionals who recommend ways to improve organizational efficiency. This supports including business problem-solving in the student skill assessment (U.S. Bureau of Labor Statistics, n.d.).\nO*NET lists Power BI and Tableau among the software examples for management analysts. These examples help define a business intelligence and visualization category for coding skills in job postings (National Center for O*NET Development, n.d.).\nNACE identifies communication, critical thinking, and technology as career readiness competencies. These categories help structure the student self-assessment (National Association of Colleges and Employers 2024)."
+  },
+  {
+    "objectID": "introduction.html#planned-data-and-expected-analysis",
+    "href": "introduction.html#planned-data-and-expected-analysis",
+    "title": "Research Introduction",
+    "section": "Planned Data and Expected Analysis",
+    "text": "Planned Data and Expected Analysis\nWe plan to use MET Career Compass fields for industry code, job title, skills or job description, and experience requirements, subject to availability. We will measure how often each skill appears in the filtered postings and compare those results with a student skill profile to identify learning priorities."
+  },
+  {
+    "objectID": "skill_gap_analysis.html",
+    "href": "skill_gap_analysis.html",
+    "title": "Skill Gap Analysis",
+    "section": "",
+    "text": "We analyzed 2,401 cleaned MET Career Compass postings in NAICS 5416. To identify early-career Business Analyst roles, we selected postings with “Business Analyst” in the title and excluded titles containing Senior, Lead, Staff, or Managing. We kept postings with a reported or text-extracted minimum experience requirement of 0–2 years and excluded imputed experience values.\nFive postings met these preliminary criteria. Two lacked usable skill information, so we calculated skill frequencies using the three postings with usable data. The interpretation of recorded zero-year values still needs confirmation."
+  },
+  {
+    "objectID": "skill_gap_analysis.html#job-posting-sample",
+    "href": "skill_gap_analysis.html#job-posting-sample",
+    "title": "Skill Gap Analysis",
+    "section": "",
+    "text": "We analyzed 2,401 cleaned MET Career Compass postings in NAICS 5416. To identify early-career Business Analyst roles, we selected postings with “Business Analyst” in the title and excluded titles containing Senior, Lead, Staff, or Managing. We kept postings with a reported or text-extracted minimum experience requirement of 0–2 years and excluded imputed experience values.\nFive postings met these preliminary criteria. Two lacked usable skill information, so we calculated skill frequencies using the three postings with usable data. The interpretation of recorded zero-year values still needs confirmation."
+  },
+  {
+    "objectID": "skill_gap_analysis.html#preliminary-skill-benchmark",
+    "href": "skill_gap_analysis.html#preliminary-skill-benchmark",
+    "title": "Skill Gap Analysis",
+    "section": "Preliminary Skill Benchmark",
+    "text": "Preliminary Skill Benchmark\n\n\n\n\n\n\n\n\nSkill\nPostings mentioning the skill\nShare of postings with usable skill information\n\n\n\n\nProject Management\n2\n66.7%\n\n\nMicrosoft Excel\n1\n33.3%\n\n\nPower BI\n1\n33.3%\n\n\nTableau\n1\n33.3%\n\n\nCommunication\n1\n33.3%\n\n\n\nThe table shows the five skills selected for the student assessment. A posting can mention several skills. The sample provides an illustrative benchmark for the scorecard, and each posting changes a skill’s observed share by about 33 percentage points."
+  },
+  {
+    "objectID": "skill_gap_analysis.html#student-skill-assessment",
+    "href": "skill_gap_analysis.html#student-skill-assessment",
+    "title": "Skill Gap Analysis",
+    "section": "Student Skill Assessment",
+    "text": "Student Skill Assessment\nThis case study uses one graduate student’s self-assessment. On the 0–3 scale, 0 means no experience, 1 means able to complete tasks with guidance, 2 means able to complete tasks independently, and 3 means able to work independently and explain the results and trade-offs.\n\n\n\n\n\n\n\n\n\nSkill\nPostings mentioning the skill\nSelf-rating (0–3)\nExperience or basis for rating\n\n\n\n\nProject Management\n2 of 3\n2\nSet up the Quarto site, verified that the initial pages rendered locally, and opened a pull request for team review.\n\n\nMicrosoft Excel\n1 of 3\n3\nSelf-reported ability to complete Excel tasks independently and explain the results and trade-offs.\n\n\nPower BI\n1 of 3\n2\nBuilt a dashboard to present sales and operating KPIs for the Microbrewery project.\n\n\nTableau\n1 of 3\n1\nSelf-reported ability to complete basic Tableau tasks with guidance.\n\n\nCommunication\n1 of 3\n3\nCoordinated with suppliers to confirm purchasing requirements and follow up on shipments.\n\n\n\nProject management and Tableau are the two highest learning priorities in the Career Readiness Scorecard. Project management appeared in more postings, while Tableau had a larger self-assessed skill gap."
+  }
+]
