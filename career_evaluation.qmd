@@ -1,0 +1,39 @@
+---
+title: "Career Readiness Scorecard"
+---
+
+## Scoring Method
+
+The priority score multiplies the share of postings mentioning a skill
+by the student's normalized skill gap. The formula is
+`posting share × (3 − self-rating) ÷ 3 × 100`, where posting share is
+calculated from the exact counts before rounding. A higher score
+indicates a higher priority for skill development in this case study.
+
+## Results
+
+| Skill | Postings mentioning the skill | Self-rating (0–3) | Priority score (0–100) |
+|---|---:|---:|---:|
+| Project Management | 2 of 3 | 2 | 22.2 |
+| Tableau | 1 of 3 | 1 | 22.2 |
+| Power BI | 1 of 3 | 2 | 11.1 |
+| Microsoft Excel | 1 of 3 | 3 | 0.0 |
+| Communication | 1 of 3 | 3 | 0.0 |
+
+## Recommended Actions
+
+1. **Project Management.** Create a milestone and risk tracker for a team
+   project. Record deadlines, owners, and how you handled one change.
+2. **Tableau.** Recreate one view from the Microbrewery dashboard in
+   Tableau and practice explaining the main finding without guidance.
+3. **Power BI.** Improve the existing dashboard by documenting how one
+   KPI is calculated and why it matters for an operating decision.
+
+Excel and communication are strengths in the self-assessment. Prepare
+one concrete example of each to discuss in an interview.
+
+## Limitations
+
+This scorecard uses three postings with usable skill information and
+one student's self-ratings. A single posting changes a skill's observed
+share by about 33 percentage points, so the ranking is illustrative.

@@ -9,6 +9,10 @@ website:
         text: Home
       - href: introduction.qmd
         text: Research Introduction
+      - href: skill_gap_analysis.qmd
+        text: Skill Gap Analysis
+      - href: career_evaluation.qmd
+        text: Career Readiness Scorecard  
 
 format:
   html:
