@@ -6,7 +6,7 @@ title: "Skill Gap Analysis"
 
 We analyzed 2,401 cleaned MET Career Compass postings in NAICS 5416. To identify early-career Business Analyst roles, we selected postings with “Business Analyst” in the title and excluded titles containing Senior, Lead, Staff, or Managing. We kept postings with a reported or text-extracted minimum experience requirement of 0–2 years and excluded imputed experience values.
 
-Five postings met these preliminary criteria. Two lacked usable skill information, so we calculated skill frequencies using the three postings with usable data. The interpretation of recorded zero-year values still needs confirmation.
+Five postings met the early-career criteria. Two lacked usable skill information, so skill frequencies are based on the remaining three postings. We retained zero-year minimums when the value was reported in the original structured field or extracted from the job description. We excluded values imputed using the job-title median. A recorded minimum of zero years does not necessarily mean the employer explicitly stated that no prior experience was required.
 
 ## Preliminary Skill Benchmark
 
