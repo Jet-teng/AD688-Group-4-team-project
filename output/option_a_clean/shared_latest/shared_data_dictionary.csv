@@ -1,0 +1,22 @@
+column,definition
+ID,"Source posting ID, unique"
+POST_DATE,Posting date (null if unparsable)
+NAICS6,6-digit employer NAICS (5416xx)
+INDUSTRY_NAME,Employer industry description
+TITLE_NAME,Standardized occupation title (Unknown if missing)
+COMPANY_NAME,Employer (Unknown if missing)
+STATE,"US state; reported, else read from description, else Unknown"
+STATE_SOURCE,reported / body_text / unknown
+CITY,Job city (Unknown if missing)
+EDU_LEVEL,Minimum education: High school / Associate / Bachelor's / Master's / Doctorate / Not stated
+EDU_SOURCE,reported / body_text / not_stated
+MIN_YEARS,Minimum years of experience (filled with title median if missing)
+EXPERIENCE_LEVEL,"Entry (<=2), Mid (>2-5), Senior (>5) from MIN_YEARS"
+EXPERIENCE_SOURCE,reported / body_text / imputed_title_median
+ANNUAL_USD,"Annual USD pay, complete. Reported, else recovered from description, else median (see SALARY_SOURCE)"
+SALARY_SOURCE,reported / body_text / imputed_title_state / imputed_title / imputed_industry / imputed_overall
+IS_SALARY_IMPUTED,True if ANNUAL_USD is a filled median
+ANNUAL_USD_OBSERVED,Pay before median filling (null where filled)
+N_SKILLS,Number of distinct normalized skills
+SKILLS_SOURCE,reported / body_text / none_found
+SKILLS,Distinct normalized skills joined by ' | ' (CSV)
