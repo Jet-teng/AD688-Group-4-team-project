@@ -54,6 +54,4 @@ one concrete example of each to discuss in an interview.
 
 ## Limitations
 
-This scorecard uses three postings with usable skill information and
-one student's self-ratings. A single posting changes a skill's observed
-share by about 33 percentage points, so the ranking is illustrative.
+The scorecard uses three postings with usable skill information and one graduate student's self-ratings. Each leave-one-out scenario recalculates skill shares using the two remaining postings. Tableau's priority score fell to zero when the only posting mentioning it was removed. The results illustrate development priorities for this student and should be interpreted in light of the small sample.

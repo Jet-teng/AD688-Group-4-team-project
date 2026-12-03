@@ -18,7 +18,7 @@ Five postings met the early-career criteria. Two lacked usable skill information
 | Tableau | 1 | 33.3% |
 | Communication | 1 | 33.3% |
 
-The table shows the five skills selected for the student assessment. A posting can mention several skills. The sample provides an illustrative benchmark for the scorecard, and each posting changes a skill's observed share by about 33 percentage points.
+The table shows the five skills selected for the student assessment. A posting can mention several skills. This three-posting sample provides an illustrative benchmark for the scorecard. Each posting accounts for one-third of the denominator.
 
 ## Student Skill Assessment
 
@@ -32,4 +32,4 @@ This case study uses one graduate student's self-assessment. On the 0–3 scale,
 | Tableau | 1 of 3 | 1 | Self-reported ability to complete basic Tableau tasks with guidance. |
 | Communication | 1 of 3 | 3 | Coordinated with suppliers to confirm purchasing requirements and follow up on shipments. |
 
-Project management and Tableau are the two highest learning priorities in the [Career Readiness Scorecard](career_evaluation.qmd). Project management appeared in more postings, while Tableau had a larger self-assessed skill gap.
+Project management and Tableau tied for the highest development priority in the full sample. Project management appeared in more postings, while Tableau had a larger self-assessed skill gap. Project management remained a development priority in all three leave-one-out scenarios. See the [Career Readiness Scorecard](career_evaluation.qmd) for the scoring method and sensitivity check.
