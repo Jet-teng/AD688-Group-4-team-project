@@ -1,0 +1,16 @@
+Population,Fold,Training_Records,Validation_Records,Training_Employers,Validation_Employers,Employer_Overlap,Training_Mean_Salary,Validation_Mean_Salary
+Primary Analyst Population,1,56,18,35,1,0,115538.2375,95166.66666666667
+Primary Analyst Population,2,60,14,28,8,0,107827.355,122392.85714285714
+Primary Analyst Population,3,60,14,27,9,0,112871.28833333333,100776.0
+Primary Analyst Population,4,60,14,27,9,0,105916.9,130580.52142857143
+Primary Analyst Population,5,60,14,27,9,0,111091.52166666667,108403.57142857143
+Analysts Excluding Hibu,1,44,12,27,8,0,117216.52954545454,109384.5
+Analysts Excluding Hibu,2,45,11,29,6,0,115037.58444444444,117586.36363636363
+Analysts Excluding Hibu,3,45,11,28,7,0,106101.75111111111,154142.04545454544
+Analysts Excluding Hibu,4,45,11,28,7,0,120885.03333333334,93664.98181818183
+Analysts Excluding Hibu,5,45,11,28,7,0,118487.58444444444,103472.72727272728
+Early-career Analysts,1,19,18,17,1,0,104105.92105263157,95166.66666666667
+Early-career Analysts,2,32,5,15,3,0,100356.640625,95920.0
+Early-career Analysts,3,32,5,13,5,0,100551.953125,94670.0
+Early-career Analysts,4,32,5,13,5,0,95609.765625,126300.0
+Early-career Analysts,5,33,4,14,4,0,99922.72727272728,98390.625

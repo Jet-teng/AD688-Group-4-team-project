@@ -1,0 +1,5 @@
+Dataset,Records,Companies,Largest_Company,Largest_Company_Share_Pct,Mean_Salary,Median_Salary,Unique_Salaries
+Original Analyst Dataset,290,36,Hibu,78.96551724137932,103057.38379310345,100000.0,58
+Deduplicated Analyst Dataset,74,36,Hibu,24.324324324324326,110582.99054054054,102250.0,58
+Original Early-career Dataset,250,18,Hibu,91.60000000000001,100448.05,99500.0,32
+Deduplicated Early-career Dataset,37,18,Hibu,48.64864864864865,99757.0945945946,99500.0,32

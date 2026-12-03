@@ -235,3 +235,6 @@ _local_artifacts/
 .quarto/
 *.quarto_ipynb
 *_cache/
+
+# Employer-specific analytical data
+/_output/final/employer_distribution.csv

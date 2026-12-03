@@ -1,0 +1,7 @@
+Metric,Maximum_Absolute_Difference,Passed
+Training_RMSE,7.275957614183426e-12,True
+Training_MAE,0.0,True
+Training_R2,1.1102230246251565e-16,True
+Validation_RMSE,7.275957614183426e-12,True
+Validation_MAE,5.4569682106375694e-12,True
+Validation_R2,8.881784197001252e-16,True
