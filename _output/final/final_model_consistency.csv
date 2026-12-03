@@ -1,0 +1,5 @@
+Model,Total_Folds,Folds_Beating_Baseline,Mean_Improvement_Pct,Win_Rate_Pct
+Mean Salary Baseline,5,0,0.0,0.0
+Linear Regression,5,2,-38.040047925347196,40.0
+Ridge Regression,5,3,-7.0213280144611065,60.0
+Shallow Random Forest,5,3,0.9736947147084137,60.0

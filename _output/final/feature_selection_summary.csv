@@ -1,0 +1,19 @@
+Variable,Decision,Justification
+MIN_YEARS,Include,Minimum experience requirement
+EDU_LEVEL,Include,Educational requirement
+NAICS6,Include,Consulting industry subgroup
+N_SKILLS,Include,Number of identified skills
+Individual Skills,Include,Training-specific skill indicators
+EXPERIENCE_SOURCE,Transform,Identify imputed experience values
+SKILLS_SOURCE,Transform,Identify unavailable skill information
+EXPERIENCE_LEVEL,Exclude,Redundant with minimum years
+STATE,Exclude,High proportion of unknown values
+CITY,Exclude,Insufficient geographic information
+COMPANY_NAME,Grouping Only,Employer-grouped validation
+ID,Tracking Only,Posting identification
+TITLE_NAME,Scope Only,Occupational eligibility
+POST_DATE,Exclude,Not required for primary model
+ANNUAL_USD,Exclude,Potential target leakage
+SALARY_SOURCE,Exclude,Target-related information
+IS_SALARY_IMPUTED,Exclude,Target validation only
+ANNUAL_USD_OBSERVED,Target,Observed annual salary

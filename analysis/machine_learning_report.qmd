@@ -1,0 +1,754 @@
+---
+title: "Salary Prediction and Career Evaluation"
+subtitle: "Machine Learning Development Report"
+author: "AD688 Group 4"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    theme: cosmo
+    code-fold: true
+    embed-resources: true
+  docx:
+    toc: true
+    number-sections: true
+jupyter: ad688-group4
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+> **Report Status: Preliminary Development Version**
+>
+> This report presents the development and evaluation
+> of a machine learning workflow for salary prediction.
+>
+> All analytical results are based on the preliminary
+> development dataset and will be updated after receiving
+> the final industry-specific dataset.
+
+```{python}
+#| label: setup
+#| include: false
+
+from pathlib import Path
+
+import pandas as pd
+import numpy as np
+
+PROJECT_ROOT = (
+    Path.home() / "AD688-Group-4-team-project"
+)
+
+OUTPUT_DIR = PROJECT_ROOT / "_output"
+
+DEVELOPMENT_OUTPUT_DIR = (
+    OUTPUT_DIR / "development"
+)
+
+FIGURE_DIR = (
+    DEVELOPMENT_OUTPUT_DIR / "figures"
+)
+
+assert DEVELOPMENT_OUTPUT_DIR.exists()
+assert FIGURE_DIR.exists()
+
+comparison_df = pd.read_csv(
+    DEVELOPMENT_OUTPUT_DIR / "model_comparison.csv"
+)
+
+grouped_importance_df = pd.read_csv(
+    DEVELOPMENT_OUTPUT_DIR / "rf_grouped_importance.csv"
+)
+
+residual_summary_df = pd.read_csv(
+    DEVELOPMENT_OUTPUT_DIR / "residual_summary.csv"
+)
+
+salary_performance_df = pd.read_csv(
+    DEVELOPMENT_OUTPUT_DIR / "salary_range_performance.csv"
+)
+
+tolerance_df = pd.read_csv(
+    DEVELOPMENT_OUTPUT_DIR / "prediction_reliability.csv"
+)
+
+salary_distribution_df = pd.read_csv(
+    DEVELOPMENT_OUTPUT_DIR / "salary_distribution.csv"
+)
+
+best_model = comparison_df.loc[
+    comparison_df["RMSE"].idxmin()
+]
+```
+
+# Executive Summary
+
+This report presents a preliminary machine learning
+framework designed to support salary prediction
+and career evaluation using job posting data.
+
+Three predictive approaches were developed:
+
+- Baseline Model
+- Linear Regression
+- Random Forest Regression
+
+The models were evaluated using Root Mean Squared
+Error (RMSE), Mean Absolute Error (MAE), and
+R-squared.
+
+```{python}
+#| label: tbl-executive-summary
+#| tbl-cap: "Best Performing Development Model"
+
+summary_table = pd.DataFrame({
+    "Metric": [
+        "Best Model",
+        "RMSE",
+        "MAE",
+        "R-squared",
+        "RMSE Improvement",
+        "MAE Improvement"
+    ],
+    "Result": [
+        best_model["Model"],
+        f"${best_model['RMSE']:,.2f}",
+        f"${best_model['MAE']:,.2f}",
+        f"{best_model['R2']:.4f}",
+        f"{best_model['RMSE Improvement (%)']:.2f}%",
+        f"{best_model['MAE Improvement (%)']:.2f}%"
+    ]
+})
+
+summary_table
+```
+
+The preliminary findings demonstrate the potential
+of machine learning to support salary estimation
+and career planning.
+
+However, the results also highlight limitations
+related to data quality, missing information,
+prediction bias, and model generalizability.
+
+The final analytical results will be updated using
+the selected industry-specific dataset.
+
+# Research Objective
+
+## Business Problem
+
+Job seekers often face uncertainty when evaluating
+salary expectations and identifying the qualifications
+associated with different career opportunities.
+
+This project develops a machine learning framework
+to support data-driven career evaluation through
+the analysis of job posting information.
+
+## Research Questions
+
+1. How accurately can annual salaries be predicted
+   using available job posting characteristics?
+
+2. Which job-related attributes contribute most
+   to salary prediction?
+
+3. Does Random Forest outperform traditional
+   Linear Regression?
+
+4. How does prediction accuracy vary across
+   different salary ranges?
+
+## Intended Users
+
+The intended users of the Career Evaluation Product
+include:
+
+- Students and recent graduates.
+- Professionals considering career transitions.
+- Job seekers evaluating salary expectations.
+- Individuals developing career-related skills.
+
+## Analytical Scope
+
+The current analysis focuses on developing and
+validating a reusable salary prediction workflow.
+
+The final industry classification, career pathway,
+and analytical scope will be aligned with the
+group's selected research objectives.
+
+# Dataset Overview
+
+## Data Source
+
+The development dataset is derived from the
+MET Career Compass job posting database.
+
+The preliminary sample contains job postings
+across multiple industries and occupations.
+
+Available information includes:
+
+- Occupational classifications
+- Annual salary information
+- Educational requirements
+- Work experience requirements
+- Geographic information
+- Employment types
+- Remote work arrangements
+- Required skills
+
+## Development Data Scope
+
+The current dataset is used to develop and
+test the analytical workflow before applying
+it to the final industry-specific dataset.
+
+## Testing Dataset Salary Distribution
+
+```{python}
+#| label: tbl-salary-distribution
+#| tbl-cap: "Testing Dataset Salary Distribution"
+
+salary_distribution_df.round(2)
+```
+
+The distribution of salary observations is
+important for understanding model performance
+across different compensation levels.
+
+Underrepresented salary ranges may present
+additional prediction challenges.
+
+# Data Cleaning
+
+Data quality assessment and preprocessing
+were conducted before model development.
+
+## Salary Validation
+
+Annual salary values were evaluated for:
+
+- Missing values
+- Non-finite values
+- Non-positive values
+- Potential salary normalization errors
+- Unreasonable salary ranges
+
+Only observations satisfying the development
+salary validation criteria were retained
+for predictive modeling.
+
+## Missing Data Treatment
+
+Missing information was handled using
+appropriate preprocessing strategies.
+
+Missing-value indicators were retained
+for selected variables to evaluate whether
+information availability contributes to
+predictive performance.
+
+## Data Quality Considerations
+
+Salary availability represents an important
+limitation of the development dataset.
+
+Job postings with reported salaries may
+differ systematically from postings without
+salary information.
+
+Consequently, the modeling dataset may
+not fully represent the overall labor market.
+
+# Feature Engineering
+
+Feature engineering transforms job posting
+information into structured numerical
+representations suitable for machine learning.
+
+## Feature Categories
+
+| Feature Group | Description |
+|---|---|
+| Occupation | Occupational classification |
+| Skills | Skill indicators and skill counts |
+| Education | Minimum educational requirements |
+| Experience | Minimum experience requirements |
+| Location | Geographic information |
+| Employment Type | Employment arrangements |
+| Remote Work | Remote work classification |
+
+## Feature Transformation
+
+Numerical features were processed using
+appropriate missing-value treatment and
+standardization.
+
+Categorical features were transformed
+using one-hot encoding.
+
+Selected skill indicators were incorporated
+to represent job-related skill requirements.
+
+## Data Leakage Prevention
+
+The modeling preprocessing pipeline was
+fitted using training data and subsequently
+applied to testing data.
+
+The final industry-specific analysis will
+also verify that feature selection and
+all learned preprocessing transformations
+are performed without access to test data.
+
+# Machine Learning Methodology
+
+## Training and Testing Strategy
+
+The development dataset was divided into
+training and testing subsets using an
+80/20 split.
+
+A fixed random seed was used to support
+reproducibility.
+
+Three predictive approaches were developed
+and evaluated using consistent metrics.
+
+## Baseline Model
+
+The baseline model predicts the average
+salary observed in the training dataset.
+
+It provides a reference point for evaluating
+whether more complex machine learning
+models improve predictive performance.
+
+## Linear Regression
+
+Multiple linear regression was developed
+to estimate annual salaries using available
+job posting characteristics.
+
+The model provides an interpretable
+reference for examining relationships
+between predictors and salary outcomes.
+
+## Random Forest Regression
+
+Random Forest regression combines multiple
+decision trees to capture nonlinear
+relationships and feature interactions.
+
+The development model uses the following
+hyperparameter configuration.
+
+| Hyperparameter | Value |
+|---|---:|
+| Number of Trees | 200 |
+| Maximum Depth | 15 |
+| Minimum Samples Split | 10 |
+| Minimum Samples Leaf | 5 |
+| Maximum Features | 0.7 |
+| Random State | 42 |
+| Parallel Jobs | 2 |
+
+These parameters were selected for
+preliminary development and computational
+efficiency rather than exhaustive optimization.
+
+## Evaluation Metrics
+
+Three primary evaluation metrics were used
+to compare predictive performance.
+
+### Root Mean Squared Error (RMSE)
+
+$$
+RMSE = \sqrt{
+\frac{1}{n}
+\sum_{i=1}^{n}(y_i-\hat{y}_i)^2
+}
+$$
+
+RMSE penalizes larger prediction errors
+and is expressed in the original salary unit.
+
+### Mean Absolute Error (MAE)
+
+$$
+MAE =
+\frac{1}{n}
+\sum_{i=1}^{n}|y_i-\hat{y}_i|
+$$
+
+MAE represents the average absolute
+difference between actual and predicted salaries.
+
+### R-squared
+
+$$
+R^2 =
+1 -
+\frac{
+\sum_{i=1}^{n}(y_i-\hat{y}_i)^2
+}{
+\sum_{i=1}^{n}(y_i-\bar{y})^2
+}
+$$
+
+R-squared measures predictive performance
+relative to a constant mean reference.
+
+Lower RMSE and MAE values indicate better
+predictive accuracy, while higher R-squared
+values generally indicate better model fit.
+
+RMSE is used as the primary development
+model comparison metric.
+
+# Model Performance Comparison
+
+The three predictive models were evaluated
+using the same development testing dataset.
+
+The following table summarizes their
+predictive performance.
+
+```{python}
+#| label: tbl-model-comparison
+#| tbl-cap: "Development Model Performance Comparison"
+
+comparison_df[
+    ["Model", "RMSE", "MAE", "R2"]
+].round(4)
+```
+
+## Prediction Error Comparison
+
+![Model Performance Comparison](../_output/development/figures/model_performance_comparison.png){width=90%}
+
+Lower RMSE and MAE values indicate
+smaller prediction errors.
+
+## R-squared Comparison
+
+![R-squared Comparison](../_output/development/figures/r2_comparison.png){width=85%}
+
+The development results identify the
+strongest preliminary model among the
+evaluated approaches.
+
+Final model selection will be confirmed
+using the industry-specific dataset
+and an independent validation strategy.
+
+# Feature Importance
+
+Random Forest feature importance was
+examined to identify the job-related
+attributes that contribute to salary
+prediction.
+
+## Grouped Feature Importance
+
+```{python}
+#| label: tbl-feature-importance
+#| tbl-cap: "Grouped Random Forest Feature Importance"
+
+grouped_importance_df[
+    ["Feature Group", "Importance (%)"]
+].round(2)
+```
+
+![Random Forest Feature Group Importance](../_output/development/figures/rf_grouped_feature_importance.png){width=90%}
+
+## Interpretation
+
+Grouped feature importance provides
+an overview of the relative predictive
+contributions of different job attributes.
+
+These results may help identify areas
+for further career-related investigation.
+
+However, impurity-based feature importance
+does not establish causal relationships
+or indicate whether a feature increases
+or decreases salary.
+
+The final analysis will reassess feature
+importance within the selected industry
+and career pathway.
+
+# Model Evaluation
+
+Additional evaluation was conducted to
+identify prediction errors, systematic
+bias, and model reliability.
+
+## Residual Analysis
+
+Residuals are calculated as the difference
+between actual and predicted salaries.
+
+$$
+e_i = y_i - \hat{y}_i
+$$
+
+Positive residuals indicate underprediction,
+while negative residuals indicate
+overprediction.
+
+```{python}
+#| label: tbl-residual-summary
+#| tbl-cap: "Residual Analysis by Model"
+
+residual_summary_df[
+    [
+        "Model",
+        "Mean Residual",
+        "Median Residual",
+        "Residual Std"
+    ]
+].round(2)
+```
+
+## Salary Range Performance
+
+Prediction accuracy was evaluated across
+different annual salary ranges.
+
+```{python}
+#| label: tbl-salary-performance
+#| tbl-cap: "Random Forest Performance by Salary Range"
+
+salary_performance_df.loc[
+    salary_performance_df["Model"] == "Random Forest",
+    [
+        "Salary Range",
+        "Records",
+        "RMSE",
+        "MAE",
+        "Mean Residual",
+        "MAPE (%)"
+    ]
+].round(2)
+```
+
+## Prediction Bias
+
+![Prediction Bias by Salary Range](../_output/development/figures/prediction_bias_by_salary.png){width=95%}
+
+Prediction bias varies across compensation
+levels.
+
+The development results indicate that
+the models may overestimate lower salaries
+and underestimate higher salaries.
+
+## Prediction Reliability
+
+```{python}
+#| label: tbl-prediction-reliability
+#| tbl-cap: "Prediction Accuracy Within Error Tolerances"
+
+tolerance_df.round(2)
+```
+
+![Prediction Reliability](../_output/development/figures/prediction_reliability.png){width=95%}
+
+Tolerance-based metrics provide an
+intuitive measure of prediction accuracy
+for potential career evaluation users.
+
+These percentages represent observed
+development testing performance rather
+than guaranteed prediction intervals.
+
+# Business Interpretation
+
+The salary prediction framework is
+designed to complement traditional
+labor market analysis and career
+evaluation.
+
+## Potential Applications
+
+### Salary Benchmarking
+
+Provide preliminary salary estimates
+based on available job characteristics.
+
+### Career Planning
+
+Support job seekers in evaluating
+career opportunities and compensation
+expectations.
+
+### Skill Development
+
+Identify job attributes that warrant
+further investigation when developing
+career-related skills.
+
+### Decision Support
+
+Combine machine learning predictions
+with market demand analysis and
+career readiness assessments.
+
+## Responsible Use
+
+Salary estimates should be interpreted
+as reference information rather than
+guaranteed compensation outcomes.
+
+Users should consider market conditions,
+individual qualifications, employer
+characteristics, and negotiation factors.
+
+Model predictions should complement,
+rather than replace, professional
+judgment and market research.
+
+# Limitations
+
+## Preliminary Dataset
+
+The current analysis is based on a
+development dataset containing job postings
+across multiple industries and occupations.
+
+The findings should not be interpreted as
+representative of the final selected industry
+or career pathway.
+
+## Salary Data Availability
+
+A substantial proportion of job postings
+do not contain usable salary information.
+
+This may introduce selection bias and limit
+the representativeness of the modeling dataset.
+
+Potential salary normalization errors may
+also affect prediction accuracy.
+
+## Missing Feature Information
+
+Several job posting attributes contain
+missing or incomplete information, including:
+
+- Work experience requirements
+- Geographic information
+- Remote work arrangements
+- Skill requirements
+
+Missing-value treatment reduces technical
+processing difficulties but cannot fully
+recover unavailable information.
+
+## Model Generalizability
+
+The development models were evaluated using
+a single training and testing split.
+
+Additional cross-validation and hyperparameter
+optimization may be necessary to improve
+model robustness.
+
+## Prediction Uncertainty
+
+Prediction errors vary across salary ranges.
+
+High-salary observations are particularly
+challenging because of limited representation
+and greater compensation variability.
+
+Predicted salaries should therefore be
+interpreted as approximate estimates.
+
+## Feature Importance Interpretation
+
+Random Forest feature importance measures
+predictive contributions rather than causal
+relationships.
+
+The results should not be interpreted as
+evidence that acquiring a particular skill
+will directly increase an individual's salary.
+
+# Conclusion
+
+This development analysis establishes a
+reproducible machine learning workflow
+for salary prediction and career evaluation.
+
+The workflow integrates:
+
+- Dataset inspection
+- Data quality assessment
+- Feature engineering
+- Predictive modeling
+- Model performance evaluation
+- Feature importance analysis
+- Business interpretation
+
+## Preliminary Model Selection
+
+```{python}
+#| label: tbl-final-summary
+#| tbl-cap: "Preliminary Model Selection Summary"
+
+final_summary = pd.DataFrame({
+    "Metric": [
+        "Selected Development Model",
+        "RMSE",
+        "MAE",
+        "R-squared"
+    ],
+    "Result": [
+        best_model["Model"],
+        f"${best_model['RMSE']:,.2f}",
+        f"${best_model['MAE']:,.2f}",
+        f"{best_model['R2']:.4f}"
+    ]
+})
+
+final_summary
+```
+
+The preliminary results demonstrate that
+machine learning can provide useful insights
+for salary estimation and career planning.
+
+However, prediction uncertainty and data
+quality limitations must be considered
+when interpreting the results.
+
+## Next Steps
+
+The following activities will be completed
+after receiving the final industry-specific
+dataset:
+
+1. Validate the final dataset and analytical scope.
+2. Update data preprocessing and feature engineering.
+3. Retrain and validate the predictive models.
+4. Reassess model performance and feature importance.
+5. Update analytical findings and recommendations.
+6. Integrate the final results into the group's
+   Career Evaluation Product.
+
+The completed workflow provides a foundation
+for the final industry-specific analysis
+and supports integration with the group's
+market analysis and career evaluation framework.
+
