@@ -4,54 +4,39 @@ title: "Career Readiness Scorecard"
 
 ## Scoring Method
 
-The priority score multiplies the share of postings mentioning a skill
-by the student's normalized skill gap. The formula is
-`posting share × (3 − self-rating) ÷ 3 × 100`, where posting share is
-calculated from the exact counts before rounding. A higher score
-indicates a higher priority for skill development in this case study.
+For each member and skill, we multiply the share of postings mentioning the skill by the member's normalized self-rated skill gap. The formula is `posting share × (3 − self-rating) ÷ 3 × 100`. We use exact posting counts before rounding. A higher score indicates a higher learning priority for that member. The [Skill Gap Analysis](skill_gap_analysis.qmd) provides the ratings and their supporting examples.
 
 ## Results
 
-| Skill | Postings mentioning the skill | Self-rating (0–3) | Priority score (0–100) |
-|---|---:|---:|---:|
-| Project Management | 2 of 3 | 2 | 22.2 |
-| Tableau | 1 of 3 | 1 | 22.2 |
-| Power BI | 1 of 3 | 2 | 11.1 |
-| Microsoft Excel | 1 of 3 | 3 | 0.0 |
-| Communication | 1 of 3 | 3 | 0.0 |
+| Skill | Postings mentioning the skill | Jason | Arai | Teng |
+|---|---:|---:|---:|---:|
+| Project Management | 2 of 3 | 22.2 | 0.0 | 0.0 |
+| Microsoft Excel | 1 of 3 | 0.0 | 11.1 | 11.1 |
+| Power BI | 1 of 3 | 11.1 | 11.1 | 11.1 |
+| Tableau | 1 of 3 | 22.2 | 22.2 | 11.1 |
+| Communication | 1 of 3 | 0.0 | 11.1 | 0.0 |
 
-![Skill development priorities based on three job postings with usable skill data and one student's self-ratings. Higher scores indicate higher learning priority.](figures/skill_priorities.png)
+![Skill development priority scores for all three team members using a shared benchmark of three postings.](figures/skill_priorities.png)
 
 ## Sensitivity Check
 
-We removed one posting at a time and recalculated the priority scores
-using the two remaining postings and the same student self-ratings.
+We removed one posting at a time and recalculated the scores using the two remaining postings. Each member's self-ratings stayed fixed. The table lists the highest positive priority in each scenario, including ties.
 
-| Scenario | Project Management | Tableau | Power BI |
-|---|---:|---:|---:|
-| All three postings | 22.2 | 22.2 | 11.1 |
-| Exclude the Sia posting | 16.7 | 0.0 | 0.0 |
-| Exclude the Capco posting | 33.3 | 33.3 | 16.7 |
-| Exclude the Cathexis posting | 16.7 | 33.3 | 16.7 |
+| Scenario | Jason | Arai | Teng |
+|---|---|---|---|
+| All three postings | Project Management and Tableau (22.2) | Tableau (22.2) | Excel, Power BI, and Tableau (11.1) |
+| Exclude Sia | Project Management (16.7) | Communication (16.7) | No positive priority (0.0) |
+| Exclude Capco | Project Management and Tableau (33.3) | Tableau (33.3) | Excel, Power BI, and Tableau (16.7) |
+| Exclude Cathexis | Tableau (33.3) | Tableau (33.3) | Excel, Power BI, and Tableau (16.7) |
 
-Project management retained a positive priority score in every scenario.
-Tableau's score dropped to zero when we removed the only posting that
-mentioned it. For this student, project management is the more consistent
-learning priority across the scenarios. A larger sample would help
-assess Tableau's priority.
+Project management remained a positive priority for Jason in every scenario. Tableau's score fell to zero for all three members when the only posting that mentioned it was removed.
 
 ## Recommended Actions
 
-1. **Project Management.** Create a milestone and risk tracker for a team
-   project. Record deadlines, owners, and how you handled one change.
-2. **Tableau.** Recreate one view from the Microbrewery dashboard in
-   Tableau and practice explaining the main finding without guidance.
-3. **Power BI.** Improve the existing dashboard by documenting how one
-   KPI is calculated and why it matters for an operating decision.
-
-Excel and communication are strengths in the self-assessment. Prepare
-one concrete example of each to discuss in an interview.
+- **Jason.** Create a milestone and risk tracker for the next team project. For Tableau practice, recreate one view from the Microbrewery dashboard and explain the main finding.
+- **Arai.** Recreate one view from a thesis Power BI dashboard in Tableau and practice explaining the design choices independently.
+- **Teng.** Use one dataset to build an Excel summary and a dashboard view in both Power BI and Tableau. Compare which tool makes the main finding easiest to explain.
 
 ## Limitations
 
-The scorecard uses three postings with usable skill information and one graduate student's self-ratings. Each leave-one-out scenario recalculates skill shares using the two remaining postings. Tableau's priority score fell to zero when the only posting mentioning it was removed. The results illustrate development priorities for this student and should be interpreted in light of the small sample.
+The scorecard uses three postings with usable skill information and three team members' self-ratings. Each leave-one-out scenario uses only two postings. Some ratings rely on self-reported familiarity without a specific work sample. These results illustrate individual learning priorities within the team case study.
