@@ -45,7 +45,10 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9408451c020e0e5b908709d2529e2721.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7c0f67eba7e864f644f943ef9a6fd48f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,12 +106,20 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Research Introduction</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./market_analysis.html"> 
+<span class="menu-text">Market Analysis</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./skill_gap_analysis.html"> 
 <span class="menu-text">Skill Gap Analysis</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./career_evaluation.html" aria-current="page"> 
 <span class="menu-text">Career Readiness Scorecard</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./analysis/final/final_machine_learning_report.html"> 
+<span class="menu-text">Machine Learning</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -158,118 +169,123 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="scoring-method" class="level2">
 <h2 class="anchored" data-anchor-id="scoring-method">Scoring Method</h2>
-<p>The priority score multiplies the share of postings mentioning a skill by the student’s normalized skill gap. The formula is <code>posting share × (3 − self-rating) ÷ 3 × 100</code>, where posting share is calculated from the exact counts before rounding. A higher score indicates a higher priority for skill development in this case study.</p>
+<p>For each member and skill, we multiply the share of postings mentioning the skill by the member’s normalized self-rated skill gap. The formula is <code>posting share × (3 − self-rating) ÷ 3 × 100</code>. We use exact posting counts before rounding. A higher score indicates a higher learning priority for that member. The <a href="./skill_gap_analysis.html">Skill Gap Analysis</a> provides the ratings and their supporting examples.</p>
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 26%">
-<col style="width: 26%">
-<col style="width: 26%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Skill</th>
 <th style="text-align: right;">Postings mentioning the skill</th>
-<th style="text-align: right;">Self-rating (0–3)</th>
-<th style="text-align: right;">Priority score (0–100)</th>
+<th style="text-align: right;">Jason</th>
+<th style="text-align: right;">Arai</th>
+<th style="text-align: right;">Teng</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Project Management</td>
 <td style="text-align: right;">2 of 3</td>
-<td style="text-align: right;">2</td>
 <td style="text-align: right;">22.2</td>
-</tr>
-<tr class="even">
-<td>Tableau</td>
-<td style="text-align: right;">1 of 3</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">22.2</td>
-</tr>
-<tr class="odd">
-<td>Power BI</td>
-<td style="text-align: right;">1 of 3</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">11.1</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
 </tr>
 <tr class="even">
 <td>Microsoft Excel</td>
 <td style="text-align: right;">1 of 3</td>
-<td style="text-align: right;">3</td>
 <td style="text-align: right;">0.0</td>
+<td style="text-align: right;">11.1</td>
+<td style="text-align: right;">11.1</td>
+</tr>
+<tr class="odd">
+<td>Power BI</td>
+<td style="text-align: right;">1 of 3</td>
+<td style="text-align: right;">11.1</td>
+<td style="text-align: right;">11.1</td>
+<td style="text-align: right;">11.1</td>
+</tr>
+<tr class="even">
+<td>Tableau</td>
+<td style="text-align: right;">1 of 3</td>
+<td style="text-align: right;">22.2</td>
+<td style="text-align: right;">22.2</td>
+<td style="text-align: right;">11.1</td>
 </tr>
 <tr class="odd">
 <td>Communication</td>
 <td style="text-align: right;">1 of 3</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">11.1</td>
 <td style="text-align: right;">0.0</td>
 </tr>
 </tbody>
 </table>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/skill_priorities.png" class="img-fluid figure-img"></p>
-<figcaption>Skill development priorities based on three job postings with usable skill data and one student’s self-ratings. Higher scores indicate higher learning priority.</figcaption>
+<p><a href="figures/skill_priorities.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Skill development priority scores for all three team members using a shared benchmark of three postings."><img src="figures/skill_priorities.png" class="img-fluid figure-img" alt="Skill development priority scores for all three team members using a shared benchmark of three postings."></a></p>
+<figcaption>Skill development priority scores for all three team members using a shared benchmark of three postings.</figcaption>
 </figure>
 </div>
 </section>
 <section id="sensitivity-check" class="level2">
 <h2 class="anchored" data-anchor-id="sensitivity-check">Sensitivity Check</h2>
-<p>We removed one posting at a time and recalculated the priority scores using the two remaining postings and the same student self-ratings.</p>
+<p>We removed one posting at a time and recalculated the scores using the two remaining postings. Each member’s self-ratings stayed fixed. The table lists the highest positive priority in each scenario, including ties.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Scenario</th>
-<th style="text-align: right;">Project Management</th>
-<th style="text-align: right;">Tableau</th>
-<th style="text-align: right;">Power BI</th>
+<th>Jason</th>
+<th>Arai</th>
+<th>Teng</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>All three postings</td>
-<td style="text-align: right;">22.2</td>
-<td style="text-align: right;">22.2</td>
-<td style="text-align: right;">11.1</td>
+<td>Project Management and Tableau (22.2)</td>
+<td>Tableau (22.2)</td>
+<td>Excel, Power BI, and Tableau (11.1)</td>
 </tr>
 <tr class="even">
-<td>Exclude the Sia posting</td>
-<td style="text-align: right;">16.7</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
+<td>Exclude Sia</td>
+<td>Project Management (16.7)</td>
+<td>Communication (16.7)</td>
+<td>No positive priority (0.0)</td>
 </tr>
 <tr class="odd">
-<td>Exclude the Capco posting</td>
-<td style="text-align: right;">33.3</td>
-<td style="text-align: right;">33.3</td>
-<td style="text-align: right;">16.7</td>
+<td>Exclude Capco</td>
+<td>Project Management and Tableau (33.3)</td>
+<td>Tableau (33.3)</td>
+<td>Excel, Power BI, and Tableau (16.7)</td>
 </tr>
 <tr class="even">
-<td>Exclude the Cathexis posting</td>
-<td style="text-align: right;">16.7</td>
-<td style="text-align: right;">33.3</td>
-<td style="text-align: right;">16.7</td>
+<td>Exclude Cathexis</td>
+<td>Tableau (33.3)</td>
+<td>Tableau (33.3)</td>
+<td>Excel, Power BI, and Tableau (16.7)</td>
 </tr>
 </tbody>
 </table>
-<p>Project management retained a positive priority score in every scenario. Tableau’s score dropped to zero when we removed the only posting that mentioned it. For this student, project management is the more consistent learning priority across the scenarios. A larger sample would help assess Tableau’s priority.</p>
+<p>Project management remained a positive priority for Jason in every scenario. Tableau’s score fell to zero for all three members when the only posting that mentioned it was removed.</p>
 </section>
 <section id="recommended-actions" class="level2">
 <h2 class="anchored" data-anchor-id="recommended-actions">Recommended Actions</h2>
-<ol type="1">
-<li><strong>Project Management.</strong> Create a milestone and risk tracker for a team project. Record deadlines, owners, and how you handled one change.</li>
-<li><strong>Tableau.</strong> Recreate one view from the Microbrewery dashboard in Tableau and practice explaining the main finding without guidance.</li>
-<li><strong>Power BI.</strong> Improve the existing dashboard by documenting how one KPI is calculated and why it matters for an operating decision.</li>
-</ol>
-<p>Excel and communication are strengths in the self-assessment. Prepare one concrete example of each to discuss in an interview.</p>
+<ul>
+<li><strong>Jason.</strong> Create a milestone and risk tracker for the next team project. For Tableau practice, recreate one view from the Microbrewery dashboard and explain the main finding.</li>
+<li><strong>Arai.</strong> Recreate one view from a thesis Power BI dashboard in Tableau and practice explaining the design choices independently.</li>
+<li><strong>Teng.</strong> Use one dataset to build an Excel summary and a dashboard view in both Power BI and Tableau. Compare which tool makes the main finding easiest to explain.</li>
+</ul>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
-<p>This scorecard uses three postings with usable skill information and one student’s self-ratings. A single posting changes a skill’s observed share by about 33 percentage points, so the ranking is illustrative.</p>
+<p>The scorecard uses three postings with usable skill information and three team members’ self-ratings. Each leave-one-out scenario uses only two postings. Some ratings rely on self-reported familiarity without a specific work sample. These results illustrate individual learning priorities within the team case study.</p>
 
 
 </section>
@@ -348,7 +364,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/Jet-teng\.github\.io\/AD688-Group-4-team-project\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -676,6 +692,51 @@ ul.task-list li input[type="checkbox"] {
   });
   </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Boston University | Metropolitan College</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>AD688 | Group 4</p>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

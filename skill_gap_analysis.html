@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9408451c020e0e5b908709d2529e2721.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7c0f67eba7e864f644f943ef9a6fd48f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -103,12 +103,20 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Research Introduction</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./market_analysis.html"> 
+<span class="menu-text">Market Analysis</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link active" href="./skill_gap_analysis.html" aria-current="page"> 
 <span class="menu-text">Skill Gap Analysis</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./career_evaluation.html"> 
 <span class="menu-text">Career Readiness Scorecard</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./analysis/final/final_machine_learning_report.html"> 
+<span class="menu-text">Machine Learning</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -128,7 +136,8 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#job-posting-sample" id="toc-job-posting-sample" class="nav-link active" data-scroll-target="#job-posting-sample">Job Posting Sample</a></li>
   <li><a href="#preliminary-skill-benchmark" id="toc-preliminary-skill-benchmark" class="nav-link" data-scroll-target="#preliminary-skill-benchmark">Preliminary Skill Benchmark</a></li>
-  <li><a href="#student-skill-assessment" id="toc-student-skill-assessment" class="nav-link" data-scroll-target="#student-skill-assessment">Student Skill Assessment</a></li>
+  <li><a href="#team-skill-self-assessment" id="toc-team-skill-self-assessment" class="nav-link" data-scroll-target="#team-skill-self-assessment">Team Skill Self-Assessment</a></li>
+  <li><a href="#basis-for-the-ratings" id="toc-basis-for-the-ratings" class="nav-link" data-scroll-target="#basis-for-the-ratings">Basis for the Ratings</a></li>
   </ul>
 </nav>
     </div>
@@ -157,7 +166,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="job-posting-sample" class="level2">
 <h2 class="anchored" data-anchor-id="job-posting-sample">Job Posting Sample</h2>
 <p>We analyzed 2,401 cleaned MET Career Compass postings in NAICS 5416. To identify early-career Business Analyst roles, we selected postings with “Business Analyst” in the title and excluded titles containing Senior, Lead, Staff, or Managing. We kept postings with a reported or text-extracted minimum experience requirement of 0–2 years and excluded imputed experience values.</p>
-<p>Five postings met these preliminary criteria. Two lacked usable skill information, so we calculated skill frequencies using the three postings with usable data. The interpretation of recorded zero-year values still needs confirmation.</p>
+<p>Five postings met the early-career criteria. Two lacked usable skill information, so skill frequencies are based on the remaining three postings. We retained zero-year minimums when the value was reported in the original structured field or extracted from the job description. We excluded values imputed using the job-title median. A recorded minimum of zero years does not necessarily mean the employer explicitly stated that no prior experience was required.</p>
 </section>
 <section id="preliminary-skill-benchmark" class="level2">
 <h2 class="anchored" data-anchor-id="preliminary-skill-benchmark">Preliminary Skill Benchmark</h2>
@@ -202,60 +211,105 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>The table shows the five skills selected for the student assessment. A posting can mention several skills. The sample provides an illustrative benchmark for the scorecard, and each posting changes a skill’s observed share by about 33 percentage points.</p>
+<p>The table shows the five skills selected for the team assessment. A posting can mention several skills. This three-posting sample provides an illustrative benchmark for the scorecard. Each posting accounts for one-third of the denominator.</p>
 </section>
-<section id="student-skill-assessment" class="level2">
-<h2 class="anchored" data-anchor-id="student-skill-assessment">Student Skill Assessment</h2>
-<p>This case study uses one graduate student’s self-assessment. On the 0–3 scale, <strong>0</strong> means no experience, <strong>1</strong> means able to complete tasks with guidance, <strong>2</strong> means able to complete tasks independently, and <strong>3</strong> means able to work independently and explain the results and trade-offs.</p>
+<section id="team-skill-self-assessment" class="level2">
+<h2 class="anchored" data-anchor-id="team-skill-self-assessment">Team Skill Self-Assessment</h2>
+<p>All three team members rated the same five skills. On the 0–3 scale, <strong>0</strong> means no hands-on experience, <strong>1</strong> means able to complete basic tasks with guidance, <strong>2</strong> means able to complete tasks independently, and <strong>3</strong> means able to work independently and explain the results and trade-offs.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 21%">
-<col style="width: 28%">
-<col style="width: 28%">
-<col style="width: 21%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Skill</th>
-<th style="text-align: right;">Postings mentioning the skill</th>
-<th style="text-align: right;">Self-rating (0–3)</th>
-<th>Experience or basis for rating</th>
+<th style="text-align: right;">Jason</th>
+<th style="text-align: right;">Arai</th>
+<th style="text-align: right;">Teng</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Project Management</td>
-<td style="text-align: right;">2 of 3</td>
 <td style="text-align: right;">2</td>
-<td>Set up the Quarto site, verified that the initial pages rendered locally, and opened a pull request for team review.</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
 </tr>
 <tr class="even">
 <td>Microsoft Excel</td>
-<td style="text-align: right;">1 of 3</td>
 <td style="text-align: right;">3</td>
-<td>Self-reported ability to complete Excel tasks independently and explain the results and trade-offs.</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="odd">
 <td>Power BI</td>
-<td style="text-align: right;">1 of 3</td>
 <td style="text-align: right;">2</td>
-<td>Built a dashboard to present sales and operating KPIs for the Microbrewery project.</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="even">
 <td>Tableau</td>
-<td style="text-align: right;">1 of 3</td>
 <td style="text-align: right;">1</td>
-<td>Self-reported ability to complete basic Tableau tasks with guidance.</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="odd">
 <td>Communication</td>
-<td style="text-align: right;">1 of 3</td>
 <td style="text-align: right;">3</td>
-<td>Coordinated with suppliers to confirm purchasing requirements and follow up on shipments.</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
 </tr>
 </tbody>
 </table>
-<p>Project management and Tableau are the two highest learning priorities in the <a href="./career_evaluation.html">Career Readiness Scorecard</a>. Project management appeared in more postings, while Tableau had a larger self-assessed skill gap.</p>
+</section>
+<section id="basis-for-the-ratings" class="level2">
+<h2 class="anchored" data-anchor-id="basis-for-the-ratings">Basis for the Ratings</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Skill</th>
+<th>Jason</th>
+<th>Arai</th>
+<th>Teng</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Project Management</td>
+<td>Set up the Quarto site, tested the pages, and opened a pull request for team review.</td>
+<td>Previously worked as a project manager.</td>
+<td>Worked as a project manager.</td>
+</tr>
+<tr class="even">
+<td>Microsoft Excel</td>
+<td>Self-reported ability to work independently and explain results and trade-offs.</td>
+<td>Used Excel in AD 571 coursework.</td>
+<td>Self-rating only.</td>
+</tr>
+<tr class="odd">
+<td>Power BI</td>
+<td>Built a sales and operating KPI dashboard for the Microbrewery project.</td>
+<td>Used Power BI for thesis dashboards.</td>
+<td>Reported basic familiarity.</td>
+</tr>
+<tr class="even">
+<td>Tableau</td>
+<td>Reported ability to complete basic tasks with guidance.</td>
+<td>Reported basic familiarity.</td>
+<td>Reported basic familiarity.</td>
+</tr>
+<tr class="odd">
+<td>Communication</td>
+<td>Coordinated with suppliers on purchasing requirements and shipments.</td>
+<td>Self-rating only.</td>
+<td>Previously worked in sales.</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="./career_evaluation.html">Career Readiness Scorecard</a> combines each member’s ratings with the same posting benchmark to identify individual learning priorities.</p>
 
 
 </section>
@@ -334,7 +388,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/Jet-teng\.github\.io\/AD688-Group-4-team-project\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -662,6 +716,19 @@ ul.task-list li input[type="checkbox"] {
   });
   </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Boston University | Metropolitan College</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>AD688 | Group 4</p>
+</div>
+  </div>
+</footer>
 
 
 

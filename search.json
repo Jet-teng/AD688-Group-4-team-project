@@ -1,52 +1,311 @@
 [
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Consulting Career Readiness",
+    "objectID": "analysis/final/final_machine_learning_report.html",
+    "href": "analysis/final/final_machine_learning_report.html",
+    "title": "Salary Prediction and Career Evaluation",
     "section": "",
-    "text": "This project helps graduate students prepare for early-career Business Analyst roles in management, scientific, and technical consulting services (NAICS 5416).\nUsing MET Career Compass job postings, we will identify frequently requested skills and compare them with a student skill profile. The results will help students decide what to learn next and which experiences to highlight when applying.\nRead the research introduction"
+    "text": "NoteFinal Analysis Scope\n\n\n\nThis report presents the final machine learning analysis for the AD688 Group 4 Consulting Career Readiness Project.\nThe analysis uses the cleaned consulting-industry dataset provided by the team’s data engineering component and focuses on observed annual salaries for analyst positions.\nEmployer-grouped cross-validation, deduplication, sensitivity analysis, and prediction reliability assessment are used to evaluate model generalization and practical applicability.\nThe results are intended to support career evaluation and labor market understanding rather than provide precise individual salary forecasts."
   },
   {
-    "objectID": "career_evaluation.html",
-    "href": "career_evaluation.html",
-    "title": "Career Readiness Scorecard",
+    "objectID": "analysis/final/final_machine_learning_report.html#key-findings",
+    "href": "analysis/final/final_machine_learning_report.html#key-findings",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "1.1 Key Findings",
+    "text": "1.1 Key Findings\n\nShallow Random Forest achieves the lowest pooled out-of-fold prediction error among the evaluated models.\nIts improvement over the mean salary baseline is marginal, indicating limited additional predictive value.\nAll evaluated models produce negative pooled out-of-fold R-squared values, indicating weak generalization to unseen employers.\nEmployer concentration and limited sample size substantially constrain model development.\nSensitivity analysis demonstrates that model performance remains weak after excluding the dominant employer.\nThe mean salary baseline outperforms all machine learning models within the early-career analyst population.\nSalary predictions tend to concentrate near the overall salary mean, overestimating lower observed salaries and underestimating higher observed salaries."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#practical-implications",
+    "href": "analysis/final/final_machine_learning_report.html#practical-implications",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "1.2 Practical Implications",
+    "text": "1.2 Practical Implications\nThe findings suggest that the available dataset is more suitable for descriptive salary benchmarking and career readiness evaluation than for precise individual salary prediction.\nMachine learning should therefore be treated as an exploratory analytical component of the Consulting Career Readiness platform rather than a production-ready salary forecasting system.\nObserved salary distributions, experience requirements, skill demand, and employer diversity should remain the primary sources of career decision support.\n\n\n\n\nTable 1: Executive summary of pooled out-of-fold model performance.\n\n\n\n\n\n\nModel\nRMSE\nMAE\nR-squared\n\n\n\n\nShallow Random Forest\n$43,126.25\n$32,222.39\n-0.0581\n\n\nMean Salary Baseline\n$43,174.92\n$33,107.66\n-0.0605\n\n\nRidge Regression\n$47,685.30\n$35,327.53\n-0.2936\n\n\nLinear Regression\n$57,556.69\n$43,025.15\n-0.8846"
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#research-background",
+    "href": "analysis/final/final_machine_learning_report.html#research-background",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "2.1 Research Background",
+    "text": "2.1 Research Background\nThe consulting industry requires professionals to combine analytical capabilities, business knowledge, communication skills, and problem-solving abilities.\nFor graduate students preparing to enter this industry, understanding employer requirements and compensation patterns can support more informed career decisions.\nThis machine learning component complements the market analysis and career readiness assessment by investigating whether available job posting characteristics can support reliable salary prediction."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#research-question",
+    "href": "analysis/final/final_machine_learning_report.html#research-question",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "2.2 Research Question",
+    "text": "2.2 Research Question\nCan observable job posting characteristics provide sufficient predictive information to estimate annual salaries for analyst positions within the consulting industry?"
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#analytical-objectives",
+    "href": "analysis/final/final_machine_learning_report.html#analytical-objectives",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "2.3 Analytical Objectives",
+    "text": "2.3 Analytical Objectives\nThe machine learning analysis addresses five primary objectives:\n\nEvaluate the feasibility of salary prediction using observed job posting characteristics.\nCompare regression models against a simple mean salary baseline.\nAssess predictive generalization across employers through grouped cross-validation.\nInvestigate the effects of employer concentration, sample size, and occupational scope through sensitivity analysis.\nTranslate predictive findings into practical recommendations for graduate students evaluating consulting career opportunities."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#project-alignment",
+    "href": "analysis/final/final_machine_learning_report.html#project-alignment",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "2.4 Project Alignment",
+    "text": "2.4 Project Alignment\nThe machine learning component supports the broader Consulting Career Readiness product through three complementary areas:\n\nLabor market understanding\nSkill development prioritization\nEvidence-based career decision support\n\nRather than assuming that machine learning will necessarily improve career evaluation, this study empirically assesses whether predictive modeling provides meaningful additional value."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#data-source",
+    "href": "analysis/final/final_machine_learning_report.html#data-source",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "3.1 Data Source",
+    "text": "3.1 Data Source\nThe analysis uses the cleaned job posting dataset prepared by the data engineering component of the AD688 Group 4 project.\nThe dataset originates from the MET Career Compass labor market data and focuses on the following industry classification:\nNAICS 5416 — Management, Scientific, and Technical Consulting Services.\nThe cleaned dataset contains 2,401 job postings and 21 variables covering occupational, geographic, educational, experience, compensation, and skill-related information."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#dataset-characteristics",
+    "href": "analysis/final/final_machine_learning_report.html#dataset-characteristics",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "3.2 Dataset Characteristics",
+    "text": "3.2 Dataset Characteristics\nThe available job posting information includes:\n\nJob posting identifiers and publication dates\nIndustry classification\nOccupational titles\nEmployer information\nGeographic information\nEducational requirements\nMinimum experience requirements\nAnnual salary information\nSalary imputation indicators\nProfessional and technical skills\n\nThese variables provide the foundation for market analysis, career readiness assessment, and exploratory predictive modeling."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#modeling-population",
+    "href": "analysis/final/final_machine_learning_report.html#modeling-population",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "3.3 Modeling Population",
+    "text": "3.3 Modeling Population\nThe original consulting dataset includes occupations beyond the project’s primary Business Analyst career pathway.\nTo improve occupational relevance, the modeling population focuses on Business Analyst and Management Analyst postings.\nOnly records with observed annual salaries are retained for predictive modeling.\nSalary-imputed observations are excluded to prevent the models from learning artificially generated target values.\nFollowing occupational filtering and similarity-based deduplication, the primary modeling population contains 74 postings from 36 distinct employers.\nA separate early-career analyst population of 37 postings is retained for sensitivity analysis.\nThe broader analyst population is used for exploratory model development, while the early-career population provides a more directly relevant assessment of the project’s target career pathway.\n\n\n\n\nTable 2: Summary of the cleaned consulting job posting dataset.\n\n\n\n\n\n\nDataset\nRows\nColumns\nMemory_KB\n\n\n\n\nConsulting Postings (CSV)\n2401\n21\n957.435\n\n\nConsulting Postings (Parquet)\n2401\n21\n1127.46\n\n\nPosting Skills Long\n10624\n2\n299.214\n\n\nSkill Matrix Top 50\n2401\n51\n956.777\n\n\nSkills Frequency\n61\n3\n2.40039\n\n\n\n\n\n\n\n\n\n\n\n\nTable 3: Refined analytical populations used for predictive modeling and sensitivity analysis.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDataset\nRecords\nCompanies\nLargest_Company\nLargest_Company_Share_Pct\nMean_Salary\nMedian_Salary\nUnique_Salaries\n\n\n\n\nOriginal Analyst Dataset\n290\n36\nHibu\n78.9655\n103057\n100000\n58\n\n\nDeduplicated Analyst Dataset\n74\n36\nHibu\n24.3243\n110583\n102250\n58\n\n\nOriginal Early-career Dataset\n250\n18\nHibu\n91.6\n100448\n99500\n32\n\n\nDeduplicated Early-career Dataset\n37\n18\nHibu\n48.6486\n99757.1\n99500\n32"
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#observed-salary-selection",
+    "href": "analysis/final/final_machine_learning_report.html#observed-salary-selection",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "4.1 Observed Salary Selection",
+    "text": "4.1 Observed Salary Selection\nReliable supervised learning requires meaningful and independently observed target values.\nThe cleaned consulting dataset contains both observed and imputed annual salary information.\nAlthough imputed salaries may be useful for certain descriptive analyses when clearly identified, their inclusion as training targets could introduce artificial relationships into predictive models.\nTherefore, the target variable is defined as:\n\\[\ny_i = \\text{Observed Annual Salary}_i\n\\]\nOnly valid, positive, and non-imputed annual salary observations are included in the modeling population.\nThis decision prioritizes target reliability over maximizing the available sample size."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#similarity-based-deduplication",
+    "href": "analysis/final/final_machine_learning_report.html#similarity-based-deduplication",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "4.2 Similarity-Based Deduplication",
+    "text": "4.2 Similarity-Based Deduplication\nRepeated or highly similar job advertisements may disproportionately influence model training and evaluation.\nA similarity-based deduplication procedure is applied using selected job posting characteristics to reduce the influence of potentially repeated advertisements.\nThe procedure substantially reduces the number of eligible modeling observations but improves the balance of the analytical population.\nHowever, similarity-based deduplication cannot definitively distinguish duplicate advertisements from separate legitimate job opportunities with similar characteristics.\n\n\n\n\n\n\nFigure 1: Impact of similarity-based deduplication on modeling sample size."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#employer-concentration",
+    "href": "analysis/final/final_machine_learning_report.html#employer-concentration",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "4.3 Employer Concentration",
+    "text": "4.3 Employer Concentration\nEmployer representation is an important consideration when evaluating the generalizability of salary prediction models.\nBefore deduplication, the observed-salary analyst population exhibited substantial concentration in a single employer.\nThe dominant employer accounted for approximately 79% of the available observed-salary analyst postings.\nFollowing deduplication, its representation decreased to approximately 24.3% of the primary modeling population.\nNevertheless, employer concentration remained substantial, particularly within the early-career analyst population.\nThis creates two methodological concerns:\n\nModels may learn patterns associated with a dominant employer rather than broader consulting labor market relationships.\nConventional random train-test splitting may produce overly optimistic performance estimates when related postings from the same employer appear in both datasets.\n\nTo address these concerns, the analysis implements employer-grouped cross-validation and additional sensitivity analyses.\n\n\n\n\n\n\nFigure 2: Employer concentration before and after similarity-based deduplication."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#data-quality-implications",
+    "href": "analysis/final/final_machine_learning_report.html#data-quality-implications",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "4.4 Data Quality Implications",
+    "text": "4.4 Data Quality Implications\nThe data preparation process highlights a fundamental trade-off between sample size and analytical reliability.\nRetaining more observations could increase the apparent size of the training dataset but may also introduce imputed targets, repeated advertisements, and excessive employer concentration.\nThe final modeling population prioritizes:\n\nObserved salary reliability\nOccupational relevance\nReduced posting duplication\nEmployer-independent evaluation\nTransparent methodological limitations\n\nThese decisions provide a more conservative foundation for assessing the practical feasibility of salary prediction.\nThe resulting sample size remains limited, and the findings should therefore be interpreted as exploratory rather than representative of the entire consulting labor market."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#model-stability-across-folds",
+    "href": "analysis/final/final_machine_learning_report.html#model-stability-across-folds",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "5.1 Model Stability Across Folds",
+    "text": "5.1 Model Stability Across Folds\nAlthough pooled out-of-fold performance provides an overall assessment of predictive accuracy, individual cross-validation folds reveal additional information about model stability and generalization.\nThe employer-grouped validation framework produces different employer compositions across the five validation folds.\nConsequently, model performance may vary depending on the salary distributions and job characteristics of the employers included in each validation subset.\nShallow Random Forest outperforms the mean salary baseline in three of the five validation folds.\nHowever, its relative performance varies substantially across folds.\nThis variability suggests that the predictive relationships learned from the available features are not consistently transferable across employers.\n\n5.1.1 Fold-Level Prediction Performance\n\n\n\n\n\n\nFigure 3: RMSE comparison across employer-grouped cross-validation folds.\n\n\n\n\n\n5.1.2 Training and Validation Performance\n\n\n\n\n\n\nFigure 4: Training and validation prediction errors across regression models.\n\n\n\n\n\n5.1.3 Comprehensive Diagnostic Dashboard\nThe following dashboard provides an integrated view of fold-level RMSE, MAE, baseline-relative improvements, and model generalization.\nClick the dashboard to enlarge the figure in the HTML report.\n\n\n\n\n\n\nFigure 5: Comprehensive employer-grouped cross-validation diagnostic dashboard."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#model-generalization-and-overfitting",
+    "href": "analysis/final/final_machine_learning_report.html#model-generalization-and-overfitting",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "5.2 Model Generalization and Overfitting",
+    "text": "5.2 Model Generalization and Overfitting\nThe comparison between training and validation performance provides additional evidence regarding model generalization.\nLinear Regression exhibits a substantial difference between training and validation prediction errors.\nRidge Regression reduces this difference through regularization but does not achieve better pooled predictive performance than the mean salary baseline.\nShallow Random Forest also demonstrates a training-validation performance gap, despite its restricted tree depth and minimum leaf size.\nThese findings are consistent with overfitting and limited generalization in a small and heterogeneous dataset.\n\n\n\n\nTable 4: Training and validation performance across regression models.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nModel\nMean_Training_RMSE\nMean_Validation_RMSE\nValidation_RMSE_Std\nMinimum_Validation_RMSE\nMaximum_Validation_RMSE\nMean_Training_R2\nMean_Validation_R2\nMean_RMSE_Gap\nMean_R2_Gap\n\n\n\n\nMean Salary Baseline\n41673.4\n41951.7\n14840.7\n24552.1\n65188.4\n0\n-0.53\n278.31\n0.53\n\n\nLinear Regression\n28138.2\n55847.2\n20471.1\n28957.5\n79412.4\n0.54\n-1.95\n27709\n2.49\n\n\nRidge Regression\n32379.3\n45491.3\n20102.5\n13925.2\n61615.7\n0.39\n-0.56\n13111.9\n0.96\n\n\nShallow Random Forest\n32475.3\n41622.2\n16438.5\n17532.4\n59445.5\n0.39\n-0.38\n9146.87\n0.77\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nImportantCross-Validation Finding\n\n\n\nShallow Random Forest achieves the lowest overall prediction error, but its performance advantage is not consistent across employers.\nThe observed variation across validation folds limits confidence in its practical generalizability."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#sensitivity-analysis-framework",
+    "href": "analysis/final/final_machine_learning_report.html#sensitivity-analysis-framework",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "6.1 Sensitivity Analysis Framework",
+    "text": "6.1 Sensitivity Analysis Framework\nSensitivity analysis is conducted to evaluate whether the primary modeling conclusions remain consistent under alternative analytical populations.\nThree modeling populations are examined.\n\n\n\n\n\n\n\n\n\nPopulation\nObservations\nEmployers\nAnalytical Purpose\n\n\n\n\nPrimary Analyst Population\n74\n36\nMain exploratory analysis\n\n\nExcluding Dominant Employer\n56\n35\nAssess employer concentration\n\n\nEarly-Career Analyst Population\n37\n18\nAssess target career relevance\n\n\n\nEach population is independently evaluated using five-fold employer-grouped cross-validation.\nAll four regression approaches are retrained and evaluated within each analytical population.\nPreprocessing and skill selection are performed independently within the training portion of each fold.\nThis framework produces 60 model fits and 668 out-of-fold predictions across the three analytical populations."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#sensitivity-analysis-visualizations",
+    "href": "analysis/final/final_machine_learning_report.html#sensitivity-analysis-visualizations",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "6.2 Sensitivity Analysis Visualizations",
+    "text": "6.2 Sensitivity Analysis Visualizations\n\n6.2.1 RMSE Comparison\nThe RMSE comparison evaluates the predictive performance of all four regression models across the three analytical populations.\n\n\n\n\n\n\nFigure 6: Root mean squared error across analytical populations.\n\n\n\n\n\n6.2.2 MAE Comparison\nThe MAE comparison provides an interpretable assessment of average absolute salary prediction errors in US dollars.\n\n\n\n\n\n\nFigure 7: Mean absolute error across analytical populations.\n\n\n\n\n\n6.2.3 R-squared Comparison\nAll evaluated models produce negative out-of-fold R-squared values across the three analytical populations.\n\n\n\n\n\n\nFigure 8: Out-of-fold R-squared comparison across analytical populations.\n\n\n\n\n\n6.2.4 Baseline Improvement\nPositive percentages indicate improvement relative to the mean salary baseline, while negative percentages indicate performance deterioration.\n\n\n\n\n\n\nFigure 9: Baseline-relative RMSE improvement across analytical populations.\n\n\n\n\n\n6.2.5 Comprehensive Sensitivity Dashboard\nThe comprehensive dashboard provides an integrated overview of all four evaluation perspectives.\nClick the dashboard to enlarge the figure in the HTML report.\n\n\n\n\n\n\nFigure 10: Comprehensive sensitivity analysis dashboard."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#sensitivity-analysis-results",
+    "href": "analysis/final/final_machine_learning_report.html#sensitivity-analysis-results",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "6.3 Sensitivity Analysis Results",
+    "text": "6.3 Sensitivity Analysis Results\n\n6.3.1 Primary Analyst Population\nShallow Random Forest achieves the lowest pooled RMSE of approximately $43,126.\nHowever, its improvement over the mean salary baseline is only 0.11%.\n\n\n6.3.2 Excluding the Dominant Employer\nAfter excluding the dominant employer, the modeling population decreases to 56 observations representing 35 employers.\nShallow Random Forest remains the lowest-RMSE model, with an RMSE of approximately $48,869.\nIts improvement over the mean salary baseline remains marginal at approximately 0.14%.\nThis finding indicates that the weak predictive performance cannot be attributed exclusively to the dominant employer.\n\n\n6.3.3 Early-Career Analyst Population\nThe early-career analyst population contains 37 observations representing 18 employers.\nThis population is more closely aligned with the intended users of the Consulting Career Readiness platform.\nWithin this population, the mean salary baseline achieves the lowest RMSE of approximately $33,313.\nShallow Random Forest produces an RMSE of approximately $35,696, representing a 7.15% deterioration relative to the baseline.\nAll evaluated models continue to produce negative pooled out-of-fold R-squared values.\nThese results provide no evidence that increased model complexity improves salary prediction for the project’s target early-career population.\n\n\n\n\nTable 5: Best-performing regression model within each analytical population.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPopulation\nModel\nObservations\nRMSE\nMAE\nR2\nMean_Actual_Salary\nMean_Predicted_Salary\nMean_Residual\nRMSE_Rank\nBaseline_RMSE\nBaseline_MAE\nBaseline_R2\nRMSE_Improvement_Pct\nMAE_Improvement_Pct\nR2_Improvement\nBeats_Baseline_RMSE\nBeats_Baseline_MAE\n\n\n\n\nAnalysts Excluding Hibu\nShallow Random Forest\n56\n48868.6\n38110.8\n-0.1048\n115538\n113097\n2441.56\n1\n48937.1\n38906.2\n-0.1079\n0.14\n2.0446\n0.0031\nTrue\nTrue\n\n\nEarly-career Analysts\nMean Salary Baseline\n37\n33313.4\n25196.8\n-0.0598\n99757.1\n101519\n-1761.53\n1\n33313.4\n25196.8\n-0.0598\n0\n0\n0\nFalse\nFalse\n\n\nPrimary Analyst Population\nShallow Random Forest\n74\n43126.2\n32222.4\n-0.0581\n110583\n112953\n-2370.06\n1\n43174.9\n33107.7\n-0.0605\n0.1127\n2.6739\n0.0024\nTrue\nTrue\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nImportantSensitivity Analysis Finding\n\n\n\nThe primary conclusion remains consistent across alternative modeling populations.\nMachine learning provides negligible improvements over the mean salary baseline in the broader analyst populations and performs worse than the baseline in the early-career population.\nThe available evidence does not support the deployment of an individual salary prediction system."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#residual-analysis",
+    "href": "analysis/final/final_machine_learning_report.html#residual-analysis",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "7.1 Residual Analysis",
+    "text": "7.1 Residual Analysis\nResidual analysis is conducted to investigate systematic prediction errors that may not be fully captured by aggregate performance metrics.\nThe residual for observation \\(i\\) is defined as:\n\\[\ne_i = y_i - \\hat{y}_i\n\\]\nA positive residual indicates that the model underestimates the observed annual salary.\nA negative residual indicates that the model overestimates the observed annual salary.\nAlthough aggregate residual averages may appear relatively small, individual prediction errors can remain substantial.\nPositive and negative prediction errors may offset one another, making average residuals insufficient as standalone measures of predictive reliability.\n\n\n\n\n\n\nFigure 11: Observed versus predicted annual salaries across the four regression models."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#salary-range-analysis",
+    "href": "analysis/final/final_machine_learning_report.html#salary-range-analysis",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "7.2 Salary Range Analysis",
+    "text": "7.2 Salary Range Analysis\nTo further investigate prediction behavior, the primary modeling population is divided into four groups based on observed annual salary.\n\n\n\nObserved Annual Salary\nObservations\n\n\n\n\nBelow $80,000\n16\n\n\n$80,000 to below $100,000\n15\n\n\n$100,000 to below $130,000\n23\n\n\n$130,000 and above\n20\n\n\n\nThe analysis compares observed and predicted salaries within each salary range.\nThis provides a more detailed understanding of prediction errors across different compensation levels.\nBecause these groups are defined using observed salaries, the results represent retrospective diagnostic analysis rather than prospective prediction categories.\n\n\n\n\n\n\nFigure 12: Observed and predicted annual salaries across compensation ranges."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#systematic-prediction-bias",
+    "href": "analysis/final/final_machine_learning_report.html#systematic-prediction-bias",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "7.3 Systematic Prediction Bias",
+    "text": "7.3 Systematic Prediction Bias\nThe salary range analysis reveals a pronounced tendency for predictions to concentrate near the overall salary mean.\nFor Shallow Random Forest:\n\nLower-salary observations are substantially overestimated.\nMiddle-salary observations generally produce smaller prediction errors.\nHigher-salary observations are substantially underestimated.\n\nThis behavior is consistent with regression toward the mean and indicates that the available predictors provide limited information for distinguishing compensation levels.\n\n\n\n\n\n\nFigure 13: Mean salary prediction residuals across observed compensation ranges."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#business-implications-of-prediction-bias",
+    "href": "analysis/final/final_machine_learning_report.html#business-implications-of-prediction-bias",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "7.4 Business Implications of Prediction Bias",
+    "text": "7.4 Business Implications of Prediction Bias\nSystematic salary prediction errors have important implications for career decision support.\nOverestimating lower-paying positions may create unrealistic compensation expectations for job seekers.\nUnderestimating higher-paying positions may obscure potentially attractive career opportunities.\nTherefore, individual salary predictions should not be presented as reliable compensation expectations.\nDescriptive salary benchmarks and observed compensation distributions provide a more transparent foundation for career evaluation within the available dataset."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#prediction-error-tolerance",
+    "href": "analysis/final/final_machine_learning_report.html#prediction-error-tolerance",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "8.1 Prediction Error Tolerance",
+    "text": "8.1 Prediction Error Tolerance\nAlthough RMSE and MAE provide useful measures of aggregate predictive performance, job seekers may benefit from a more intuitive assessment of prediction reliability.\nPrediction reliability is evaluated using relative absolute prediction error:\n\\[\nAPE_i =\n\\frac{|y_i-\\hat{y}_i|}{y_i}\\times 100\n\\]\nThree error tolerance thresholds are examined:\n\nWithin 10% of observed salary\nWithin 20% of observed salary\nWithin 30% of observed salary\n\nThese thresholds provide an empirical assessment of prediction accuracy across the evaluated salary observations.\n\n\n\n\n\n\nFigure 14: Prediction reliability across relative error tolerance thresholds."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#reliability-comparison-across-models",
+    "href": "analysis/final/final_machine_learning_report.html#reliability-comparison-across-models",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "8.2 Reliability Comparison Across Models",
+    "text": "8.2 Reliability Comparison Across Models\n\n\n\nModel\nWithin 10%\nWithin 20%\nWithin 30%\n\n\n\n\nMean Salary Baseline\n20.27%\n44.59%\n63.51%\n\n\nLinear Regression\n16.22%\n32.43%\n51.35%\n\n\nRidge Regression\n27.03%\n44.59%\n54.05%\n\n\nShallow Random Forest\n29.73%\n50.00%\n60.81%\n\n\n\nShallow Random Forest achieves the highest proportion of predictions within the 10% and 20% error tolerance thresholds.\nHowever, only half of its predictions fall within 20% of the observed annual salary.\nThe mean salary baseline achieves the highest proportion of predictions within the 30% error tolerance threshold.\nThese results demonstrate that no evaluated model provides consistently reliable individual salary predictions.\n\n\n\n\n\n\nFigure 15: Composition of relative salary prediction errors across regression models.\n\n\n\n\n\n\n\n\n\nImportantPrediction Reliability Finding\n\n\n\nApproximately 39.19% of Random Forest predictions exceed a relative absolute error of 30%.\nThese empirical error tolerance results should not be interpreted as statistical prediction intervals or guarantees of future prediction accuracy."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#employer-concentration-and-model-performance",
+    "href": "analysis/final/final_machine_learning_report.html#employer-concentration-and-model-performance",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "9.1 Employer Concentration and Model Performance",
+    "text": "9.1 Employer Concentration and Model Performance\nThe primary analytical population contains 74 observations representing 36 employers.\nDespite similarity-based deduplication, the dominant employer continues to account for a substantial proportion of observations.\nEmployer-level evaluation is therefore conducted to investigate whether aggregate model performance is disproportionately influenced by employer representation.\nPrediction errors are compared between the dominant employer and all remaining employers using the primary out-of-fold predictions.\n\n\n\n\n\n\nFigure 16: Prediction performance across dominant and remaining employer groups.\n\n\n\nShallow Random Forest achieves substantially lower prediction errors for the dominant employer than for the remaining employers.\nIts RMSE is approximately $17,532 for the dominant employer, compared with approximately $48,568 for the remaining employers.\nThis difference demonstrates substantial heterogeneity in predictive performance across employer groups.\nThese subgroup results are based on the primary out-of-fold predictions and should be distinguished from the independently retrained sensitivity analysis that excludes the dominant employer."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#posting-weighted-and-employer-weighted-evaluation",
+    "href": "analysis/final/final_machine_learning_report.html#posting-weighted-and-employer-weighted-evaluation",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "9.2 Posting-Weighted and Employer-Weighted Evaluation",
+    "text": "9.2 Posting-Weighted and Employer-Weighted Evaluation\nTwo complementary evaluation perspectives are examined.\nPosting-weighted evaluation assigns equal importance to each job posting.\nEmployer-weighted evaluation assigns equal importance to each employer, reducing the influence of employers with larger numbers of observations.\n\n\n\nModel\nPosting-Weighted RMSE\nEmployer-Weighted RMSE\n\n\n\n\nMean Salary Baseline\n$43,175\n$44,424\n\n\nLinear Regression\n$57,557\n$55,559\n\n\nRidge Regression\n$47,685\n$48,748\n\n\nShallow Random Forest\n$43,126\n$44,160\n\n\n\n\n\n\n\n\n\nFigure 17: Comparison of posting-weighted and employer-weighted prediction performance.\n\n\n\nShallow Random Forest achieves the lowest RMSE under both evaluation perspectives.\nHowever, its advantage over the mean salary baseline remains marginal.\nThe employer-weighted evaluation therefore supports the primary conclusion that additional model complexity provides limited practical predictive value."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#implications-for-consulting-career-readiness",
+    "href": "analysis/final/final_machine_learning_report.html#implications-for-consulting-career-readiness",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "10.1 Implications for Consulting Career Readiness",
+    "text": "10.1 Implications for Consulting Career Readiness\nThe objective of this analysis is not simply to identify the regression model with the lowest prediction error.\nInstead, the analysis evaluates whether machine learning can provide meaningful decision support for graduate students pursuing consulting analyst careers.\nThe results demonstrate that the available job posting characteristics provide insufficient predictive information for reliable individual salary estimation.\nAlthough Shallow Random Forest achieves the lowest overall prediction error in the primary analytical population, its improvement over the baseline is not practically substantial.\nFurthermore, the mean salary baseline outperforms all machine learning models in terms of RMSE within the early-career analytical population."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#implications-for-job-seekers",
+    "href": "analysis/final/final_machine_learning_report.html#implications-for-job-seekers",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "10.2 Implications for Job Seekers",
+    "text": "10.2 Implications for Job Seekers\nGraduate students should avoid interpreting individual model-generated salary estimates as reliable compensation expectations.\nCareer decisions should instead incorporate:\n\nObserved market salary distributions\nEmployer-specific compensation information\nRelevant professional experience\nIndustry and occupational characteristics\nGeographic compensation differences\nTechnical and interpersonal skill requirements"
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#integration-with-the-career-readiness-platform",
+    "href": "analysis/final/final_machine_learning_report.html#integration-with-the-career-readiness-platform",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "10.3 Integration with the Career Readiness Platform",
+    "text": "10.3 Integration with the Career Readiness Platform\nThe machine learning findings complement the project’s market analysis, skill gap assessment, and career readiness scorecard.\nRather than introducing an unreliable individual salary prediction feature, the platform should prioritize transparent and interpretable career evaluation tools.\nDescriptive salary benchmarks can provide compensation context, while skill gap analysis and career readiness assessment can support actionable professional development decisions.\n\n\n\n\n\n\nTipProduct Design Recommendation\n\n\n\nPrioritize descriptive market intelligence and actionable career readiness guidance over individualized salary predictions.\nMachine learning should remain an exploratory analytical component until stronger predictive evidence becomes available."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#sample-size",
+    "href": "analysis/final/final_machine_learning_report.html#sample-size",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "11.1 Sample Size",
+    "text": "11.1 Sample Size\nThe primary analytical population contains only 74 observations across 36 employers.\nThe early-career population contains 37 observations across 18 employers.\nThese sample sizes limit the complexity of models that can be reliably estimated and increase uncertainty regarding generalization to unseen employers."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#employer-concentration-1",
+    "href": "analysis/final/final_machine_learning_report.html#employer-concentration-1",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "11.2 Employer Concentration",
+    "text": "11.2 Employer Concentration\nThe original dataset contains a substantial concentration of postings from a dominant employer.\nSimilarity-based deduplication and employer-grouped cross-validation reduce the influence of this concentration.\nHowever, employer imbalance remains a limitation of the available data."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#similarity-based-deduplication-1",
+    "href": "analysis/final/final_machine_learning_report.html#similarity-based-deduplication-1",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "11.3 Similarity-Based Deduplication",
+    "text": "11.3 Similarity-Based Deduplication\nThe deduplication procedure identifies postings with matching selected attributes.\nAlthough this approach reduces repeated posting patterns, matching characteristics do not necessarily establish that postings represent identical job opportunities.\nThe procedure may therefore remove some legitimate observations."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#salary-availability-and-selection-bias",
+    "href": "analysis/final/final_machine_learning_report.html#salary-availability-and-selection-bias",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "11.4 Salary Availability and Selection Bias",
+    "text": "11.4 Salary Availability and Selection Bias\nOnly observations with available, non-imputed annual salary values are included in model training.\nThis decision prevents imputed salary values from being treated as observed prediction targets.\nHowever, postings with available salary information may differ systematically from postings without such information."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#geographic-information",
+    "href": "analysis/final/final_machine_learning_report.html#geographic-information",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "11.5 Geographic Information",
+    "text": "11.5 Geographic Information\nGeographic information is substantially incomplete within the source dataset.\nLocation variables are excluded from the predictive feature set because their missingness limits meaningful interpretation.\nThis exclusion prevents the models from capturing potentially important regional compensation differences."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#feature-availability-and-measurement-quality",
+    "href": "analysis/final/final_machine_learning_report.html#feature-availability-and-measurement-quality",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "11.6 Feature Availability and Measurement Quality",
+    "text": "11.6 Feature Availability and Measurement Quality\nJob posting characteristics provide an incomplete representation of the factors influencing compensation.\nAdditional information concerning employer size, candidate qualifications, job responsibilities, geographic location, and compensation structures may improve future predictive performance.\nExtracted skill information may also contain incomplete or context-dependent measurements."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#external-validation",
+    "href": "analysis/final/final_machine_learning_report.html#external-validation",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "11.7 External Validation",
+    "text": "11.7 External Validation\nEmployer-grouped cross-validation provides an internal assessment of performance on employers excluded from model training within each fold.\nHowever, the analysis does not include an independent external validation dataset.\nConsequently, the findings should not be generalized to the entire consulting labor market without further evidence."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#recommendations-for-career-evaluation",
+    "href": "analysis/final/final_machine_learning_report.html#recommendations-for-career-evaluation",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "12.1 Recommendations for Career Evaluation",
+    "text": "12.1 Recommendations for Career Evaluation\nBased on the analytical findings, the following recommendations are proposed for the Consulting Career Readiness platform.\n\n12.1.1 Prioritize Descriptive Salary Benchmarks\nPresent observed salary distributions, medians, and relevant compensation ranges with transparent sample sizes.\nAvoid presenting individual model-generated salary estimates as reliable forecasts.\n\n\n12.1.2 Emphasize Actionable Skill Development\nUse market skill requirements and individual skill gap assessments to identify professional development priorities.\nConnect career readiness recommendations to the competencies requested by consulting employers.\n\n\n12.1.3 Maintain Transparent Career Evaluation\nUse interpretable evaluation criteria within the career readiness scorecard.\nClearly communicate the assumptions, limitations, and intended purpose of each analytical component.\n\n\n12.1.4 Improve Future Data Collection\nFuture research should prioritize:\n\nLarger and more diverse employer samples\nMore complete geographic information\nMore reliable occupational classification\nImproved salary coverage\nMore detailed experience requirements\nAdditional employer and job characteristics\n\n\n\n12.1.5 Reassess Predictive Modeling\nMachine learning models should be reevaluated when larger and more representative datasets become available.\nFuture evaluation should continue to use employer-independent validation, baseline comparisons, and sensitivity analysis before considering practical deployment."
+  },
+  {
+    "objectID": "analysis/final/final_machine_learning_report.html#final-conclusion",
+    "href": "analysis/final/final_machine_learning_report.html#final-conclusion",
+    "title": "Salary Prediction and Career Evaluation",
+    "section": "12.2 Final Conclusion",
+    "text": "12.2 Final Conclusion\nThis study investigates the feasibility of salary prediction as a component of a consulting career readiness platform.\nFour regression approaches are evaluated using employer-grouped cross-validation:\n\nMean Salary Baseline\nLinear Regression\nRidge Regression\nShallow Random Forest\n\nShallow Random Forest achieves the lowest pooled out-of-fold RMSE and MAE within the primary analytical population.\nHowever, its RMSE improvement over the mean salary baseline is approximately 0.11%, and its pooled out-of-fold R-squared remains negative.\nSensitivity analysis, residual diagnostics, prediction reliability assessment, and employer-weighted evaluation provide consistent evidence of limited practical predictive performance.\nWithin the early-career analytical population, the mean salary baseline achieves better RMSE than all evaluated machine learning models.\nThese findings demonstrate that increased model complexity does not necessarily produce meaningful improvements in career-related decision support.\nThe principal contribution of this analysis is therefore the identification of the limitations of salary prediction within the available consulting job posting dataset.\nThe Consulting Career Readiness platform should prioritize descriptive market benchmarks, skill gap assessment, and transparent career readiness evaluation rather than unreliable individualized salary forecasts.\nFuture research should focus on improving data quality, employer diversity, and sample representativeness before pursuing the practical deployment of predictive salary models.\n\nAD688 Group 4\nMachine Learning and Final Analytics\nBoston University Metropolitan College"
+  },
+  {
+    "objectID": "skill_gap_analysis.html",
+    "href": "skill_gap_analysis.html",
+    "title": "Skill Gap Analysis",
     "section": "",
-    "text": "The priority score multiplies the share of postings mentioning a skill by the student’s normalized skill gap. The formula is posting share × (3 − self-rating) ÷ 3 × 100, where posting share is calculated from the exact counts before rounding. A higher score indicates a higher priority for skill development in this case study."
+    "text": "We analyzed 2,401 cleaned MET Career Compass postings in NAICS 5416. To identify early-career Business Analyst roles, we selected postings with “Business Analyst” in the title and excluded titles containing Senior, Lead, Staff, or Managing. We kept postings with a reported or text-extracted minimum experience requirement of 0–2 years and excluded imputed experience values.\nFive postings met the early-career criteria. Two lacked usable skill information, so skill frequencies are based on the remaining three postings. We retained zero-year minimums when the value was reported in the original structured field or extracted from the job description. We excluded values imputed using the job-title median. A recorded minimum of zero years does not necessarily mean the employer explicitly stated that no prior experience was required."
   },
   {
-    "objectID": "career_evaluation.html#scoring-method",
-    "href": "career_evaluation.html#scoring-method",
-    "title": "Career Readiness Scorecard",
+    "objectID": "skill_gap_analysis.html#job-posting-sample",
+    "href": "skill_gap_analysis.html#job-posting-sample",
+    "title": "Skill Gap Analysis",
     "section": "",
-    "text": "The priority score multiplies the share of postings mentioning a skill by the student’s normalized skill gap. The formula is posting share × (3 − self-rating) ÷ 3 × 100, where posting share is calculated from the exact counts before rounding. A higher score indicates a higher priority for skill development in this case study."
+    "text": "We analyzed 2,401 cleaned MET Career Compass postings in NAICS 5416. To identify early-career Business Analyst roles, we selected postings with “Business Analyst” in the title and excluded titles containing Senior, Lead, Staff, or Managing. We kept postings with a reported or text-extracted minimum experience requirement of 0–2 years and excluded imputed experience values.\nFive postings met the early-career criteria. Two lacked usable skill information, so skill frequencies are based on the remaining three postings. We retained zero-year minimums when the value was reported in the original structured field or extracted from the job description. We excluded values imputed using the job-title median. A recorded minimum of zero years does not necessarily mean the employer explicitly stated that no prior experience was required."
   },
   {
-    "objectID": "career_evaluation.html#results",
-    "href": "career_evaluation.html#results",
-    "title": "Career Readiness Scorecard",
-    "section": "Results",
-    "text": "Results\n\n\n\n\n\n\n\n\n\nSkill\nPostings mentioning the skill\nSelf-rating (0–3)\nPriority score (0–100)\n\n\n\n\nProject Management\n2 of 3\n2\n22.2\n\n\nTableau\n1 of 3\n1\n22.2\n\n\nPower BI\n1 of 3\n2\n11.1\n\n\nMicrosoft Excel\n1 of 3\n3\n0.0\n\n\nCommunication\n1 of 3\n3\n0.0\n\n\n\n\n\n\nSkill development priorities based on three job postings with usable skill data and one student’s self-ratings. Higher scores indicate higher learning priority."
+    "objectID": "skill_gap_analysis.html#preliminary-skill-benchmark",
+    "href": "skill_gap_analysis.html#preliminary-skill-benchmark",
+    "title": "Skill Gap Analysis",
+    "section": "Preliminary Skill Benchmark",
+    "text": "Preliminary Skill Benchmark\n\n\n\n\n\n\n\n\nSkill\nPostings mentioning the skill\nShare of postings with usable skill information\n\n\n\n\nProject Management\n2\n66.7%\n\n\nMicrosoft Excel\n1\n33.3%\n\n\nPower BI\n1\n33.3%\n\n\nTableau\n1\n33.3%\n\n\nCommunication\n1\n33.3%\n\n\n\nThe table shows the five skills selected for the team assessment. A posting can mention several skills. This three-posting sample provides an illustrative benchmark for the scorecard. Each posting accounts for one-third of the denominator."
   },
   {
-    "objectID": "career_evaluation.html#sensitivity-check",
-    "href": "career_evaluation.html#sensitivity-check",
-    "title": "Career Readiness Scorecard",
-    "section": "Sensitivity Check",
-    "text": "Sensitivity Check\nWe removed one posting at a time and recalculated the priority scores using the two remaining postings and the same student self-ratings.\n\n\n\nScenario\nProject Management\nTableau\nPower BI\n\n\n\n\nAll three postings\n22.2\n22.2\n11.1\n\n\nExclude the Sia posting\n16.7\n0.0\n0.0\n\n\nExclude the Capco posting\n33.3\n33.3\n16.7\n\n\nExclude the Cathexis posting\n16.7\n33.3\n16.7\n\n\n\nProject management retained a positive priority score in every scenario. Tableau’s score dropped to zero when we removed the only posting that mentioned it. For this student, project management is the more consistent learning priority across the scenarios. A larger sample would help assess Tableau’s priority."
+    "objectID": "skill_gap_analysis.html#team-skill-self-assessment",
+    "href": "skill_gap_analysis.html#team-skill-self-assessment",
+    "title": "Skill Gap Analysis",
+    "section": "Team Skill Self-Assessment",
+    "text": "Team Skill Self-Assessment\nAll three team members rated the same five skills. On the 0–3 scale, 0 means no hands-on experience, 1 means able to complete basic tasks with guidance, 2 means able to complete tasks independently, and 3 means able to work independently and explain the results and trade-offs.\n\n\n\nSkill\nJason\nArai\nTeng\n\n\n\n\nProject Management\n2\n3\n3\n\n\nMicrosoft Excel\n3\n2\n2\n\n\nPower BI\n2\n2\n2\n\n\nTableau\n1\n1\n2\n\n\nCommunication\n3\n2\n3"
   },
   {
-    "objectID": "career_evaluation.html#recommended-actions",
-    "href": "career_evaluation.html#recommended-actions",
-    "title": "Career Readiness Scorecard",
-    "section": "Recommended Actions",
-    "text": "Recommended Actions\n\nProject Management. Create a milestone and risk tracker for a team project. Record deadlines, owners, and how you handled one change.\nTableau. Recreate one view from the Microbrewery dashboard in Tableau and practice explaining the main finding without guidance.\nPower BI. Improve the existing dashboard by documenting how one KPI is calculated and why it matters for an operating decision.\n\nExcel and communication are strengths in the self-assessment. Prepare one concrete example of each to discuss in an interview."
-  },
-  {
-    "objectID": "career_evaluation.html#limitations",
-    "href": "career_evaluation.html#limitations",
-    "title": "Career Readiness Scorecard",
-    "section": "Limitations",
-    "text": "Limitations\nThis scorecard uses three postings with usable skill information and one student’s self-ratings. A single posting changes a skill’s observed share by about 33 percentage points, so the ranking is illustrative."
+    "objectID": "skill_gap_analysis.html#basis-for-the-ratings",
+    "href": "skill_gap_analysis.html#basis-for-the-ratings",
+    "title": "Skill Gap Analysis",
+    "section": "Basis for the Ratings",
+    "text": "Basis for the Ratings\n\n\n\n\n\n\n\n\n\nSkill\nJason\nArai\nTeng\n\n\n\n\nProject Management\nSet up the Quarto site, tested the pages, and opened a pull request for team review.\nPreviously worked as a project manager.\nWorked as a project manager.\n\n\nMicrosoft Excel\nSelf-reported ability to work independently and explain results and trade-offs.\nUsed Excel in AD 571 coursework.\nSelf-rating only.\n\n\nPower BI\nBuilt a sales and operating KPI dashboard for the Microbrewery project.\nUsed Power BI for thesis dashboards.\nReported basic familiarity.\n\n\nTableau\nReported ability to complete basic tasks with guidance.\nReported basic familiarity.\nReported basic familiarity.\n\n\nCommunication\nCoordinated with suppliers on purchasing requirements and shipments.\nSelf-rating only.\nPreviously worked in sales.\n\n\n\nThe Career Readiness Scorecard combines each member’s ratings with the same posting benchmark to identify individual learning priorities."
   },
   {
     "objectID": "introduction.html",
@@ -91,31 +350,269 @@
     "text": "Planned Data and Expected Analysis\nWe plan to use MET Career Compass fields for industry code, job title, skills or job description, and experience requirements, subject to availability. We will measure how often each skill appears in the filtered postings and compare those results with a student skill profile to identify learning priorities."
   },
   {
-    "objectID": "skill_gap_analysis.html",
-    "href": "skill_gap_analysis.html",
-    "title": "Skill Gap Analysis",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Consulting Career Readiness",
     "section": "",
-    "text": "We analyzed 2,401 cleaned MET Career Compass postings in NAICS 5416. To identify early-career Business Analyst roles, we selected postings with “Business Analyst” in the title and excluded titles containing Senior, Lead, Staff, or Managing. We kept postings with a reported or text-extracted minimum experience requirement of 0–2 years and excluded imputed experience values.\nFive postings met these preliminary criteria. Two lacked usable skill information, so we calculated skill frequencies using the three postings with usable data. The interpretation of recorded zero-year values still needs confirmation."
+    "text": "This project helps graduate students prepare for early-career Business Analyst roles in management, scientific, and technical consulting services (NAICS 5416).\nUsing MET Career Compass job postings, we will identify frequently requested skills and compare them with a student skill profile. The results will help students decide what to learn next and which experiences to highlight when applying.\nRead the research introduction"
   },
   {
-    "objectID": "skill_gap_analysis.html#job-posting-sample",
-    "href": "skill_gap_analysis.html#job-posting-sample",
-    "title": "Skill Gap Analysis",
+    "objectID": "market_analysis.html",
+    "href": "market_analysis.html",
+    "title": "Data Preparation and Market Analysis",
     "section": "",
-    "text": "We analyzed 2,401 cleaned MET Career Compass postings in NAICS 5416. To identify early-career Business Analyst roles, we selected postings with “Business Analyst” in the title and excluded titles containing Senior, Lead, Staff, or Managing. We kept postings with a reported or text-extracted minimum experience requirement of 0–2 years and excluded imputed experience values.\nFive postings met these preliminary criteria. Two lacked usable skill information, so we calculated skill frequencies using the three postings with usable data. The interpretation of recorded zero-year values still needs confirmation."
+    "text": "This analysis establishes the labor market baseline for the Consulting Career Readiness project. It examines job postings within NAICS 5416 (Management, Scientific, and Technical Consulting Services) to understand advertised job demand, compensation, experience requirements, educational expectations, and employer-requested skills.\nThe findings provide the market context for the subsequent skill gap analysis, career readiness scorecard, and machine learning analysis.\n\n\n\n\n\n\nNoteResearch Scope\n\n\n\nThis page examines the broader consulting industry rather than exclusively early-career Business Analyst positions. The subsequent project sections apply narrower occupational and experience filters to address the team’s specific career evaluation question.\n\n\n\n\n\n\nOriginal postings\n\n\n\n\nCleaned postings\n\n\n\n\nMedian observed annual pay\n\n\n\n\nSkill coverage\n\n\n\n\n\n\nThe original dataset contains 815,193 job posting records.\nIndustry filtering and data cleaning produced 2,401 unique consulting postings.\nObserved annual salary information is available for 1,492 postings (62.1%).\nMedian observed annual compensation is $110,000.\nCommunication, management, and leadership are among the most frequently identified skills.\nMissing geographic information and employer concentration limit the generalizability of the findings."
   },
   {
-    "objectID": "skill_gap_analysis.html#preliminary-skill-benchmark",
-    "href": "skill_gap_analysis.html#preliminary-skill-benchmark",
-    "title": "Skill Gap Analysis",
-    "section": "Preliminary Skill Benchmark",
-    "text": "Preliminary Skill Benchmark\n\n\n\n\n\n\n\n\nSkill\nPostings mentioning the skill\nShare of postings with usable skill information\n\n\n\n\nProject Management\n2\n66.7%\n\n\nMicrosoft Excel\n1\n33.3%\n\n\nPower BI\n1\n33.3%\n\n\nTableau\n1\n33.3%\n\n\nCommunication\n1\n33.3%\n\n\n\nThe table shows the five skills selected for the student assessment. A posting can mention several skills. The sample provides an illustrative benchmark for the scorecard, and each posting changes a skill’s observed share by about 33 percentage points."
+    "objectID": "market_analysis.html#key-findings",
+    "href": "market_analysis.html#key-findings",
+    "title": "Data Preparation and Market Analysis",
+    "section": "",
+    "text": "The original dataset contains 815,193 job posting records.\nIndustry filtering and data cleaning produced 2,401 unique consulting postings.\nObserved annual salary information is available for 1,492 postings (62.1%).\nMedian observed annual compensation is $110,000.\nCommunication, management, and leadership are among the most frequently identified skills.\nMissing geographic information and employer concentration limit the generalizability of the findings."
   },
   {
-    "objectID": "skill_gap_analysis.html#student-skill-assessment",
-    "href": "skill_gap_analysis.html#student-skill-assessment",
-    "title": "Skill Gap Analysis",
-    "section": "Student Skill Assessment",
-    "text": "Student Skill Assessment\nThis case study uses one graduate student’s self-assessment. On the 0–3 scale, 0 means no experience, 1 means able to complete tasks with guidance, 2 means able to complete tasks independently, and 3 means able to work independently and explain the results and trade-offs.\n\n\n\n\n\n\n\n\n\nSkill\nPostings mentioning the skill\nSelf-rating (0–3)\nExperience or basis for rating\n\n\n\n\nProject Management\n2 of 3\n2\nSet up the Quarto site, verified that the initial pages rendered locally, and opened a pull request for team review.\n\n\nMicrosoft Excel\n1 of 3\n3\nSelf-reported ability to complete Excel tasks independently and explain the results and trade-offs.\n\n\nPower BI\n1 of 3\n2\nBuilt a dashboard to present sales and operating KPIs for the Microbrewery project.\n\n\nTableau\n1 of 3\n1\nSelf-reported ability to complete basic Tableau tasks with guidance.\n\n\nCommunication\n1 of 3\n3\nCoordinated with suppliers to confirm purchasing requirements and follow up on shipments.\n\n\n\nProject management and Tableau are the two highest learning priorities in the Career Readiness Scorecard. Project management appeared in more postings, while Tableau had a larger self-assessed skill gap."
+    "objectID": "market_analysis.html#data-source-and-industry-filtering",
+    "href": "market_analysis.html#data-source-and-industry-filtering",
+    "title": "Data Preparation and Market Analysis",
+    "section": "2.1 Data Source and Industry Filtering",
+    "text": "2.1 Data Source and Industry Filtering\nThe original job posting dataset was filtered using the NAICS 5416 industry prefix. This classification covers management, scientific, and technical consulting services.\nPySpark was used to process the original dataset, select relevant variables, filter industry records, and identify duplicate postings. Pandas and PyArrow were used for subsequent text recovery, skill normalization, and data assembly."
+  },
+  {
+    "objectID": "market_analysis.html#data-cleaning-pipeline",
+    "href": "market_analysis.html#data-cleaning-pipeline",
+    "title": "Data Preparation and Market Analysis",
+    "section": "2.2 Data Cleaning Pipeline",
+    "text": "2.2 Data Cleaning Pipeline\n\nData preparation and filtering summary.\n\n\nProcessing Stage\nNumber of Records\n\n\n\n\nOriginal dataset\n815,193\n\n\nNAICS 5416 postings\n2,645\n\n\nRemoved: missing IDs or source duplicate flags\n244\n\n\nRemoved: additional repeated IDs\n0\n\n\nFinal unique postings\n2,401\n\n\nPostings containing description text\n2,183\n\n\n\nThe cleaning process retained one record per unique posting ID. Blank strings were converted into missing values, and relevant fields were standardized for subsequent analysis."
+  },
+  {
+    "objectID": "market_analysis.html#skill-vocabulary-normalization",
+    "href": "market_analysis.html#skill-vocabulary-normalization",
+    "title": "Data Preparation and Market Analysis",
+    "section": "2.3 Skill Vocabulary Normalization",
+    "text": "2.3 Skill Vocabulary Normalization\nThe original skill vocabulary contained spelling variations, inconsistent capitalization, and descriptive qualifiers.\nThe normalization process included:\n\nConverting skill names to lowercase.\nRemoving unnecessary qualifiers and punctuation.\nCombining common aliases, such as Excel and Microsoft Excel.\nRemoving duplicate skills within individual postings.\nRetaining normalized skills appearing in at least 30 postings during vocabulary construction.\n\n\n\n\nVocabulary Stage\nNumber of Skills\n\n\n\n\nOriginal distinct skill strings\n1,826\n\n\nNormalized skill strings\n1,824\n\n\nRetained skill vocabulary\n61\n\n\n\nThe resulting vocabulary supports consistent skill frequency calculations and comparisons across occupations."
+  },
+  {
+    "objectID": "market_analysis.html#information-recovery",
+    "href": "market_analysis.html#information-recovery",
+    "title": "Data Preparation and Market Analysis",
+    "section": "2.4 Information Recovery",
+    "text": "2.4 Information Recovery\nMissing information was recovered from job descriptions when possible.\nThe recovery process examined:\n\nAnnual salary and salary ranges.\nMinimum years of experience.\nEducational requirements.\nGeographic information.\nSkills from the normalized vocabulary.\n\nReported values were prioritized over information extracted from job descriptions.\nHourly, weekly, and monthly compensation values were converted into annual USD equivalents using standardized annualization assumptions."
+  },
+  {
+    "objectID": "market_analysis.html#missing-value-treatment",
+    "href": "market_analysis.html#missing-value-treatment",
+    "title": "Data Preparation and Market Analysis",
+    "section": "2.5 Missing Value Treatment",
+    "text": "2.5 Missing Value Treatment\nThe data preparation process followed the priority:\nReported information → Text-recovered information → Imputation or unknown category\nMissing salary values were filled using observed median salaries from the most specific available grouping:\n\nJob title and state.\nJob title.\nSix-digit NAICS industry.\nOverall observed salary median.\n\nMissing experience requirements were filled using title-level medians where sufficient observations were available, with the overall median as a fallback.\nMissing education and geographic information were retained as explicit unknown or not-stated categories.\nSkills were not statistically imputed. Postings without identifiable skills retained an empty skill list."
+  },
+  {
+    "objectID": "market_analysis.html#missing-information-before-and-after-cleaning",
+    "href": "market_analysis.html#missing-information-before-and-after-cleaning",
+    "title": "Data Preparation and Market Analysis",
+    "section": "3.1 Missing Information Before and After Cleaning",
+    "text": "3.1 Missing Information Before and After Cleaning\n\n\n\nVariable\nMissing Before\nMissing or Unknown After\n\n\n\n\nAnnual pay\n74.1%\n0.0%\n\n\nMinimum experience\n54.1%\n0.0%\n\n\nEducation\n47.4%\n19.1%\n\n\nState\n99.5%\n82.4%\n\n\n\nThe recovery and imputation procedures improved dataset completeness. However, completeness does not necessarily indicate that all values were directly observed."
+  },
+  {
+    "objectID": "market_analysis.html#salary-data-sources",
+    "href": "market_analysis.html#salary-data-sources",
+    "title": "Data Preparation and Market Analysis",
+    "section": "3.2 Salary Data Sources",
+    "text": "3.2 Salary Data Sources\n\n\n\nSalary Source\nPostings\nShare\n\n\n\n\nReported salary\n621\n25.9%\n\n\nRecovered from job descriptions\n871\n36.3%\n\n\nMedian-imputed salary\n909\n37.9%\n\n\nTotal\n2,401\n100.0%\n\n\n\nA total of 1,492 postings contain observed salary information, including reported and text-recovered compensation.\nThe median salary across all postings, including imputed values, is $115,000, compared with $110,000 for observed salaries only.\n\n\n\n\n\n\nImportantSalary Analysis Policy\n\n\n\nAll salary distributions and compensation comparisons presented below use ANNUAL_USD_OBSERVED.\nMedian-imputed salaries are excluded because they artificially reduce salary variation and may introduce misleading patterns into statistical and machine learning models."
+  },
+  {
+    "objectID": "market_analysis.html#skill-data-coverage",
+    "href": "market_analysis.html#skill-data-coverage",
+    "title": "Data Preparation and Market Analysis",
+    "section": "3.3 Skill Data Coverage",
+    "text": "3.3 Skill Data Coverage\n\n\n\nSkill Information Source\nPostings\n\n\n\n\nReported skill information\n1,347\n\n\nRecovered from descriptions\n791\n\n\nNo skills identified\n263\n\n\nTotal\n2,401\n\n\n\nApproximately 89.0% of postings contain at least one identifiable skill from the retained vocabulary."
+  },
+  {
+    "objectID": "market_analysis.html#posting-activity-over-time",
+    "href": "market_analysis.html#posting-activity-over-time",
+    "title": "Data Preparation and Market Analysis",
+    "section": "4.1 Posting Activity Over Time",
+    "text": "4.1 Posting Activity Over Time\nThe dataset covers postings dated from January 6, 2026, through October 1, 2026.\n\n\n\nMonthly job posting activity within NAICS 5416.\n\n\nMonthly posting counts provide an overview of advertised demand during the observed period. However, the dataset does not cover a complete calendar year, and the first and last months are incomplete.\nConsequently, these counts should not be interpreted as definitive annual growth or seasonal hiring trends."
+  },
+  {
+    "objectID": "market_analysis.html#experience-requirements",
+    "href": "market_analysis.html#experience-requirements",
+    "title": "Data Preparation and Market Analysis",
+    "section": "4.2 Experience Requirements",
+    "text": "4.2 Experience Requirements\n\n\n\nExperience Level\nPostings\nShare\n\n\n\n\nEntry: 0–2 years\n1,511\n62.9%\n\n\nMid: More than 2–5 years\n534\n22.2%\n\n\nSenior: More than 5 years\n356\n14.8%\n\n\n\nEntry-level postings represent the largest experience category in the cleaned consulting dataset.\nHowever, these categories include imputed experience requirements. The entry-level count should therefore not be interpreted as the number of verified early-career Business Analyst openings."
+  },
+  {
+    "objectID": "market_analysis.html#educational-requirements",
+    "href": "market_analysis.html#educational-requirements",
+    "title": "Data Preparation and Market Analysis",
+    "section": "4.3 Educational Requirements",
+    "text": "4.3 Educational Requirements\n\n\n\nMinimum Education\nPostings\n\n\n\n\nBachelor’s degree\n662\n\n\nAssociate degree\n588\n\n\nHigh school\n544\n\n\nNot stated\n458\n\n\nMaster’s degree\n137\n\n\nDoctorate\n12\n\n\n\n\n\n\nExperience levels and minimum educational requirements.\n\n\nBachelor’s degrees are the most frequently identified education category. Educational requirements vary across the broad range of occupations represented in the consulting industry.\nThese findings establish the general market context but do not imply that every consulting occupation has the same educational expectations."
+  },
+  {
+    "objectID": "market_analysis.html#annual-salary-distribution",
+    "href": "market_analysis.html#annual-salary-distribution",
+    "title": "Data Preparation and Market Analysis",
+    "section": "5.1 Annual Salary Distribution",
+    "text": "5.1 Annual Salary Distribution\nThe salary analysis uses 1,492 postings with reported or text-recovered compensation.\n\n\n\nStatistic\nAnnual Salary (USD)\n\n\n\n\nObservations\n1,492\n\n\nMean\n$125,607\n\n\nMinimum\n$30,000\n\n\n25th percentile\n$85,000\n\n\nMedian\n$110,000\n\n\n75th percentile\n$155,500\n\n\nMaximum\n$900,000\n\n\n\n\n\n\nDistribution of observed annual compensation.\n\n\nThe mean exceeds the median, indicating a right-skewed salary distribution influenced by relatively high compensation values.\nThe median provides a more representative measure of typical advertised compensation than the mean for this dataset.\nThe middle 50% of observed annual salaries falls between approximately $85,000 and $155,500."
+  },
+  {
+    "objectID": "market_analysis.html#salary-by-state",
+    "href": "market_analysis.html#salary-by-state",
+    "title": "Data Preparation and Market Analysis",
+    "section": "5.2 Salary by State",
+    "text": "5.2 Salary by State\nState-level salary comparisons require at least 30 observed salary values per group.\n\n\n\nState\nObservations\nMedian Annual Salary\n\n\n\n\nNew York\n35\n$102,500\n\n\nGeorgia\n46\n$89,600\n\n\nCalifornia\n33\n$85,000\n\n\n\n\n\n\nMedian observed annual salary by state, requiring at least 30 observations.\n\n\nNew York has the highest median salary among the three states meeting the minimum sample-size requirement.\nHowever, geographic information is missing for most postings. These comparisons are descriptive and should not be interpreted as comprehensive state-level salary rankings."
+  },
+  {
+    "objectID": "market_analysis.html#salary-by-job-title",
+    "href": "market_analysis.html#salary-by-job-title",
+    "title": "Data Preparation and Market Analysis",
+    "section": "5.3 Salary by Job Title",
+    "text": "5.3 Salary by Job Title\n\n\n\nMedian observed annual salary by job title, requiring at least 30 observations.\n\n\nSelected occupational salary benchmarks include:\n\n\n\nJob Title\nObservations\nMedian Annual Salary\n\n\n\n\nSoftware Developers\n39\n$185,000\n\n\nProject Management Specialists\n48\n$105,800\n\n\nManagement Analysts\n275\n$100,000\n\n\nActors\n44\n$89,736\n\n\n\nManagement Analysts are particularly relevant to the project’s broader analyst career pathway.\nTheir observed median salary of $100,000 provides a useful descriptive benchmark, although the occupation includes different experience levels and should not be treated as a guaranteed starting salary."
+  },
+  {
+    "objectID": "market_analysis.html#salary-by-education",
+    "href": "market_analysis.html#salary-by-education",
+    "title": "Data Preparation and Market Analysis",
+    "section": "5.4 Salary by Education",
+    "text": "5.4 Salary by Education\n\n\n\nMinimum Education\nObservations\nMedian Annual Salary\n\n\n\n\nMaster’s degree\n62\n$165,000\n\n\nHigh school\n325\n$122,000\n\n\nBachelor’s degree\n424\n$105,000\n\n\nAssociate degree\n427\n$100,000\n\n\n\nThese differences reflect the occupational and employer composition of the dataset.\nThey do not establish a causal relationship between educational attainment and salary."
+  },
+  {
+    "objectID": "market_analysis.html#salary-by-experience",
+    "href": "market_analysis.html#salary-by-experience",
+    "title": "Data Preparation and Market Analysis",
+    "section": "5.5 Salary by Experience",
+    "text": "5.5 Salary by Experience\n\n\n\nObserved annual compensation by experience level, excluding imputed experience requirements.\n\n\nThe experience-based salary comparison excludes postings with imputed experience requirements and missing observed compensation.\nThe boxplots illustrate the variation in compensation across experience categories. Extreme observations are hidden in this visualization for readability.\nDifferences between categories may also reflect occupation, employer, industry specialization, and geographic location."
+  },
+  {
+    "objectID": "market_analysis.html#geographic-distribution",
+    "href": "market_analysis.html#geographic-distribution",
+    "title": "Data Preparation and Market Analysis",
+    "section": "6.1 Geographic Distribution",
+    "text": "6.1 Geographic Distribution\nGeographic analysis excludes postings without known state information.\n\n\n\nState or District\nPostings\nShare of Known Locations\n\n\n\n\nDistrict of Columbia\n87\n20.6%\n\n\nGeorgia\n50\n11.8%\n\n\nCalifornia\n48\n11.4%\n\n\nNew York\n39\n9.2%\n\n\nVirginia\n32\n7.6%\n\n\n\n\n\n\nJob posting distribution by known state.\n\n\nThe five leading geographic locations account for approximately 60.6% of postings with known state information.\nHowever, only 422 of the 2,401 postings have a known state. This substantially limits geographic interpretation."
+  },
+  {
+    "objectID": "market_analysis.html#city-level-demand",
+    "href": "market_analysis.html#city-level-demand",
+    "title": "Data Preparation and Market Analysis",
+    "section": "6.2 City-Level Demand",
+    "text": "6.2 City-Level Demand\n\n\n\nJob postings with identifiable city and state information.\n\n\nOnly nine postings contain the city and state combination required for this analysis, all associated with New York, NY.\nThis extremely limited coverage prevents reliable comparisons between metropolitan labor markets."
+  },
+  {
+    "objectID": "market_analysis.html#occupational-demand",
+    "href": "market_analysis.html#occupational-demand",
+    "title": "Data Preparation and Market Analysis",
+    "section": "6.3 Occupational Demand",
+    "text": "6.3 Occupational Demand\n\n\n\nMost frequently advertised job titles within the consulting dataset.\n\n\n\n\n\nJob Title\nPostings\n\n\n\n\nManagement Analysts\n341\n\n\nProject Management Specialists\n96\n\n\nActors\n61\n\n\nSoftware Developers\n51\n\n\nMarketing Managers\n37\n\n\nInformation Security Analysts\n32\n\n\nData Scientists\n31\n\n\n\nManagement Analysts represent the largest standardized occupational title, accounting for approximately 14.2% of postings with known titles.\nThe occupational distribution demonstrates that NAICS 5416 contains a diverse range of professional roles rather than a single consulting occupation."
+  },
+  {
+    "objectID": "market_analysis.html#employer-concentration",
+    "href": "market_analysis.html#employer-concentration",
+    "title": "Data Preparation and Market Analysis",
+    "section": "6.4 Employer Concentration",
+    "text": "6.4 Employer Concentration\n\n\n\nEmployers with the largest numbers of advertised postings.\n\n\nThe ten largest employers account for approximately 43.0% of postings with known employer information.\nEmployer concentration is important because organizations with repeated or highly similar advertisements can disproportionately influence salary distributions and skill frequencies.\nThis issue is examined further in the project’s machine learning analysis through employer-grouped validation and sensitivity testing."
+  },
+  {
+    "objectID": "market_analysis.html#most-frequently-identified-skills",
+    "href": "market_analysis.html#most-frequently-identified-skills",
+    "title": "Data Preparation and Market Analysis",
+    "section": "7.1 Most Frequently Identified Skills",
+    "text": "7.1 Most Frequently Identified Skills\nSkill frequencies are calculated using postings that contain at least one identifiable skill.\n\n\n\nMost frequently identified skills in consulting job postings.\n\n\nSelected skill frequencies are presented below.\n\n\n\nSkill\nPostings\nShare of Postings with Skills\n\n\n\n\nCommunication\n617\n28.9%\n\n\nManagement\n505\n23.6%\n\n\nLeadership\n486\n22.7%\n\n\nOperations\n387\n18.1%\n\n\nSales\n378\n17.7%\n\n\nPresentations\n331\n15.5%\n\n\nMarketing\n317\n14.8%\n\n\nConsulting\n304\n14.2%\n\n\nCollaboration\n297\n13.9%\n\n\nMicrosoft Excel\n270\n12.6%\n\n\nAnalytics\n250\n11.7%\n\n\n\nCommunication, management, and leadership are prominent across the broader consulting market.\nMicrosoft Excel and analytics also appear frequently, supporting the relevance of analytical and business-oriented capabilities.\n\n\n\n\n\n\nWarningSkill Extraction Quality\n\n\n\nThe original skill extraction results include the term “Disabilities” in 454 postings.\nThis term may originate from equal employment opportunity statements or other non-skill-related job description content.\nIt is retained in the original research visualizations for transparency but excluded from the selected skill interpretation above. It should not be treated as a career development priority without additional contextual validation."
+  },
+  {
+    "objectID": "market_analysis.html#skills-by-experience-level",
+    "href": "market_analysis.html#skills-by-experience-level",
+    "title": "Data Preparation and Market Analysis",
+    "section": "7.2 Skills by Experience Level",
+    "text": "7.2 Skills by Experience Level\n\n\n\nFrequently identified skills across experience categories.\n\n\nSelected skill comparisons are shown below.\n\n\n\nSkill\nEntry\nMid\nSenior\n\n\n\n\nCommunication\n23.0%\n30.1%\n30.6%\n\n\nLeadership\n17.2%\n21.9%\n30.6%\n\n\nManagement\n18.3%\n22.5%\n30.3%\n\n\nConsulting\n9.1%\n17.2%\n21.1%\n\n\nCollaboration\n10.5%\n13.7%\n18.5%\n\n\nPresentations\n19.9%\n3.2%\n3.9%\n\n\n\nCommunication, leadership, management, and consulting appear more frequently in higher experience categories.\nPresentation skills are particularly prominent in the entry-level category within this dataset.\nUnlike the overall skill frequency table, these percentages use all postings within each experience category as their denominator.\nThe comparisons also include postings with imputed experience requirements and should therefore be interpreted cautiously."
+  },
+  {
+    "objectID": "market_analysis.html#skills-by-job-title",
+    "href": "market_analysis.html#skills-by-job-title",
+    "title": "Data Preparation and Market Analysis",
+    "section": "7.3 Skills by Job Title",
+    "text": "7.3 Skills by Job Title\n\n\n\nSkill frequency heatmap across selected occupational titles.\n\n\nThe heatmap compares commonly identified skills across the six most frequently advertised occupational titles.\nSkill patterns vary substantially across occupations. This reinforces the importance of selecting an occupationally specific benchmark when evaluating individual career readiness.\nBroad consulting industry frequencies provide useful background information but should not replace a targeted analysis of Business Analyst requirements."
+  },
+  {
+    "objectID": "market_analysis.html#data-coverage",
+    "href": "market_analysis.html#data-coverage",
+    "title": "Data Preparation and Market Analysis",
+    "section": "8.1 Data Coverage",
+    "text": "8.1 Data Coverage\nThe dataset covers a limited observation period and may not represent the complete consulting labor market.\nJob postings measure advertised demand rather than actual hiring outcomes. Similar advertisements with different posting IDs may remain in the dataset."
+  },
+  {
+    "objectID": "market_analysis.html#salary-availability",
+    "href": "market_analysis.html#salary-availability",
+    "title": "Data Preparation and Market Analysis",
+    "section": "8.2 Salary Availability",
+    "text": "8.2 Salary Availability\nOnly 62.1% of postings contain observed compensation.\nEmployers that disclose salaries may differ systematically from employers that do not, creating potential selection bias."
+  },
+  {
+    "objectID": "market_analysis.html#geographic-missingness",
+    "href": "market_analysis.html#geographic-missingness",
+    "title": "Data Preparation and Market Analysis",
+    "section": "8.3 Geographic Missingness",
+    "text": "8.3 Geographic Missingness\nApproximately 82.4% of postings lack known state information, while city-level coverage is even more limited.\nGeographic findings cannot be generalized confidently to the entire consulting industry."
+  },
+  {
+    "objectID": "market_analysis.html#text-extraction-and-imputation",
+    "href": "market_analysis.html#text-extraction-and-imputation",
+    "title": "Data Preparation and Market Analysis",
+    "section": "8.4 Text Extraction and Imputation",
+    "text": "8.4 Text Extraction and Imputation\nSalary, education, experience, and skill information were partly recovered using automated text extraction.\nThese methods may misinterpret contextual statements, omit relevant information, or identify terms that do not represent genuine job requirements.\nImputed experience values also introduce uncertainty into experience-based comparisons."
+  },
+  {
+    "objectID": "market_analysis.html#employer-and-occupational-concentration",
+    "href": "market_analysis.html#employer-and-occupational-concentration",
+    "title": "Data Preparation and Market Analysis",
+    "section": "8.5 Employer and Occupational Concentration",
+    "text": "8.5 Employer and Occupational Concentration\nLarge employers and frequently advertised occupations may disproportionately influence market-level findings.\nSalary comparisons are not adjusted simultaneously for occupation, experience, employer, education, or geographic location.\nConsequently, the findings are descriptive rather than causal."
+  },
+  {
+    "objectID": "market_analysis.html#connection-to-the-career-evaluation-product",
+    "href": "market_analysis.html#connection-to-the-career-evaluation-product",
+    "title": "Data Preparation and Market Analysis",
+    "section": "9.1 Connection to the Career Evaluation Product",
+    "text": "9.1 Connection to the Career Evaluation Product\nThe three analytical components of this project serve complementary purposes.\n\n\n\n\n\n\n\n\nComponent\nAnalytical Scope\nPurpose\n\n\n\n\nMarket Analysis\nBroad NAICS 5416 consulting dataset\nEstablish market context and descriptive benchmarks\n\n\nSkill Gap and Career Readiness\nStrict early-career Business Analyst subset\nIdentify targeted skill development priorities\n\n\nMachine Learning\nBroader analyst-related salary observations with additional quality controls\nEvaluate the reliability of salary prediction\n\n\n\nThe different analytical samples reflect their different research objectives.\nIndustry-wide findings establish context, while the targeted skill gap analysis supports individual career planning. The machine learning analysis evaluates whether available posting characteristics can support reliable salary predictions.\nContinue to the Skill Gap Analysis to explore targeted Business Analyst skill requirements."
+  },
+  {
+    "objectID": "career_evaluation.html",
+    "href": "career_evaluation.html",
+    "title": "Career Readiness Scorecard",
+    "section": "",
+    "text": "For each member and skill, we multiply the share of postings mentioning the skill by the member’s normalized self-rated skill gap. The formula is posting share × (3 − self-rating) ÷ 3 × 100. We use exact posting counts before rounding. A higher score indicates a higher learning priority for that member. The Skill Gap Analysis provides the ratings and their supporting examples."
+  },
+  {
+    "objectID": "career_evaluation.html#scoring-method",
+    "href": "career_evaluation.html#scoring-method",
+    "title": "Career Readiness Scorecard",
+    "section": "",
+    "text": "For each member and skill, we multiply the share of postings mentioning the skill by the member’s normalized self-rated skill gap. The formula is posting share × (3 − self-rating) ÷ 3 × 100. We use exact posting counts before rounding. A higher score indicates a higher learning priority for that member. The Skill Gap Analysis provides the ratings and their supporting examples."
+  },
+  {
+    "objectID": "career_evaluation.html#results",
+    "href": "career_evaluation.html#results",
+    "title": "Career Readiness Scorecard",
+    "section": "Results",
+    "text": "Results\n\n\n\nSkill\nPostings mentioning the skill\nJason\nArai\nTeng\n\n\n\n\nProject Management\n2 of 3\n22.2\n0.0\n0.0\n\n\nMicrosoft Excel\n1 of 3\n0.0\n11.1\n11.1\n\n\nPower BI\n1 of 3\n11.1\n11.1\n11.1\n\n\nTableau\n1 of 3\n22.2\n22.2\n11.1\n\n\nCommunication\n1 of 3\n0.0\n11.1\n0.0\n\n\n\n\n\n\nSkill development priority scores for all three team members using a shared benchmark of three postings."
+  },
+  {
+    "objectID": "career_evaluation.html#sensitivity-check",
+    "href": "career_evaluation.html#sensitivity-check",
+    "title": "Career Readiness Scorecard",
+    "section": "Sensitivity Check",
+    "text": "Sensitivity Check\nWe removed one posting at a time and recalculated the scores using the two remaining postings. Each member’s self-ratings stayed fixed. The table lists the highest positive priority in each scenario, including ties.\n\n\n\n\n\n\n\n\n\nScenario\nJason\nArai\nTeng\n\n\n\n\nAll three postings\nProject Management and Tableau (22.2)\nTableau (22.2)\nExcel, Power BI, and Tableau (11.1)\n\n\nExclude Sia\nProject Management (16.7)\nCommunication (16.7)\nNo positive priority (0.0)\n\n\nExclude Capco\nProject Management and Tableau (33.3)\nTableau (33.3)\nExcel, Power BI, and Tableau (16.7)\n\n\nExclude Cathexis\nTableau (33.3)\nTableau (33.3)\nExcel, Power BI, and Tableau (16.7)\n\n\n\nProject management remained a positive priority for Jason in every scenario. Tableau’s score fell to zero for all three members when the only posting that mentioned it was removed."
+  },
+  {
+    "objectID": "career_evaluation.html#recommended-actions",
+    "href": "career_evaluation.html#recommended-actions",
+    "title": "Career Readiness Scorecard",
+    "section": "Recommended Actions",
+    "text": "Recommended Actions\n\nJason. Create a milestone and risk tracker for the next team project. For Tableau practice, recreate one view from the Microbrewery dashboard and explain the main finding.\nArai. Recreate one view from a thesis Power BI dashboard in Tableau and practice explaining the design choices independently.\nTeng. Use one dataset to build an Excel summary and a dashboard view in both Power BI and Tableau. Compare which tool makes the main finding easiest to explain."
+  },
+  {
+    "objectID": "career_evaluation.html#limitations",
+    "href": "career_evaluation.html#limitations",
+    "title": "Career Readiness Scorecard",
+    "section": "Limitations",
+    "text": "Limitations\nThe scorecard uses three postings with usable skill information and three team members’ self-ratings. Each leave-one-out scenario uses only two postings. Some ratings rely on self-reported familiarity without a specific work sample. These results illustrate individual learning priorities within the team case study."
   }
 ]
