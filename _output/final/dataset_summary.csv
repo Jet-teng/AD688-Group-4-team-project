@@ -1,0 +1,6 @@
+Dataset,Rows,Columns,Memory_KB
+Consulting Postings (CSV),2401,21,957.4345703125
+Consulting Postings (Parquet),2401,21,1127.4560546875
+Posting Skills Long,10624,2,299.2138671875
+Skill Matrix Top 50,2401,51,956.77734375
+Skills Frequency,61,3,2.400390625

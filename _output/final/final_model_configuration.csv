@@ -1,0 +1,5 @@
+Model,Type,Configuration
+Mean Salary Baseline,Benchmark,Training mean
+Linear Regression,Linear,Ordinary least squares
+Ridge Regression,Regularized linear,Alpha = 10
+Shallow Random Forest,Nonlinear ensemble,200 trees; depth = 3; min leaf = 5

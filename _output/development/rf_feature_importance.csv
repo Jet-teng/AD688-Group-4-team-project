@@ -1,0 +1,212 @@
+Feature,Importance,Importance (%),Feature Group
+numeric__GENERAL_SKILL_COUNT,0.19909930024098904,19.909930024098905,Skills
+categorical__MIN_EDUCATION_High School,0.144592744276808,14.459274427680798,Education
+numeric__MIN_EXPERIENCE,0.10806104758754467,10.806104758754467,Experience
+skills__SKILL_customer service,0.07768783791474819,7.768783791474819,Skills
+categorical__EMPLOYMENT_TYPE_contract,0.05306937015349224,5.306937015349224,Employment Type
+numeric__SKILLS_MISSING,0.03965994429122461,3.965994429122461,Skills
+numeric__EXPERIENCE_MISSING,0.03203275822681982,3.203275822681982,Experience
+categorical__OCCUPATION_software developers,0.025293405865088513,2.529340586508851,Occupation
+categorical__MIN_EDUCATION_Associate,0.02121363846666113,2.121363846666113,Education
+categorical__OCCUPATION_management analysts,0.01693546885065925,1.693546885065925,Occupation
+categorical__OCCUPATION_actors,0.016762575683707315,1.6762575683707315,Occupation
+categorical__STATE_unknown,0.014387442957939825,1.4387442957939824,Location
+skills__SKILL_communication,0.014319982924057818,1.431998292405782,Skills
+categorical__EMPLOYMENT_TYPE_unknown,0.013594891844035041,1.3594891844035042,Employment Type
+categorical__REMOTE_TYPE_hybrid,0.012657517802589084,1.2657517802589084,Remote Work
+skills__SKILL_collaboration,0.01265653349155402,1.265653349155402,Skills
+numeric__SOFTWARE_SKILL_COUNT,0.012430596293018901,1.24305962930189,Skills
+categorical__REMOTE_TYPE_unknown,0.011638566279580669,1.1638566279580669,Remote Work
+categorical__EMPLOYMENT_TYPE_full time,0.011297246780965017,1.1297246780965018,Employment Type
+categorical__MIN_EDUCATION_Bachelor,0.011072020442924052,1.107202044292405,Education
+categorical__OCCUPATION_project management specialists,0.010731977251196278,1.0731977251196279,Occupation
+categorical__REMOTE_TYPE_remote,0.009131030207994615,0.9131030207994615,Remote Work
+skills__SKILL_microsoft excel,0.007600919248374813,0.7600919248374813,Skills
+categorical__OCCUPATION_data scientists,0.007545241838193371,0.7545241838193371,Occupation
+skills__SKILL_management,0.007251417187043433,0.7251417187043433,Skills
+skills__SKILL_microsoft office,0.007248697563859445,0.7248697563859445,Skills
+categorical__MIN_EDUCATION_Postsecondary Nondegree,0.006912879976386082,0.6912879976386082,Education
+skills__SKILL_time management,0.006125808608764658,0.6125808608764658,Skills
+categorical__REMOTE_TYPE_on-site,0.005416416307377605,0.5416416307377605,Remote Work
+skills__SKILL_supervision,0.005085676301400739,0.5085676301400739,Skills
+"categorical__EMPLOYMENT_TYPE_full time, part time",0.004745929617616161,0.4745929617616161,Employment Type
+skills__SKILL_project management,0.004494529403631933,0.44945294036319333,Skills
+categorical__STATE_new york,0.003976034478940996,0.3976034478940996,Location
+categorical__OCCUPATION_nurse practitioners,0.0039759175567656456,0.3975917556765646,Occupation
+skills__SKILL_leadership,0.0038429565771865596,0.384295657718656,Skills
+skills__SKILL_sales,0.003745712312945331,0.3745712312945331,Skills
+skills__SKILL_organizational skills,0.003669466061018694,0.3669466061018694,Skills
+skills__SKILL_mental health,0.0036520900664393555,0.3652090066439356,Skills
+categorical__MIN_EDUCATION_Doctorate,0.0036328164100006308,0.36328164100006305,Education
+categorical__EMPLOYMENT_TYPE_part time,0.0035969882384048408,0.35969882384048407,Employment Type
+"categorical__EMPLOYMENT_TYPE_full time, contract",0.00300653330841386,0.300653330841386,Employment Type
+categorical__STATE_washington,0.002996793181192141,0.2996793181192141,Location
+categorical__OCCUPATION_marketing managers,0.002694707531282803,0.2694707531282803,Occupation
+categorical__OCCUPATION_loan officers,0.0023046411715837,0.23046411715837,Occupation
+skills__SKILL_verbal communication skills,0.0021122028726969083,0.21122028726969083,Skills
+skills__SKILL_vision insurance,0.0020322345137845617,0.20322345137845618,Skills
+skills__SKILL_disabilities,0.0019619027230542135,0.19619027230542135,Skills
+categorical__OCCUPATION_models,0.0018536869532894524,0.18536869532894523,Occupation
+skills__SKILL_operations,0.0017938455032070109,0.17938455032070108,Skills
+categorical__STATE_california,0.0015981478058716746,0.15981478058716747,Location
+skills__SKILL_planning,0.0015406104377970907,0.15406104377970906,Skills
+categorical__STATE_united states of america,0.0015056095397504262,0.15056095397504263,Location
+skills__SKILL_product knowledge,0.0013189684749129356,0.13189684749129355,Skills
+categorical__OCCUPATION_registered nurses,0.0011250132797459786,0.11250132797459786,Occupation
+skills__SKILL_scheduling,0.0010181991186384005,0.10181991186384005,Skills
+skills__SKILL_accountability,0.0009472436713605283,0.09472436713605284,Skills
+"categorical__EMPLOYMENT_TYPE_full time, part time, per diem",0.0007433449249326714,0.07433449249326714,Employment Type
+skills__SKILL_teamwork,0.000734355054438956,0.0734355054438956,Skills
+skills__SKILL_innovation,0.0006216158601577189,0.06216158601577189,Skills
+skills__SKILL_career development,0.0006050594467928724,0.06050594467928724,Skills
+skills__SKILL_problem solving,0.0006013067029887184,0.060130670298871834,Skills
+"categorical__EMPLOYMENT_TYPE_full time, part time, contract",0.0005621339053541884,0.056213390535418836,Employment Type
+categorical__OCCUPATION_information security analysts,0.0005315022633888589,0.053150226338885886,Occupation
+skills__SKILL_licensing,0.0005291322936630863,0.052913229366308635,Skills
+categorical__EMPLOYMENT_TYPE_per diem,0.0005286865854951663,0.05286865854951663,Employment Type
+categorical__OCCUPATION_construction managers,0.0005286252951394987,0.05286252951394987,Occupation
+skills__SKILL_nursing,0.000509170742131772,0.050917074213177205,Skills
+categorical__EMPLOYMENT_TYPE_temporary,0.000440231449355129,0.044023144935512896,Employment Type
+skills__SKILL_reliability,0.0004093860293296939,0.040938602932969394,Skills
+"categorical__EMPLOYMENT_TYPE_full time, temporary",0.0003292502538324321,0.032925025383243205,Employment Type
+"categorical__EMPLOYMENT_TYPE_full time, part time, temporary",0.00030602448797949596,0.030602448797949596,Employment Type
+skills__SKILL_data entry,0.00027042293864230584,0.027042293864230585,Skills
+categorical__OCCUPATION_tutors,0.00019214619686600042,0.019214619686600043,Occupation
+"categorical__EMPLOYMENT_TYPE_part time, temporary",0.0001646746718663337,0.016467467186633368,Employment Type
+"categorical__EMPLOYMENT_TYPE_part time, contract, per diem",0.00013240139006589284,0.013240139006589284,Employment Type
+categorical__EMPLOYMENT_TYPE_other,0.00010112058391346894,0.010112058391346894,Employment Type
+skills__SKILL_investigation,8.180832682558077e-05,0.008180832682558077,Skills
+categorical__MIN_EDUCATION_Master,6.188616691082156e-05,0.006188616691082156,Education
+categorical__STATE_connecticut,5.934450355589243e-05,0.005934450355589243,Location
+categorical__STATE_texas,5.6650622496067274e-05,0.005665062249606728,Location
+categorical__OCCUPATION_nursing assistants,4.8158084084785394e-05,0.00481580840847854,Occupation
+categorical__STATE_north carolina,4.160539733150315e-05,0.004160539733150314,Location
+categorical__STATE_pennsylvania,1.9910060875167345e-05,0.0019910060875167343,Location
+categorical__OCCUPATION_database architects,1.9529708743621594e-05,0.0019529708743621593,Occupation
+categorical__EMPLOYMENT_TYPE_internship,1.8593336842287275e-05,0.0018593336842287274,Employment Type
+categorical__OCCUPATION_cashiers,1.7615825634315076e-05,0.0017615825634315076,Occupation
+categorical__OCCUPATION_occupational therapists,1.703936318081521e-05,0.0017039363180815208,Occupation
+categorical__STATE_south carolina,1.6567914641464217e-05,0.0016567914641464217,Location
+"categorical__OCCUPATION_cooks, restaurant",1.3601319651458098e-05,0.0013601319651458097,Occupation
+categorical__STATE_massachusetts,8.53205892293872e-06,0.000853205892293872,Location
+categorical__STATE_new jersey,7.548330341703676e-06,0.0007548330341703676,Location
+categorical__OCCUPATION_veterinarians,5.051973733277071e-06,0.000505197373327707,Occupation
+categorical__STATE_illinois,4.0369886311637565e-06,0.00040369886311637565,Location
+categorical__OCCUPATION_tapers,2.716809431577469e-06,0.0002716809431577469,Occupation
+"categorical__OCCUPATION_teachers and instructors, all other",2.599611502747466e-06,0.0002599611502747466,Occupation
+categorical__STATE_kansas,8.016059996956398e-07,8.016059996956398e-05,Location
+categorical__STATE_missouri,7.523979882408557e-08,7.523979882408557e-06,Location
+"categorical__EMPLOYMENT_TYPE_full time, part time, temporary, internship",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_full time, per diem",0.0,0.0,Employment Type
+categorical__STATE_virginia,0.0,0.0,Location
+categorical__STATE_wyoming,0.0,0.0,Location
+categorical__STATE_wisconsin,0.0,0.0,Location
+"categorical__EMPLOYMENT_TYPE_full time, part time, contract, temporary",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_full time, part time, internship",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_full time, contract, temporary, per diem",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_full time, part time, contract, internship",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_full time, part time, contract, per diem",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_full time, contract, temporary",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_full time, contract, per diem",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_full time, internship",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_contract, internship",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_contract, temporary",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_contract, per diem",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_contract, temporary, per diem",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_full time, contract, internship",0.0,0.0,Employment Type
+categorical__STATE_iowa,0.0,0.0,Location
+categorical__STATE_kentucky,0.0,0.0,Location
+categorical__STATE_maine,0.0,0.0,Location
+categorical__STATE_louisiana,0.0,0.0,Location
+categorical__STATE_michigan,0.0,0.0,Location
+categorical__STATE_nevada,0.0,0.0,Location
+categorical__STATE_new hampshire,0.0,0.0,Location
+categorical__STATE_new mexico,0.0,0.0,Location
+categorical__STATE_colorado,0.0,0.0,Location
+categorical__STATE_arkansas,0.0,0.0,Location
+categorical__STATE_florida,0.0,0.0,Location
+categorical__STATE_district of columbia,0.0,0.0,Location
+categorical__STATE_georgia,0.0,0.0,Location
+categorical__STATE_hawaii,0.0,0.0,Location
+categorical__STATE_idaho,0.0,0.0,Location
+categorical__STATE_indiana,0.0,0.0,Location
+categorical__STATE_alaska,0.0,0.0,Location
+categorical__STATE_arizona,0.0,0.0,Location
+categorical__STATE_alabama,0.0,0.0,Location
+categorical__STATE_nebraska,0.0,0.0,Location
+categorical__STATE_minnesota,0.0,0.0,Location
+categorical__STATE_montana,0.0,0.0,Location
+categorical__STATE_maryland,0.0,0.0,Location
+categorical__STATE_north dakota,0.0,0.0,Location
+categorical__STATE_rhode island,0.0,0.0,Location
+categorical__STATE_oregon,0.0,0.0,Location
+categorical__STATE_oklahoma,0.0,0.0,Location
+categorical__STATE_ohio,0.0,0.0,Location
+categorical__STATE_tennessee,0.0,0.0,Location
+categorical__STATE_south dakota,0.0,0.0,Location
+categorical__STATE_utah,0.0,0.0,Location
+categorical__STATE_vermont,0.0,0.0,Location
+"categorical__EMPLOYMENT_TYPE_full time, temporary, internship",0.0,0.0,Employment Type
+categorical__OCCUPATION_occupational therapy aides,0.0,0.0,Occupation
+categorical__OCCUPATION_optometrists,0.0,0.0,Occupation
+categorical__OCCUPATION_nurse midwives,0.0,0.0,Occupation
+categorical__OCCUPATION_marriage and family therapists,0.0,0.0,Occupation
+categorical__OCCUPATION_massage therapists,0.0,0.0,Occupation
+categorical__OCCUPATION_materials engineers,0.0,0.0,Occupation
+categorical__OCCUPATION_medical assistants,0.0,0.0,Occupation
+categorical__OCCUPATION_market research analysts and marketing specialists,0.0,0.0,Occupation
+categorical__OCCUPATION_maids and housekeeping cleaners,0.0,0.0,Occupation
+categorical__OCCUPATION_network and computer systems administrators,0.0,0.0,Occupation
+categorical__OCCUPATION_food service managers,0.0,0.0,Occupation
+categorical__OCCUPATION_human resources managers,0.0,0.0,Occupation
+categorical__OCCUPATION_landscape architects,0.0,0.0,Occupation
+categorical__OCCUPATION_lawyers,0.0,0.0,Occupation
+categorical__OCCUPATION_light truck drivers,0.0,0.0,Occupation
+categorical__OCCUPATION_editors,0.0,0.0,Occupation
+categorical__OCCUPATION_dishwashers,0.0,0.0,Occupation
+categorical__OCCUPATION_electricians,0.0,0.0,Occupation
+categorical__OCCUPATION_electrical engineers,0.0,0.0,Occupation
+categorical__OCCUPATION_dental hygienists,0.0,0.0,Occupation
+categorical__OCCUPATION_dental assistants,0.0,0.0,Occupation
+categorical__OCCUPATION_emergency medical technicians,0.0,0.0,Occupation
+categorical__OCCUPATION_epidemiologists,0.0,0.0,Occupation
+categorical__OCCUPATION_chemical engineers,0.0,0.0,Occupation
+categorical__OCCUPATION_bartenders,0.0,0.0,Occupation
+categorical__OCCUPATION_bakers,0.0,0.0,Occupation
+categorical__OCCUPATION_acupuncturists,0.0,0.0,Occupation
+categorical__OCCUPATION_compliance officers,0.0,0.0,Occupation
+categorical__OCCUPATION_community health workers,0.0,0.0,Occupation
+categorical__OCCUPATION_chemists,0.0,0.0,Occupation
+categorical__OCCUPATION_customer service representatives,0.0,0.0,Occupation
+"categorical__EMPLOYMENT_TYPE_other, full time",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_part time, contract, temporary",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_full time, temporary, per diem",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_part time, contract, temporary, per diem",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_part time, per diem",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_part time, internship",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_temporary, internship",0.0,0.0,Employment Type
+"categorical__EMPLOYMENT_TYPE_temporary, per diem",0.0,0.0,Employment Type
+categorical__OCCUPATION_accountants and auditors,0.0,0.0,Occupation
+"categorical__EMPLOYMENT_TYPE_part time, contract",0.0,0.0,Employment Type
+categorical__OCCUPATION_fundraisers,0.0,0.0,Occupation
+categorical__OCCUPATION_tellers,0.0,0.0,Occupation
+categorical__OCCUPATION_security guards,0.0,0.0,Occupation
+categorical__OCCUPATION_waiters and waitresses,0.0,0.0,Occupation
+"categorical__OCCUPATION_sales representatives of services, except advertising, insurance, financial services, and travel",0.0,0.0,Occupation
+categorical__OCCUPATION_sales managers,0.0,0.0,Occupation
+categorical__OCCUPATION_parking attendants,0.0,0.0,Occupation
+categorical__OCCUPATION_pharmacists,0.0,0.0,Occupation
+categorical__OCCUPATION_physical therapist assistants,0.0,0.0,Occupation
+categorical__OCCUPATION_photographers,0.0,0.0,Occupation
+categorical__OCCUPATION_orthodontists,0.0,0.0,Occupation
+"categorical__OCCUPATION_secretaries and administrative assistants, except legal, medical, and executive",0.0,0.0,Occupation
+categorical__OCCUPATION_surveyors,0.0,0.0,Occupation
+categorical__OCCUPATION_pharmacy technicians,0.0,0.0,Occupation
+categorical__OCCUPATION_physician assistants,0.0,0.0,Occupation
+categorical__OCCUPATION_physical therapists,0.0,0.0,Occupation
+categorical__OCCUPATION_psychiatrists,0.0,0.0,Occupation
+categorical__OCCUPATION_physicists,0.0,0.0,Occupation
+categorical__OCCUPATION_radiologists,0.0,0.0,Occupation
+categorical__OCCUPATION_respiratory therapists,0.0,0.0,Occupation
+categorical__OCCUPATION_retail salespersons,0.0,0.0,Occupation
+categorical__OCCUPATION_sales engineers,0.0,0.0,Occupation

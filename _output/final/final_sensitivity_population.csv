@@ -1,0 +1,4 @@
+Population,Records,Employers,Largest_Employer,Largest_Employer_Share_Pct,Mean_Salary,Median_Salary,Salary_Std
+Primary Analyst Population,74,36,hibu,24.324324324324326,110582.99054054054,102250.0,42212.44615063572
+Analysts Excluding Hibu,56,35,capco,8.928571428571429,115538.2375,116250.0,46912.78742582419
+Early-career Analysts,37,18,hibu,48.64864864864865,99757.0945945946,99500.0,32806.58736947629

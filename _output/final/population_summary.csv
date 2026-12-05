@@ -1,0 +1,7 @@
+Population,Total_Postings,Observed_Salaries,Salary_Coverage_Pct,Estimated_Training_Size_80_Pct,Estimated_Test_Size_20_Pct
+All Consulting Postings,2401,1492,62.14077467721783,1193,299
+Management Analysts,341,275,80.64516129032258,220,55
+Business Analysts,19,15,78.94736842105263,12,3
+Business and Management Analysts,360,290,80.55555555555556,232,58
+Analysts with 0-2 Years Experience,302,257,85.09933774834437,205,52
+Analysts with 0-5 Years Experience,344,276,80.23255813953489,220,56

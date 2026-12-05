@@ -1,19 +1,45 @@
+
 project:
   type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - introduction.qmd
+    - market_analysis.qmd
+    - skill_gap_analysis.qmd
+    - career_evaluation.qmd
+    - analysis/final/final_machine_learning_report.qmd
 
 website:
   title: "Consulting Career Readiness"
+
   navbar:
     left:
       - href: index.qmd
         text: Home
+
       - href: introduction.qmd
         text: Research Introduction
+
+      - href: market_analysis.qmd
+        text: Market Analysis
+
       - href: skill_gap_analysis.qmd
         text: Skill Gap Analysis
+
       - href: career_evaluation.qmd
-        text: Career Readiness Scorecard  
+        text: Career Readiness Scorecard
+
+      - href: analysis/final/final_machine_learning_report.qmd
+        text: Machine Learning
+
+  page-footer:
+    left: "Boston University | Metropolitan College"
+    right: "AD688 | Group 4"
 
 format:
   html:
+    theme: cosmo
     toc: true
+    toc-depth: 3
+    lightbox: true

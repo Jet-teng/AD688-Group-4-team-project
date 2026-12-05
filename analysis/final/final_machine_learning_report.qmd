@@ -1,0 +1,1464 @@
+
+---
+title: "Salary Prediction and Career Evaluation"
+subtitle: "Final Machine Learning and Predictive Analytics Report"
+author: "AD688 Group 4"
+lang: en
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-location: left
+    number-sections: true
+    theme: cosmo
+    page-layout: full
+    lightbox: true
+    code-fold: true
+    embed-resources: true
+  docx:
+    toc: true
+    number-sections: true
+jupyter: ad688-group4
+execute:
+  echo: false
+  warning: false
+  message: false
+  error: false
+---
+
+
+
+```{=html}
+<style>
+
+/* Responsive content containers */
+main.content,
+.quarto-figure,
+.quarto-figure figure,
+.cell,
+.cell-output,
+.cell-output-display {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Responsive images */
+main.content img,
+.quarto-figure img,
+.cell-output-display img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Center figures */
+.quarto-figure {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Responsive tables */
+main.content table {
+    width: 100%;
+    max-width: 100%;
+    font-size: 0.9rem;
+}
+
+main.content th,
+main.content td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Figure captions */
+figcaption {
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+/* Improve mobile readability */
+@media (max-width: 768px) {
+    main.content table {
+        font-size: 0.8rem;
+    }
+
+    figcaption {
+        font-size: 0.8rem;
+    }
+}
+
+</style>
+```
+
+
+
+::: {.callout-note}
+## Final Analysis Scope
+
+This report presents the final machine learning analysis
+for the AD688 Group 4 Consulting Career Readiness Project.
+
+The analysis uses the cleaned consulting-industry dataset
+provided by the team's data engineering component and
+focuses on observed annual salaries for analyst positions.
+
+Employer-grouped cross-validation, deduplication,
+sensitivity analysis, and prediction reliability assessment
+are used to evaluate model generalization and practical
+applicability.
+
+The results are intended to support career evaluation
+and labor market understanding rather than provide
+precise individual salary forecasts.
+:::
+
+
+```{python}
+#| label: setup
+#| include: false
+
+from pathlib import Path
+
+import pandas as pd
+import numpy as np
+
+# Locate the project root
+current_dir = Path.cwd().resolve()
+
+PROJECT_ROOT = next(
+    (
+        path
+        for path in [current_dir, *current_dir.parents]
+        if (path / "_output" / "final").is_dir()
+    ),
+    None
+)
+
+assert PROJECT_ROOT is not None, (
+    "Project root could not be located."
+)
+
+OUTPUT_DIR = PROJECT_ROOT / "_output" / "final"
+FIGURE_DIR = OUTPUT_DIR / "figures"
+
+# Load aggregated analysis results
+report_files = {
+    "dataset_summary": "dataset_summary.csv",
+    "population_summary": "population_summary.csv",
+    "refined_population": "refined_population_summary.csv",
+    "salary_sensitivity": "salary_sensitivity_summary.csv",
+    "feature_selection": "feature_selection_summary.csv",
+    "preprocessing": "preprocessing_summary.csv",
+    "cv_folds": "grouped_cv_fold_summary.csv",
+    "model_configuration": "final_model_configuration.csv",
+    "model_comparison": "final_model_comparison.csv",
+    "generalization": "final_generalization_summary.csv",
+    "model_consistency": "final_model_consistency.csv",
+    "sensitivity_population": "final_sensitivity_population.csv",
+    "sensitivity_performance": "final_sensitivity_performance.csv",
+    "sensitivity_comparison": "final_sensitivity_comparison.csv",
+    "sensitivity_best_models": "final_sensitivity_best_models.csv",
+    "residual_summary": "final_residual_summary.csv",
+    "salary_distribution": "final_salary_distribution.csv",
+    "salary_performance": "final_salary_range_performance.csv",
+    "prediction_reliability": "final_prediction_reliability.csv",
+    "reliability_comparison": "final_reliability_comparison.csv",
+    "error_composition": "final_prediction_error_composition.csv",
+    "employer_group_performance": "final_employer_group_performance.csv",
+    "weighted_performance": "final_weighted_performance.csv"
+}
+
+# Validate required files
+missing_files = [
+    filename
+    for filename in report_files.values()
+    if not (OUTPUT_DIR / filename).is_file()
+]
+
+assert not missing_files, (
+    f"Missing report files: {missing_files}"
+)
+
+# Load report tables
+report_data = {
+    name: pd.read_csv(OUTPUT_DIR / filename)
+    for name, filename in report_files.items()
+}
+
+# Identify benchmark and best-performing model
+comparison_df = report_data["model_comparison"]
+
+baseline_model = comparison_df.loc[
+    comparison_df["Model"] == "Mean Salary Baseline"
+].iloc[0]
+
+best_model = comparison_df.loc[
+    comparison_df["RMSE"].idxmin()
+]
+
+rmse_improvement = (
+    (baseline_model["RMSE"] - best_model["RMSE"])
+    / baseline_model["RMSE"]
+    * 100
+)
+
+mae_improvement = (
+    (baseline_model["MAE"] - best_model["MAE"])
+    / baseline_model["MAE"]
+    * 100
+)
+
+# Validate model comparison
+assert len(comparison_df) == 4
+
+assert comparison_df["Observations"].eq(74).all()
+
+assert np.isfinite(
+    comparison_df[["RMSE", "MAE", "R2"]]
+    .to_numpy(dtype=float)
+).all()
+```
+
+
+# Executive Summary
+
+This study evaluates the feasibility of machine learning
+for salary prediction within the consulting industry,
+with a particular focus on analyst career opportunities.
+
+The objective is to determine whether job posting
+characteristics, including experience requirements,
+education, industry classification, and professional
+skills, provide sufficient predictive information to
+support salary-related career decisions.
+
+The original cleaned consulting dataset contains
+2,401 job postings. Following occupational filtering,
+observed salary selection, and similarity-based
+deduplication, the primary modeling population consists
+of 74 analyst postings representing 36 distinct employers.
+
+Four regression approaches are evaluated:
+
+- Mean Salary Baseline
+- Linear Regression
+- Ridge Regression
+- Shallow Random Forest
+
+A five-fold employer-grouped cross-validation framework
+is implemented to prevent postings from the same employer
+from appearing in both training and validation datasets.
+
+## Key Findings
+
+- Shallow Random Forest achieves the lowest pooled
+  out-of-fold prediction error among the evaluated models.
+
+- Its improvement over the mean salary baseline is
+  marginal, indicating limited additional predictive value.
+
+- All evaluated models produce negative pooled
+  out-of-fold R-squared values, indicating weak
+  generalization to unseen employers.
+
+- Employer concentration and limited sample size
+  substantially constrain model development.
+
+- Sensitivity analysis demonstrates that model performance
+  remains weak after excluding the dominant employer.
+
+- The mean salary baseline outperforms all machine learning
+  models within the early-career analyst population.
+
+- Salary predictions tend to concentrate near the overall
+  salary mean, overestimating lower observed salaries
+  and underestimating higher observed salaries.
+
+## Practical Implications
+
+The findings suggest that the available dataset is
+more suitable for descriptive salary benchmarking
+and career readiness evaluation than for precise
+individual salary prediction.
+
+Machine learning should therefore be treated as an
+exploratory analytical component of the Consulting
+Career Readiness platform rather than a production-ready
+salary forecasting system.
+
+Observed salary distributions, experience requirements,
+skill demand, and employer diversity should remain
+the primary sources of career decision support.
+
+
+```{python}
+#| label: tbl-executive-model-performance
+#| tbl-cap: "Executive summary of pooled out-of-fold model performance."
+
+from IPython.display import Markdown, display
+
+executive_table = (
+    comparison_df[
+        ["Model", "RMSE", "MAE", "R2"]
+    ]
+    .sort_values("RMSE")
+    .reset_index(drop=True)
+    .copy()
+)
+
+executive_table["RMSE"] = executive_table["RMSE"].map(
+    lambda value: f"${value:,.2f}"
+)
+
+executive_table["MAE"] = executive_table["MAE"].map(
+    lambda value: f"${value:,.2f}"
+)
+
+executive_table["R2"] = executive_table["R2"].map(
+    lambda value: f"{value:.4f}"
+)
+
+executive_table = executive_table.rename(
+    columns={"R2": "R-squared"}
+)
+
+display(Markdown(
+    executive_table.to_markdown(index=False)
+))
+```
+
+
+# Research Objective
+
+## Research Background
+
+The consulting industry requires professionals
+to combine analytical capabilities, business
+knowledge, communication skills, and problem-solving
+abilities.
+
+For graduate students preparing to enter this
+industry, understanding employer requirements
+and compensation patterns can support more
+informed career decisions.
+
+This machine learning component complements
+the market analysis and career readiness
+assessment by investigating whether available
+job posting characteristics can support
+reliable salary prediction.
+
+## Research Question
+
+Can observable job posting characteristics
+provide sufficient predictive information
+to estimate annual salaries for analyst
+positions within the consulting industry?
+
+## Analytical Objectives
+
+The machine learning analysis addresses
+five primary objectives:
+
+1. Evaluate the feasibility of salary prediction
+   using observed job posting characteristics.
+
+2. Compare regression models against a simple
+   mean salary baseline.
+
+3. Assess predictive generalization across
+   employers through grouped cross-validation.
+
+4. Investigate the effects of employer
+   concentration, sample size, and occupational
+   scope through sensitivity analysis.
+
+5. Translate predictive findings into practical
+   recommendations for graduate students
+   evaluating consulting career opportunities.
+
+## Project Alignment
+
+The machine learning component supports
+the broader Consulting Career Readiness
+product through three complementary areas:
+
+- Labor market understanding
+- Skill development prioritization
+- Evidence-based career decision support
+
+Rather than assuming that machine learning
+will necessarily improve career evaluation,
+this study empirically assesses whether
+predictive modeling provides meaningful
+additional value.
+
+
+# Dataset Overview
+
+## Data Source
+
+The analysis uses the cleaned job posting
+dataset prepared by the data engineering
+component of the AD688 Group 4 project.
+
+The dataset originates from the MET Career
+Compass labor market data and focuses on
+the following industry classification:
+
+**NAICS 5416 — Management, Scientific,
+and Technical Consulting Services.**
+
+The cleaned dataset contains 2,401 job
+postings and 21 variables covering occupational,
+geographic, educational, experience,
+compensation, and skill-related information.
+
+## Dataset Characteristics
+
+The available job posting information includes:
+
+- Job posting identifiers and publication dates
+- Industry classification
+- Occupational titles
+- Employer information
+- Geographic information
+- Educational requirements
+- Minimum experience requirements
+- Annual salary information
+- Salary imputation indicators
+- Professional and technical skills
+
+These variables provide the foundation
+for market analysis, career readiness
+assessment, and exploratory predictive modeling.
+
+## Modeling Population
+
+The original consulting dataset includes
+occupations beyond the project's primary
+Business Analyst career pathway.
+
+To improve occupational relevance, the
+modeling population focuses on Business
+Analyst and Management Analyst postings.
+
+Only records with observed annual salaries
+are retained for predictive modeling.
+
+Salary-imputed observations are excluded
+to prevent the models from learning
+artificially generated target values.
+
+Following occupational filtering and
+similarity-based deduplication, the primary
+modeling population contains 74 postings
+from 36 distinct employers.
+
+A separate early-career analyst population
+of 37 postings is retained for sensitivity
+analysis.
+
+The broader analyst population is used
+for exploratory model development, while
+the early-career population provides a
+more directly relevant assessment of the
+project's target career pathway.
+
+
+```{python}
+#| label: tbl-dataset-summary
+#| tbl-cap: "Summary of the cleaned consulting job posting dataset."
+
+display(Markdown(
+    report_data["dataset_summary"]
+    .to_markdown(index=False)
+))
+```
+
+
+```{python}
+#| label: tbl-modeling-population
+#| tbl-cap: "Refined analytical populations used for predictive modeling and sensitivity analysis."
+
+display(Markdown(
+    report_data["refined_population"]
+    .to_markdown(index=False)
+))
+```
+
+
+# Data Quality and Employer Concentration
+
+## Observed Salary Selection
+
+Reliable supervised learning requires
+meaningful and independently observed
+target values.
+
+The cleaned consulting dataset contains
+both observed and imputed annual salary
+information.
+
+Although imputed salaries may be useful
+for certain descriptive analyses when
+clearly identified, their inclusion as
+training targets could introduce artificial
+relationships into predictive models.
+
+Therefore, the target variable is defined as:
+
+$$
+y_i = \text{Observed Annual Salary}_i
+$$
+
+Only valid, positive, and non-imputed
+annual salary observations are included
+in the modeling population.
+
+This decision prioritizes target reliability
+over maximizing the available sample size.
+
+## Similarity-Based Deduplication
+
+Repeated or highly similar job advertisements
+may disproportionately influence model
+training and evaluation.
+
+A similarity-based deduplication procedure
+is applied using selected job posting
+characteristics to reduce the influence
+of potentially repeated advertisements.
+
+The procedure substantially reduces the
+number of eligible modeling observations
+but improves the balance of the analytical
+population.
+
+However, similarity-based deduplication
+cannot definitively distinguish duplicate
+advertisements from separate legitimate
+job opportunities with similar characteristics.
+
+
+![Impact of similarity-based deduplication on modeling sample size.](../../_output/final/figures/deduplication_sample_size.png){#fig-deduplication width=100%}
+
+
+## Employer Concentration
+
+Employer representation is an important
+consideration when evaluating the generalizability
+of salary prediction models.
+
+Before deduplication, the observed-salary
+analyst population exhibited substantial
+concentration in a single employer.
+
+The dominant employer accounted for
+approximately 79% of the available
+observed-salary analyst postings.
+
+Following deduplication, its representation
+decreased to approximately 24.3% of the
+primary modeling population.
+
+Nevertheless, employer concentration
+remained substantial, particularly within
+the early-career analyst population.
+
+This creates two methodological concerns:
+
+1. Models may learn patterns associated
+   with a dominant employer rather than
+   broader consulting labor market relationships.
+
+2. Conventional random train-test splitting
+   may produce overly optimistic performance
+   estimates when related postings from the
+   same employer appear in both datasets.
+
+To address these concerns, the analysis
+implements employer-grouped cross-validation
+and additional sensitivity analyses.
+
+
+![Employer concentration before and after similarity-based deduplication.](../../_output/final/figures/employer_concentration.png){#fig-employer-concentration width=100%}
+
+
+## Data Quality Implications
+
+The data preparation process highlights
+a fundamental trade-off between sample
+size and analytical reliability.
+
+Retaining more observations could increase
+the apparent size of the training dataset
+but may also introduce imputed targets,
+repeated advertisements, and excessive
+employer concentration.
+
+The final modeling population prioritizes:
+
+- Observed salary reliability
+- Occupational relevance
+- Reduced posting duplication
+- Employer-independent evaluation
+- Transparent methodological limitations
+
+These decisions provide a more conservative
+foundation for assessing the practical
+feasibility of salary prediction.
+
+The resulting sample size remains limited,
+and the findings should therefore be
+interpreted as exploratory rather than
+representative of the entire consulting
+labor market.
+
+
+# Cross-Validation Diagnostics
+
+## Model Stability Across Folds
+
+Although pooled out-of-fold performance
+provides an overall assessment of predictive
+accuracy, individual cross-validation folds
+reveal additional information about model
+stability and generalization.
+
+The employer-grouped validation framework
+produces different employer compositions
+across the five validation folds.
+
+Consequently, model performance may vary
+depending on the salary distributions
+and job characteristics of the employers
+included in each validation subset.
+
+Shallow Random Forest outperforms the
+mean salary baseline in three of the
+five validation folds.
+
+However, its relative performance varies
+substantially across folds.
+
+This variability suggests that the
+predictive relationships learned from
+the available features are not consistently
+transferable across employers.
+
+
+### Fold-Level Prediction Performance
+
+![RMSE comparison across employer-grouped cross-validation folds.](../../_output/final/figures/final_fold_rmse_comparison.png){#fig-fold-rmse width=100%}
+
+### Training and Validation Performance
+
+![Training and validation prediction errors across regression models.](../../_output/final/figures/final_generalization_gap.png){#fig-generalization-gap width=100%}
+
+### Comprehensive Diagnostic Dashboard
+
+The following dashboard provides an integrated
+view of fold-level RMSE, MAE, baseline-relative
+improvements, and model generalization.
+
+Click the dashboard to enlarge the figure
+in the HTML report.
+
+![Comprehensive employer-grouped cross-validation diagnostic dashboard.](../../_output/final/figures/final_model_diagnostic_dashboard.png){#fig-model-diagnostic-dashboard width=100%}
+
+
+## Model Generalization and Overfitting
+
+The comparison between training and
+validation performance provides additional
+evidence regarding model generalization.
+
+Linear Regression exhibits a substantial
+difference between training and validation
+prediction errors.
+
+Ridge Regression reduces this difference
+through regularization but does not
+achieve better pooled predictive performance
+than the mean salary baseline.
+
+Shallow Random Forest also demonstrates
+a training-validation performance gap,
+despite its restricted tree depth
+and minimum leaf size.
+
+These findings are consistent with
+overfitting and limited generalization
+in a small and heterogeneous dataset.
+
+
+```{python}
+#| label: tbl-generalization-summary
+#| tbl-cap: "Training and validation performance across regression models."
+
+display(Markdown(
+    report_data["generalization"]
+    .round(2)
+    .to_markdown(index=False)
+))
+```
+
+
+::: {.callout-important}
+## Cross-Validation Finding
+
+Shallow Random Forest achieves the
+lowest overall prediction error, but
+its performance advantage is not
+consistent across employers.
+
+The observed variation across validation
+folds limits confidence in its practical
+generalizability.
+:::
+
+
+# Sensitivity Analysis
+
+## Sensitivity Analysis Framework
+
+Sensitivity analysis is conducted to
+evaluate whether the primary modeling
+conclusions remain consistent under
+alternative analytical populations.
+
+Three modeling populations are examined.
+
+| Population | Observations | Employers | Analytical Purpose |
+|---|---:|---:|---|
+| Primary Analyst Population | 74 | 36 | Main exploratory analysis |
+| Excluding Dominant Employer | 56 | 35 | Assess employer concentration |
+| Early-Career Analyst Population | 37 | 18 | Assess target career relevance |
+
+Each population is independently evaluated
+using five-fold employer-grouped
+cross-validation.
+
+All four regression approaches are
+retrained and evaluated within each
+analytical population.
+
+Preprocessing and skill selection are
+performed independently within the
+training portion of each fold.
+
+This framework produces 60 model fits
+and 668 out-of-fold predictions across
+the three analytical populations.
+
+
+## Sensitivity Analysis Visualizations
+
+### RMSE Comparison
+
+The RMSE comparison evaluates the predictive
+performance of all four regression models
+across the three analytical populations.
+
+![Root mean squared error across analytical populations.](../../_output/final/figures/final_sensitivity_rmse.png){#fig-sensitivity-rmse width=100%}
+
+### MAE Comparison
+
+The MAE comparison provides an interpretable
+assessment of average absolute salary
+prediction errors in US dollars.
+
+![Mean absolute error across analytical populations.](../../_output/final/figures/final_sensitivity_mae.png){#fig-sensitivity-mae width=100%}
+
+### R-squared Comparison
+
+All evaluated models produce negative
+out-of-fold R-squared values across
+the three analytical populations.
+
+![Out-of-fold R-squared comparison across analytical populations.](../../_output/final/figures/final_sensitivity_r2.png){#fig-sensitivity-r2 width=100%}
+
+### Baseline Improvement
+
+Positive percentages indicate improvement
+relative to the mean salary baseline,
+while negative percentages indicate
+performance deterioration.
+
+![Baseline-relative RMSE improvement across analytical populations.](../../_output/final/figures/final_sensitivity_improvement.png){#fig-sensitivity-improvement width=100%}
+
+### Comprehensive Sensitivity Dashboard
+
+The comprehensive dashboard provides
+an integrated overview of all four
+evaluation perspectives.
+
+Click the dashboard to enlarge the
+figure in the HTML report.
+
+![Comprehensive sensitivity analysis dashboard.](../../_output/final/figures/final_sensitivity_analysis_dashboard.png){#fig-sensitivity-dashboard width=100%}
+
+
+## Sensitivity Analysis Results
+
+### Primary Analyst Population
+
+Shallow Random Forest achieves the
+lowest pooled RMSE of approximately
+$43,126.
+
+However, its improvement over the
+mean salary baseline is only 0.11%.
+
+### Excluding the Dominant Employer
+
+After excluding the dominant employer,
+the modeling population decreases
+to 56 observations representing
+35 employers.
+
+Shallow Random Forest remains the
+lowest-RMSE model, with an RMSE
+of approximately $48,869.
+
+Its improvement over the mean salary
+baseline remains marginal at
+approximately 0.14%.
+
+This finding indicates that the weak
+predictive performance cannot be
+attributed exclusively to the dominant
+employer.
+
+### Early-Career Analyst Population
+
+The early-career analyst population
+contains 37 observations representing
+18 employers.
+
+This population is more closely aligned
+with the intended users of the
+Consulting Career Readiness platform.
+
+Within this population, the mean salary
+baseline achieves the lowest RMSE
+of approximately $33,313.
+
+Shallow Random Forest produces an
+RMSE of approximately $35,696,
+representing a 7.15% deterioration
+relative to the baseline.
+
+All evaluated models continue to
+produce negative pooled out-of-fold
+R-squared values.
+
+These results provide no evidence
+that increased model complexity
+improves salary prediction for the
+project's target early-career population.
+
+
+```{python}
+#| label: tbl-sensitivity-best-models
+#| tbl-cap: "Best-performing regression model within each analytical population."
+
+display(Markdown(
+    report_data["sensitivity_best_models"]
+    .round(4)
+    .to_markdown(index=False)
+))
+```
+
+::: {.callout-important}
+## Sensitivity Analysis Finding
+
+The primary conclusion remains consistent
+across alternative modeling populations.
+
+Machine learning provides negligible
+improvements over the mean salary
+baseline in the broader analyst
+populations and performs worse than
+the baseline in the early-career
+population.
+
+The available evidence does not
+support the deployment of an
+individual salary prediction system.
+:::
+
+# Residual and Salary Range Analysis
+
+## Residual Analysis
+
+Residual analysis is conducted to
+investigate systematic prediction errors
+that may not be fully captured by
+aggregate performance metrics.
+
+The residual for observation $i$
+is defined as:
+
+$$
+e_i = y_i - \hat{y}_i
+$$
+
+A positive residual indicates that
+the model underestimates the observed
+annual salary.
+
+A negative residual indicates that
+the model overestimates the observed
+annual salary.
+
+Although aggregate residual averages
+may appear relatively small, individual
+prediction errors can remain substantial.
+
+Positive and negative prediction errors
+may offset one another, making average
+residuals insufficient as standalone
+measures of predictive reliability.
+
+
+![Observed versus predicted annual salaries across the four regression models.](../../_output/final/figures/final_actual_vs_predicted.png){#fig-actual-vs-predicted width=100%}
+
+
+## Salary Range Analysis
+
+To further investigate prediction
+behavior, the primary modeling population
+is divided into four groups based
+on observed annual salary.
+
+| Observed Annual Salary | Observations |
+|---|---:|
+| Below $80,000 | 16 |
+| $80,000 to below $100,000 | 15 |
+| $100,000 to below $130,000 | 23 |
+| $130,000 and above | 20 |
+
+The analysis compares observed and
+predicted salaries within each salary
+range.
+
+This provides a more detailed understanding
+of prediction errors across different
+compensation levels.
+
+Because these groups are defined using
+observed salaries, the results represent
+retrospective diagnostic analysis rather
+than prospective prediction categories.
+
+![Observed and predicted annual salaries across compensation ranges.](../../_output/final/figures/final_salary_range_actual_vs_predicted.png){#fig-salary-range-comparison width=100%}
+
+
+## Systematic Prediction Bias
+
+The salary range analysis reveals
+a pronounced tendency for predictions
+to concentrate near the overall
+salary mean.
+
+For Shallow Random Forest:
+
+- Lower-salary observations are
+  substantially overestimated.
+
+- Middle-salary observations generally
+  produce smaller prediction errors.
+
+- Higher-salary observations are
+  substantially underestimated.
+
+This behavior is consistent with
+regression toward the mean and
+indicates that the available predictors
+provide limited information for
+distinguishing compensation levels.
+
+![Mean salary prediction residuals across observed compensation ranges.](../../_output/final/figures/final_salary_range_residuals.png){#fig-salary-range-residuals width=100%}
+
+
+## Business Implications of Prediction Bias
+
+Systematic salary prediction errors
+have important implications for
+career decision support.
+
+Overestimating lower-paying positions
+may create unrealistic compensation
+expectations for job seekers.
+
+Underestimating higher-paying positions
+may obscure potentially attractive
+career opportunities.
+
+Therefore, individual salary predictions
+should not be presented as reliable
+compensation expectations.
+
+Descriptive salary benchmarks and
+observed compensation distributions
+provide a more transparent foundation
+for career evaluation within the
+available dataset.
+
+
+# Prediction Reliability
+
+## Prediction Error Tolerance
+
+Although RMSE and MAE provide useful measures
+of aggregate predictive performance, job seekers
+may benefit from a more intuitive assessment
+of prediction reliability.
+
+Prediction reliability is evaluated using
+relative absolute prediction error:
+
+$$
+APE_i =
+\frac{|y_i-\hat{y}_i|}{y_i}\times 100
+$$
+
+Three error tolerance thresholds are examined:
+
+- Within 10% of observed salary
+- Within 20% of observed salary
+- Within 30% of observed salary
+
+These thresholds provide an empirical assessment
+of prediction accuracy across the evaluated
+salary observations.
+
+
+![Prediction reliability across relative error tolerance thresholds.](../../_output/final/figures/final_prediction_reliability.png){#fig-prediction-reliability width=100%}
+
+
+## Reliability Comparison Across Models
+
+| Model | Within 10% | Within 20% | Within 30% |
+|---|---:|---:|---:|
+| Mean Salary Baseline | 20.27% | 44.59% | 63.51% |
+| Linear Regression | 16.22% | 32.43% | 51.35% |
+| Ridge Regression | 27.03% | 44.59% | 54.05% |
+| Shallow Random Forest | 29.73% | 50.00% | 60.81% |
+
+Shallow Random Forest achieves the highest
+proportion of predictions within the 10%
+and 20% error tolerance thresholds.
+
+However, only half of its predictions fall
+within 20% of the observed annual salary.
+
+The mean salary baseline achieves the highest
+proportion of predictions within the 30%
+error tolerance threshold.
+
+These results demonstrate that no evaluated
+model provides consistently reliable
+individual salary predictions.
+
+
+![Composition of relative salary prediction errors across regression models.](../../_output/final/figures/final_prediction_error_composition.png){#fig-error-composition width=100%}
+
+::: {.callout-important}
+## Prediction Reliability Finding
+
+Approximately 39.19% of Random Forest
+predictions exceed a relative absolute
+error of 30%.
+
+These empirical error tolerance results
+should not be interpreted as statistical
+prediction intervals or guarantees of
+future prediction accuracy.
+:::
+
+
+# Employer-Level Evaluation
+
+## Employer Concentration and Model Performance
+
+The primary analytical population contains
+74 observations representing 36 employers.
+
+Despite similarity-based deduplication,
+the dominant employer continues to account
+for a substantial proportion of observations.
+
+Employer-level evaluation is therefore
+conducted to investigate whether aggregate
+model performance is disproportionately
+influenced by employer representation.
+
+Prediction errors are compared between
+the dominant employer and all remaining
+employers using the primary out-of-fold
+predictions.
+
+
+![Prediction performance across dominant and remaining employer groups.](../../_output/final/figures/final_employer_group_performance.png){#fig-employer-group-performance width=100%}
+
+Shallow Random Forest achieves substantially
+lower prediction errors for the dominant
+employer than for the remaining employers.
+
+Its RMSE is approximately $17,532 for the
+dominant employer, compared with approximately
+$48,568 for the remaining employers.
+
+This difference demonstrates substantial
+heterogeneity in predictive performance
+across employer groups.
+
+These subgroup results are based on the
+primary out-of-fold predictions and should
+be distinguished from the independently
+retrained sensitivity analysis that excludes
+the dominant employer.
+
+
+## Posting-Weighted and Employer-Weighted Evaluation
+
+Two complementary evaluation perspectives
+are examined.
+
+Posting-weighted evaluation assigns equal
+importance to each job posting.
+
+Employer-weighted evaluation assigns equal
+importance to each employer, reducing the
+influence of employers with larger numbers
+of observations.
+
+| Model | Posting-Weighted RMSE | Employer-Weighted RMSE |
+|---|---:|---:|
+| Mean Salary Baseline | $43,175 | $44,424 |
+| Linear Regression | $57,557 | $55,559 |
+| Ridge Regression | $47,685 | $48,748 |
+| Shallow Random Forest | $43,126 | $44,160 |
+
+![Comparison of posting-weighted and employer-weighted prediction performance.](../../_output/final/figures/final_weighted_performance_comparison.png){#fig-weighted-performance width=100%}
+
+Shallow Random Forest achieves the lowest
+RMSE under both evaluation perspectives.
+
+However, its advantage over the mean
+salary baseline remains marginal.
+
+The employer-weighted evaluation therefore
+supports the primary conclusion that
+additional model complexity provides
+limited practical predictive value.
+
+
+# Business Interpretation
+
+## Implications for Consulting Career Readiness
+
+The objective of this analysis is not simply
+to identify the regression model with the
+lowest prediction error.
+
+Instead, the analysis evaluates whether
+machine learning can provide meaningful
+decision support for graduate students
+pursuing consulting analyst careers.
+
+The results demonstrate that the available
+job posting characteristics provide
+insufficient predictive information for
+reliable individual salary estimation.
+
+Although Shallow Random Forest achieves
+the lowest overall prediction error in
+the primary analytical population,
+its improvement over the baseline is
+not practically substantial.
+
+Furthermore, the mean salary baseline
+outperforms all machine learning models
+in terms of RMSE within the early-career
+analytical population.
+
+## Implications for Job Seekers
+
+Graduate students should avoid interpreting
+individual model-generated salary estimates
+as reliable compensation expectations.
+
+Career decisions should instead incorporate:
+
+- Observed market salary distributions
+- Employer-specific compensation information
+- Relevant professional experience
+- Industry and occupational characteristics
+- Geographic compensation differences
+- Technical and interpersonal skill requirements
+
+## Integration with the Career Readiness Platform
+
+The machine learning findings complement
+the project's market analysis, skill gap
+assessment, and career readiness scorecard.
+
+Rather than introducing an unreliable
+individual salary prediction feature,
+the platform should prioritize transparent
+and interpretable career evaluation tools.
+
+Descriptive salary benchmarks can provide
+compensation context, while skill gap
+analysis and career readiness assessment
+can support actionable professional
+development decisions.
+
+::: {.callout-tip}
+## Product Design Recommendation
+
+Prioritize descriptive market intelligence
+and actionable career readiness guidance
+over individualized salary predictions.
+
+Machine learning should remain an exploratory
+analytical component until stronger predictive
+evidence becomes available.
+:::
+
+
+# Research Limitations
+
+## Sample Size
+
+The primary analytical population contains
+only 74 observations across 36 employers.
+
+The early-career population contains
+37 observations across 18 employers.
+
+These sample sizes limit the complexity
+of models that can be reliably estimated
+and increase uncertainty regarding
+generalization to unseen employers.
+
+## Employer Concentration
+
+The original dataset contains a substantial
+concentration of postings from a dominant
+employer.
+
+Similarity-based deduplication and
+employer-grouped cross-validation reduce
+the influence of this concentration.
+
+However, employer imbalance remains
+a limitation of the available data.
+
+## Similarity-Based Deduplication
+
+The deduplication procedure identifies
+postings with matching selected attributes.
+
+Although this approach reduces repeated
+posting patterns, matching characteristics
+do not necessarily establish that postings
+represent identical job opportunities.
+
+The procedure may therefore remove some
+legitimate observations.
+
+## Salary Availability and Selection Bias
+
+Only observations with available,
+non-imputed annual salary values are
+included in model training.
+
+This decision prevents imputed salary
+values from being treated as observed
+prediction targets.
+
+However, postings with available salary
+information may differ systematically
+from postings without such information.
+
+## Geographic Information
+
+Geographic information is substantially
+incomplete within the source dataset.
+
+Location variables are excluded from
+the predictive feature set because
+their missingness limits meaningful
+interpretation.
+
+This exclusion prevents the models from
+capturing potentially important regional
+compensation differences.
+
+## Feature Availability and Measurement Quality
+
+Job posting characteristics provide
+an incomplete representation of the
+factors influencing compensation.
+
+Additional information concerning
+employer size, candidate qualifications,
+job responsibilities, geographic location,
+and compensation structures may improve
+future predictive performance.
+
+Extracted skill information may also
+contain incomplete or context-dependent
+measurements.
+
+## External Validation
+
+Employer-grouped cross-validation provides
+an internal assessment of performance
+on employers excluded from model training
+within each fold.
+
+However, the analysis does not include
+an independent external validation dataset.
+
+Consequently, the findings should not
+be generalized to the entire consulting
+labor market without further evidence.
+
+
+# Recommendations and Conclusion
+
+## Recommendations for Career Evaluation
+
+Based on the analytical findings,
+the following recommendations are proposed
+for the Consulting Career Readiness platform.
+
+### Prioritize Descriptive Salary Benchmarks
+
+Present observed salary distributions,
+medians, and relevant compensation ranges
+with transparent sample sizes.
+
+Avoid presenting individual model-generated
+salary estimates as reliable forecasts.
+
+### Emphasize Actionable Skill Development
+
+Use market skill requirements and individual
+skill gap assessments to identify
+professional development priorities.
+
+Connect career readiness recommendations
+to the competencies requested by
+consulting employers.
+
+### Maintain Transparent Career Evaluation
+
+Use interpretable evaluation criteria
+within the career readiness scorecard.
+
+Clearly communicate the assumptions,
+limitations, and intended purpose of
+each analytical component.
+
+### Improve Future Data Collection
+
+Future research should prioritize:
+
+- Larger and more diverse employer samples
+- More complete geographic information
+- More reliable occupational classification
+- Improved salary coverage
+- More detailed experience requirements
+- Additional employer and job characteristics
+
+### Reassess Predictive Modeling
+
+Machine learning models should be
+reevaluated when larger and more
+representative datasets become available.
+
+Future evaluation should continue to
+use employer-independent validation,
+baseline comparisons, and sensitivity
+analysis before considering practical
+deployment.
+
+
+## Final Conclusion
+
+This study investigates the feasibility
+of salary prediction as a component of
+a consulting career readiness platform.
+
+Four regression approaches are evaluated
+using employer-grouped cross-validation:
+
+- Mean Salary Baseline
+- Linear Regression
+- Ridge Regression
+- Shallow Random Forest
+
+Shallow Random Forest achieves the lowest
+pooled out-of-fold RMSE and MAE within
+the primary analytical population.
+
+However, its RMSE improvement over the
+mean salary baseline is approximately
+0.11%, and its pooled out-of-fold
+R-squared remains negative.
+
+Sensitivity analysis, residual diagnostics,
+prediction reliability assessment, and
+employer-weighted evaluation provide
+consistent evidence of limited practical
+predictive performance.
+
+Within the early-career analytical
+population, the mean salary baseline
+achieves better RMSE than all evaluated
+machine learning models.
+
+These findings demonstrate that increased
+model complexity does not necessarily
+produce meaningful improvements in
+career-related decision support.
+
+The principal contribution of this
+analysis is therefore the identification
+of the limitations of salary prediction
+within the available consulting job
+posting dataset.
+
+The Consulting Career Readiness platform
+should prioritize descriptive market
+benchmarks, skill gap assessment, and
+transparent career readiness evaluation
+rather than unreliable individualized
+salary forecasts.
+
+Future research should focus on improving
+data quality, employer diversity, and
+sample representativeness before pursuing
+the practical deployment of predictive
+salary models.
+
+---
+
+**AD688 Group 4**
+
+**Machine Learning and Final Analytics**
+
+Boston University Metropolitan College

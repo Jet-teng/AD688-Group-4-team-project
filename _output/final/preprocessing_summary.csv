@@ -1,0 +1,6 @@
+Fold,Training_Rows,Validation_Rows,Encoded_Features,Selected_Skills,Matching_Feature_Dimensions,Training_Finite,Validation_Finite
+1,56,18,19,5,True,True,True
+2,60,14,18,5,True,True,True
+3,60,14,19,5,True,True,True
+4,60,14,19,5,True,True,True
+5,60,14,19,5,True,True,True

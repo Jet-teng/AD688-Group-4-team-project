@@ -221,3 +221,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+_local_artifacts/
+
+# Local datasets and model artifacts
+*.parquet
+*.joblib
+*.pkl
+*.env
+.env.*
+!.env.example
+
+# Quarto temporary files
+.quarto/
+*.quarto_ipynb
+*_cache/
+
+# Employer-specific analytical data
+/_output/final/employer_distribution.csv
+Jobs_2026/
+output/
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Generated Quarto website
+/_site/
