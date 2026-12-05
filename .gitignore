@@ -238,3 +238,5 @@ _local_artifacts/
 
 # Employer-specific analytical data
 /_output/final/employer_distribution.csv
+Jobs_2026/
+output/
