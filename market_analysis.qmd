@@ -1,0 +1,506 @@
+
+---
+title: "Data Preparation and Market Analysis"
+subtitle: "Exploratory Analysis of NAICS 5416 Consulting Job Postings"
+author: "Arailym Duisengali | AD688 Group 4"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    page-layout: full
+    lightbox: true
+execute:
+  enabled: false
+---
+
+# Executive Summary
+
+This analysis establishes the labor market baseline for the Consulting Career Readiness project. It examines job postings within NAICS 5416 (Management, Scientific, and Technical Consulting Services) to understand advertised job demand, compensation, experience requirements, educational expectations, and employer-requested skills.
+
+The findings provide the market context for the subsequent skill gap analysis, career readiness scorecard, and machine learning analysis.
+
+::: {.callout-note}
+## Research Scope
+
+This page examines the broader consulting industry rather than exclusively early-career Business Analyst positions. The subsequent project sections apply narrower occupational and experience filters to address the team's specific career evaluation question.
+:::
+
+::: {.columns}
+::: {.column width="25%"}
+### 815,193
+
+Original postings
+:::
+
+::: {.column width="25%"}
+### 2,401
+
+Cleaned postings
+:::
+
+::: {.column width="25%"}
+### $110,000
+
+Median observed annual pay
+:::
+
+::: {.column width="25%"}
+### 89.0%
+
+Skill coverage
+:::
+:::
+
+## Key Findings
+
+- The original dataset contains 815,193 job posting records.
+- Industry filtering and data cleaning produced 2,401 unique consulting postings.
+- Observed annual salary information is available for 1,492 postings (62.1%).
+- Median observed annual compensation is $110,000.
+- Communication, management, and leadership are among the most frequently identified skills.
+- Missing geographic information and employer concentration limit the generalizability of the findings.
+
+# Data Preparation
+
+## Data Source and Industry Filtering
+
+The original job posting dataset was filtered using the NAICS 5416 industry prefix. This classification covers management, scientific, and technical consulting services.
+
+PySpark was used to process the original dataset, select relevant variables, filter industry records, and identify duplicate postings. Pandas and PyArrow were used for subsequent text recovery, skill normalization, and data assembly.
+
+## Data Cleaning Pipeline
+
+| Processing Stage | Number of Records |
+|---|---:|
+| Original dataset | 815,193 |
+| NAICS 5416 postings | 2,645 |
+| Removed: missing IDs or source duplicate flags | 244 |
+| Removed: additional repeated IDs | 0 |
+| Final unique postings | 2,401 |
+| Postings containing description text | 2,183 |
+
+: Data preparation and filtering summary.
+
+The cleaning process retained one record per unique posting ID. Blank strings were converted into missing values, and relevant fields were standardized for subsequent analysis.
+
+## Skill Vocabulary Normalization
+
+The original skill vocabulary contained spelling variations, inconsistent capitalization, and descriptive qualifiers.
+
+The normalization process included:
+
+- Converting skill names to lowercase.
+- Removing unnecessary qualifiers and punctuation.
+- Combining common aliases, such as Excel and Microsoft Excel.
+- Removing duplicate skills within individual postings.
+- Retaining normalized skills appearing in at least 30 postings during vocabulary construction.
+
+| Vocabulary Stage | Number of Skills |
+|---|---:|
+| Original distinct skill strings | 1,826 |
+| Normalized skill strings | 1,824 |
+| Retained skill vocabulary | 61 |
+
+The resulting vocabulary supports consistent skill frequency calculations and comparisons across occupations.
+
+## Information Recovery
+
+Missing information was recovered from job descriptions when possible.
+
+The recovery process examined:
+
+- Annual salary and salary ranges.
+- Minimum years of experience.
+- Educational requirements.
+- Geographic information.
+- Skills from the normalized vocabulary.
+
+Reported values were prioritized over information extracted from job descriptions.
+
+Hourly, weekly, and monthly compensation values were converted into annual USD equivalents using standardized annualization assumptions.
+
+## Missing Value Treatment
+
+The data preparation process followed the priority:
+
+**Reported information → Text-recovered information → Imputation or unknown category**
+
+Missing salary values were filled using observed median salaries from the most specific available grouping:
+
+1. Job title and state.
+2. Job title.
+3. Six-digit NAICS industry.
+4. Overall observed salary median.
+
+Missing experience requirements were filled using title-level medians where sufficient observations were available, with the overall median as a fallback.
+
+Missing education and geographic information were retained as explicit unknown or not-stated categories.
+
+Skills were not statistically imputed. Postings without identifiable skills retained an empty skill list.
+
+# Data Quality Assessment
+
+## Missing Information Before and After Cleaning
+
+| Variable | Missing Before | Missing or Unknown After |
+|---|---:|---:|
+| Annual pay | 74.1% | 0.0% |
+| Minimum experience | 54.1% | 0.0% |
+| Education | 47.4% | 19.1% |
+| State | 99.5% | 82.4% |
+
+The recovery and imputation procedures improved dataset completeness. However, completeness does not necessarily indicate that all values were directly observed.
+
+## Salary Data Sources
+
+| Salary Source | Postings | Share |
+|---|---:|---:|
+| Reported salary | 621 | 25.9% |
+| Recovered from job descriptions | 871 | 36.3% |
+| Median-imputed salary | 909 | 37.9% |
+| Total | 2,401 | 100.0% |
+
+A total of 1,492 postings contain observed salary information, including reported and text-recovered compensation.
+
+The median salary across all postings, including imputed values, is $115,000, compared with $110,000 for observed salaries only.
+
+::: {.callout-important}
+## Salary Analysis Policy
+
+All salary distributions and compensation comparisons presented below use `ANNUAL_USD_OBSERVED`.
+
+Median-imputed salaries are excluded because they artificially reduce salary variation and may introduce misleading patterns into statistical and machine learning models.
+:::
+
+## Skill Data Coverage
+
+| Skill Information Source | Postings |
+|---|---:|
+| Reported skill information | 1,347 |
+| Recovered from descriptions | 791 |
+| No skills identified | 263 |
+| Total | 2,401 |
+
+Approximately 89.0% of postings contain at least one identifiable skill from the retained vocabulary.
+
+# Exploratory Market Analysis
+
+## Posting Activity Over Time
+
+The dataset covers postings dated from January 6, 2026, through October 1, 2026.
+
+![Monthly job posting activity within NAICS 5416.](output/option_a_analysis/figures/01_postings_by_month.png){width=95%}
+
+Monthly posting counts provide an overview of advertised demand during the observed period. However, the dataset does not cover a complete calendar year, and the first and last months are incomplete.
+
+Consequently, these counts should not be interpreted as definitive annual growth or seasonal hiring trends.
+
+## Experience Requirements
+
+| Experience Level | Postings | Share |
+|---|---:|---:|
+| Entry: 0–2 years | 1,511 | 62.9% |
+| Mid: More than 2–5 years | 534 | 22.2% |
+| Senior: More than 5 years | 356 | 14.8% |
+
+Entry-level postings represent the largest experience category in the cleaned consulting dataset.
+
+However, these categories include imputed experience requirements. The entry-level count should therefore not be interpreted as the number of verified early-career Business Analyst openings.
+
+## Educational Requirements
+
+| Minimum Education | Postings |
+|---|---:|
+| Bachelor's degree | 662 |
+| Associate degree | 588 |
+| High school | 544 |
+| Not stated | 458 |
+| Master's degree | 137 |
+| Doctorate | 12 |
+
+![Experience levels and minimum educational requirements.](output/option_a_analysis/figures/02_experience_and_education.png){width=100%}
+
+Bachelor's degrees are the most frequently identified education category. Educational requirements vary across the broad range of occupations represented in the consulting industry.
+
+These findings establish the general market context but do not imply that every consulting occupation has the same educational expectations.
+
+# Salary Analysis
+
+## Annual Salary Distribution
+
+The salary analysis uses 1,492 postings with reported or text-recovered compensation.
+
+| Statistic | Annual Salary (USD) |
+|---|---:|
+| Observations | 1,492 |
+| Mean | $125,607 |
+| Minimum | $30,000 |
+| 25th percentile | $85,000 |
+| Median | $110,000 |
+| 75th percentile | $155,500 |
+| Maximum | $900,000 |
+
+![Distribution of observed annual compensation.](output/option_a_analysis/figures/03_salary_distribution.png){width=90%}
+
+The mean exceeds the median, indicating a right-skewed salary distribution influenced by relatively high compensation values.
+
+The median provides a more representative measure of typical advertised compensation than the mean for this dataset.
+
+The middle 50% of observed annual salaries falls between approximately $85,000 and $155,500.
+
+## Salary by State
+
+State-level salary comparisons require at least 30 observed salary values per group.
+
+| State | Observations | Median Annual Salary |
+|---|---:|---:|
+| New York | 35 | $102,500 |
+| Georgia | 46 | $89,600 |
+| California | 33 | $85,000 |
+
+![Median observed annual salary by state, requiring at least 30 observations.](output/option_a_analysis/figures/04_pay_by_state.png){width=85%}
+
+New York has the highest median salary among the three states meeting the minimum sample-size requirement.
+
+However, geographic information is missing for most postings. These comparisons are descriptive and should not be interpreted as comprehensive state-level salary rankings.
+
+## Salary by Job Title
+
+![Median observed annual salary by job title, requiring at least 30 observations.](output/option_a_analysis/figures/05_pay_by_title.png){width=95%}
+
+Selected occupational salary benchmarks include:
+
+| Job Title | Observations | Median Annual Salary |
+|---|---:|---:|
+| Software Developers | 39 | $185,000 |
+| Project Management Specialists | 48 | $105,800 |
+| Management Analysts | 275 | $100,000 |
+| Actors | 44 | $89,736 |
+
+Management Analysts are particularly relevant to the project's broader analyst career pathway.
+
+Their observed median salary of $100,000 provides a useful descriptive benchmark, although the occupation includes different experience levels and should not be treated as a guaranteed starting salary.
+
+## Salary by Education
+
+| Minimum Education | Observations | Median Annual Salary |
+|---|---:|---:|
+| Master's degree | 62 | $165,000 |
+| High school | 325 | $122,000 |
+| Bachelor's degree | 424 | $105,000 |
+| Associate degree | 427 | $100,000 |
+
+These differences reflect the occupational and employer composition of the dataset.
+
+They do not establish a causal relationship between educational attainment and salary.
+
+## Salary by Experience
+
+![Observed annual compensation by experience level, excluding imputed experience requirements.](output/option_a_analysis/figures/06_pay_by_experience.png){width=90%}
+
+The experience-based salary comparison excludes postings with imputed experience requirements and missing observed compensation.
+
+The boxplots illustrate the variation in compensation across experience categories. Extreme observations are hidden in this visualization for readability.
+
+Differences between categories may also reflect occupation, employer, industry specialization, and geographic location.
+
+# Geography and Job Demand
+
+## Geographic Distribution
+
+Geographic analysis excludes postings without known state information.
+
+| State or District | Postings | Share of Known Locations |
+|---|---:|---:|
+| District of Columbia | 87 | 20.6% |
+| Georgia | 50 | 11.8% |
+| California | 48 | 11.4% |
+| New York | 39 | 9.2% |
+| Virginia | 32 | 7.6% |
+
+![Job posting distribution by known state.](output/option_a_analysis/figures/07_postings_by_state.png){width=85%}
+
+The five leading geographic locations account for approximately 60.6% of postings with known state information.
+
+However, only 422 of the 2,401 postings have a known state. This substantially limits geographic interpretation.
+
+## City-Level Demand
+
+![Job postings with identifiable city and state information.](output/option_a_analysis/figures/08_postings_by_city.png){width=85%}
+
+Only nine postings contain the city and state combination required for this analysis, all associated with New York, NY.
+
+This extremely limited coverage prevents reliable comparisons between metropolitan labor markets.
+
+## Occupational Demand
+
+![Most frequently advertised job titles within the consulting dataset.](output/option_a_analysis/figures/09_postings_by_title.png){width=95%}
+
+| Job Title | Postings |
+|---|---:|
+| Management Analysts | 341 |
+| Project Management Specialists | 96 |
+| Actors | 61 |
+| Software Developers | 51 |
+| Marketing Managers | 37 |
+| Information Security Analysts | 32 |
+| Data Scientists | 31 |
+
+Management Analysts represent the largest standardized occupational title, accounting for approximately 14.2% of postings with known titles.
+
+The occupational distribution demonstrates that NAICS 5416 contains a diverse range of professional roles rather than a single consulting occupation.
+
+## Employer Concentration
+
+![Employers with the largest numbers of advertised postings.](output/option_a_analysis/figures/10_postings_by_employer.png){width=90%}
+
+The ten largest employers account for approximately 43.0% of postings with known employer information.
+
+Employer concentration is important because organizations with repeated or highly similar advertisements can disproportionately influence salary distributions and skill frequencies.
+
+This issue is examined further in the project's machine learning analysis through employer-grouped validation and sensitivity testing.
+
+# Skill Demand Analysis
+
+## Most Frequently Identified Skills
+
+Skill frequencies are calculated using postings that contain at least one identifiable skill.
+
+![Most frequently identified skills in consulting job postings.](output/option_a_analysis/figures/11_top_skills.png){width=90%}
+
+Selected skill frequencies are presented below.
+
+| Skill | Postings | Share of Postings with Skills |
+|---|---:|---:|
+| Communication | 617 | 28.9% |
+| Management | 505 | 23.6% |
+| Leadership | 486 | 22.7% |
+| Operations | 387 | 18.1% |
+| Sales | 378 | 17.7% |
+| Presentations | 331 | 15.5% |
+| Marketing | 317 | 14.8% |
+| Consulting | 304 | 14.2% |
+| Collaboration | 297 | 13.9% |
+| Microsoft Excel | 270 | 12.6% |
+| Analytics | 250 | 11.7% |
+
+Communication, management, and leadership are prominent across the broader consulting market.
+
+Microsoft Excel and analytics also appear frequently, supporting the relevance of analytical and business-oriented capabilities.
+
+::: {.callout-warning}
+## Skill Extraction Quality
+
+The original skill extraction results include the term "Disabilities" in 454 postings.
+
+This term may originate from equal employment opportunity statements or other non-skill-related job description content.
+
+It is retained in the original research visualizations for transparency but excluded from the selected skill interpretation above. It should not be treated as a career development priority without additional contextual validation.
+:::
+
+## Skills by Experience Level
+
+![Frequently identified skills across experience categories.](output/option_a_analysis/figures/12_skills_by_experience.png){width=95%}
+
+Selected skill comparisons are shown below.
+
+| Skill | Entry | Mid | Senior |
+|---|---:|---:|---:|
+| Communication | 23.0% | 30.1% | 30.6% |
+| Leadership | 17.2% | 21.9% | 30.6% |
+| Management | 18.3% | 22.5% | 30.3% |
+| Consulting | 9.1% | 17.2% | 21.1% |
+| Collaboration | 10.5% | 13.7% | 18.5% |
+| Presentations | 19.9% | 3.2% | 3.9% |
+
+Communication, leadership, management, and consulting appear more frequently in higher experience categories.
+
+Presentation skills are particularly prominent in the entry-level category within this dataset.
+
+Unlike the overall skill frequency table, these percentages use all postings within each experience category as their denominator.
+
+The comparisons also include postings with imputed experience requirements and should therefore be interpreted cautiously.
+
+## Skills by Job Title
+
+![Skill frequency heatmap across selected occupational titles.](output/option_a_analysis/figures/13_skills_by_title.png){width=100%}
+
+The heatmap compares commonly identified skills across the six most frequently advertised occupational titles.
+
+Skill patterns vary substantially across occupations. This reinforces the importance of selecting an occupationally specific benchmark when evaluating individual career readiness.
+
+Broad consulting industry frequencies provide useful background information but should not replace a targeted analysis of Business Analyst requirements.
+
+# Research Limitations
+
+## Data Coverage
+
+The dataset covers a limited observation period and may not represent the complete consulting labor market.
+
+Job postings measure advertised demand rather than actual hiring outcomes. Similar advertisements with different posting IDs may remain in the dataset.
+
+## Salary Availability
+
+Only 62.1% of postings contain observed compensation.
+
+Employers that disclose salaries may differ systematically from employers that do not, creating potential selection bias.
+
+## Geographic Missingness
+
+Approximately 82.4% of postings lack known state information, while city-level coverage is even more limited.
+
+Geographic findings cannot be generalized confidently to the entire consulting industry.
+
+## Text Extraction and Imputation
+
+Salary, education, experience, and skill information were partly recovered using automated text extraction.
+
+These methods may misinterpret contextual statements, omit relevant information, or identify terms that do not represent genuine job requirements.
+
+Imputed experience values also introduce uncertainty into experience-based comparisons.
+
+## Employer and Occupational Concentration
+
+Large employers and frequently advertised occupations may disproportionately influence market-level findings.
+
+Salary comparisons are not adjusted simultaneously for occupation, experience, employer, education, or geographic location.
+
+Consequently, the findings are descriptive rather than causal.
+
+# Career Implications
+
+The broader consulting market analysis provides several practical considerations for graduate students preparing for analyst careers.
+
+- Develop communication and presentation capabilities alongside technical analytical skills.
+- Strengthen spreadsheet proficiency and practical business analytics experience.
+- Use occupation-specific salary benchmarks rather than relying exclusively on industry-wide averages.
+- Interpret advertised compensation as a market reference rather than a guaranteed employment outcome.
+- Evaluate job requirements at the individual posting level when making career development decisions.
+
+## Connection to the Career Evaluation Product
+
+The three analytical components of this project serve complementary purposes.
+
+| Component | Analytical Scope | Purpose |
+|---|---|---|
+| Market Analysis | Broad NAICS 5416 consulting dataset | Establish market context and descriptive benchmarks |
+| Skill Gap and Career Readiness | Strict early-career Business Analyst subset | Identify targeted skill development priorities |
+| Machine Learning | Broader analyst-related salary observations with additional quality controls | Evaluate the reliability of salary prediction |
+
+The different analytical samples reflect their different research objectives.
+
+Industry-wide findings establish context, while the targeted skill gap analysis supports individual career planning. The machine learning analysis evaluates whether available posting characteristics can support reliable salary predictions.
+
+Continue to the [Skill Gap Analysis](skill_gap_analysis.qmd) to explore targeted Business Analyst skill requirements.
+
+# Research Documentation
+
+This page is based on the original data preparation and exploratory analysis conducted by Arailym Duisengali for AD688 Group 4.
+
+The original research notebooks are:
+
+- `Group-4.ipynb` — Data preparation, cleaning, normalization, and shared dataset construction.
+- `Job_Market_Analysis.ipynb` — Exploratory market, compensation, geographic, occupational, employer, and skill analysis.
+
+All thirteen visualizations are reproduced from the original market analysis notebook outputs. The website page organizes the existing research results without rerunning the original analysis or changing the underlying data.
