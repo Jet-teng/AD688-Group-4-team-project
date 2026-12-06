@@ -190,7 +190,7 @@ Approximately 89.0% of postings contain at least one identifiable skill from the
 
 The dataset covers postings dated from January 6, 2026, through October 1, 2026.
 
-![Monthly job posting activity within NAICS 5416.](output/option_a_analysis/figures/01_postings_by_month.png){width=95%}
+![Monthly job posting activity within NAICS 5416.](figures/market_revised/01_postings_by_month.png){width=100%}
 
 Monthly posting counts provide an overview of advertised demand during the observed period. However, the dataset does not cover a complete calendar year, and the first and last months are incomplete.
 
@@ -219,7 +219,7 @@ However, these categories include imputed experience requirements. The entry-lev
 | Master's degree | 137 |
 | Doctorate | 12 |
 
-![Experience levels and minimum educational requirements.](output/option_a_analysis/figures/02_experience_and_education.png){width=100%}
+![Experience levels and minimum educational requirements.](figures/market_revised/02_experience_and_education.png){width=100%}
 
 Bachelor's degrees are the most frequently identified education category. Educational requirements vary across the broad range of occupations represented in the consulting industry.
 
@@ -241,7 +241,7 @@ The salary analysis uses 1,492 postings with reported or text-recovered compensa
 | 75th percentile | $155,500 |
 | Maximum | $900,000 |
 
-![Distribution of observed annual compensation.](output/option_a_analysis/figures/03_salary_distribution.png){width=90%}
+![Distribution of observed annual compensation.](figures/market_revised/03_salary_distribution.png){width=100%}
 
 The mean exceeds the median, indicating a right-skewed salary distribution influenced by relatively high compensation values.
 
@@ -259,7 +259,7 @@ State-level salary comparisons require at least 30 observed salary values per gr
 | Georgia | 46 | $89,600 |
 | California | 33 | $85,000 |
 
-![Median observed annual salary by state, requiring at least 30 observations.](output/option_a_analysis/figures/04_pay_by_state.png){width=85%}
+![Median observed annual salary by state, requiring at least 30 observations.](figures/market_revised/04_pay_by_state.png){width=100%}
 
 New York has the highest median salary among the three states meeting the minimum sample-size requirement.
 
@@ -267,7 +267,7 @@ However, geographic information is missing for most postings. These comparisons 
 
 ## Salary by Job Title
 
-![Median observed annual salary by job title, requiring at least 30 observations.](output/option_a_analysis/figures/05_pay_by_title.png){width=95%}
+![Median observed annual salary by job title, requiring at least 30 observations.](figures/market_revised/05_pay_by_title.png){width=100%}
 
 Selected occupational salary benchmarks include:
 
@@ -297,7 +297,7 @@ They do not establish a causal relationship between educational attainment and s
 
 ## Salary by Experience
 
-![Observed annual compensation by experience level, excluding imputed experience requirements.](output/option_a_analysis/figures/06_pay_by_experience.png){width=90%}
+![Observed annual compensation by experience level, excluding imputed experience requirements.](figures/market_revised/06_pay_by_experience.png){width=100%}
 
 The experience-based salary comparison excludes postings with imputed experience requirements and missing observed compensation.
 
@@ -319,23 +319,15 @@ Geographic analysis excludes postings without known state information.
 | New York | 39 | 9.2% |
 | Virginia | 32 | 7.6% |
 
-![Job posting distribution by known state.](output/option_a_analysis/figures/07_postings_by_state.png){width=85%}
+![Job posting distribution by known state.](figures/market_revised/07_postings_by_state.png){width=100%}
 
 The five leading geographic locations account for approximately 60.6% of postings with known state information.
 
 However, only 422 of the 2,401 postings have a known state. This substantially limits geographic interpretation.
 
-## City-Level Demand
-
-![Job postings with identifiable city and state information.](output/option_a_analysis/figures/08_postings_by_city.png){width=85%}
-
-Only nine postings contain the city and state combination required for this analysis, all associated with New York, NY.
-
-This extremely limited coverage prevents reliable comparisons between metropolitan labor markets.
-
 ## Occupational Demand
 
-![Most frequently advertised job titles within the consulting dataset.](output/option_a_analysis/figures/09_postings_by_title.png){width=95%}
+![Most frequently advertised job titles within the consulting dataset.](figures/market_revised/09_postings_by_title.png){width=100%}
 
 | Job Title | Postings |
 |---|---:|
@@ -353,7 +345,7 @@ The occupational distribution demonstrates that NAICS 5416 contains a diverse ra
 
 ## Employer Concentration
 
-![Employers with the largest numbers of advertised postings.](output/option_a_analysis/figures/10_postings_by_employer.png){width=90%}
+![Employers with the largest numbers of advertised postings.](figures/market_revised/10_postings_by_employer.png){width=100%}
 
 The ten largest employers account for approximately 43.0% of postings with known employer information.
 
@@ -367,7 +359,7 @@ This issue is examined further in the project's machine learning analysis throug
 
 Skill frequencies are calculated using postings that contain at least one identifiable skill.
 
-![Most frequently identified skills in consulting job postings.](output/option_a_analysis/figures/11_top_skills.png){width=90%}
+![Most frequently identified skills in consulting job postings.](figures/market_revised/11_top_skills.png){width=100%}
 
 Selected skill frequencies are presented below.
 
@@ -401,7 +393,7 @@ It is retained in the original research visualizations for transparency but excl
 
 ## Skills by Experience Level
 
-![Frequently identified skills across experience categories.](output/option_a_analysis/figures/12_skills_by_experience.png){width=95%}
+![Frequently identified skills across experience categories.](figures/market_revised/12_skills_by_experience.png){width=100%}
 
 Selected skill comparisons are shown below.
 
@@ -424,7 +416,7 @@ The comparisons also include postings with imputed experience requirements and s
 
 ## Skills by Job Title
 
-![Skill frequency heatmap across selected occupational titles.](output/option_a_analysis/figures/13_skills_by_title.png){width=100%}
+![Skill frequency heatmap across selected occupational titles.](figures/market_revised/13_skills_by_title.png){width=100%}
 
 The heatmap compares commonly identified skills across the six most frequently advertised occupational titles.
 
