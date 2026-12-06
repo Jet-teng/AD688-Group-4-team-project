@@ -490,25 +490,18 @@
     "text": "6.1 Geographic Distribution\nGeographic analysis excludes postings without known state information.\n\n\n\nState or District\nPostings\nShare of Known Locations\n\n\n\n\nDistrict of Columbia\n87\n20.6%\n\n\nGeorgia\n50\n11.8%\n\n\nCalifornia\n48\n11.4%\n\n\nNew York\n39\n9.2%\n\n\nVirginia\n32\n7.6%\n\n\n\n\n\n\nJob posting distribution by known state.\n\n\nThe five leading geographic locations account for approximately 60.6% of postings with known state information.\nHowever, only 422 of the 2,401 postings have a known state. This substantially limits geographic interpretation."
   },
   {
-    "objectID": "market_analysis.html#city-level-demand",
-    "href": "market_analysis.html#city-level-demand",
-    "title": "Data Preparation and Market Analysis",
-    "section": "6.2 City-Level Demand",
-    "text": "6.2 City-Level Demand\n\n\n\nJob postings with identifiable city and state information.\n\n\nOnly nine postings contain the city and state combination required for this analysis, all associated with New York, NY.\nThis extremely limited coverage prevents reliable comparisons between metropolitan labor markets."
-  },
-  {
     "objectID": "market_analysis.html#occupational-demand",
     "href": "market_analysis.html#occupational-demand",
     "title": "Data Preparation and Market Analysis",
-    "section": "6.3 Occupational Demand",
-    "text": "6.3 Occupational Demand\n\n\n\nMost frequently advertised job titles within the consulting dataset.\n\n\n\n\n\nJob Title\nPostings\n\n\n\n\nManagement Analysts\n341\n\n\nProject Management Specialists\n96\n\n\nActors\n61\n\n\nSoftware Developers\n51\n\n\nMarketing Managers\n37\n\n\nInformation Security Analysts\n32\n\n\nData Scientists\n31\n\n\n\nManagement Analysts represent the largest standardized occupational title, accounting for approximately 14.2% of postings with known titles.\nThe occupational distribution demonstrates that NAICS 5416 contains a diverse range of professional roles rather than a single consulting occupation."
+    "section": "6.2 Occupational Demand",
+    "text": "6.2 Occupational Demand\n\n\n\nMost frequently advertised job titles within the consulting dataset.\n\n\n\n\n\nJob Title\nPostings\n\n\n\n\nManagement Analysts\n341\n\n\nProject Management Specialists\n96\n\n\nActors\n61\n\n\nSoftware Developers\n51\n\n\nMarketing Managers\n37\n\n\nInformation Security Analysts\n32\n\n\nData Scientists\n31\n\n\n\nManagement Analysts represent the largest standardized occupational title, accounting for approximately 14.2% of postings with known titles.\nThe occupational distribution demonstrates that NAICS 5416 contains a diverse range of professional roles rather than a single consulting occupation."
   },
   {
     "objectID": "market_analysis.html#employer-concentration",
     "href": "market_analysis.html#employer-concentration",
     "title": "Data Preparation and Market Analysis",
-    "section": "6.4 Employer Concentration",
-    "text": "6.4 Employer Concentration\n\n\n\nEmployers with the largest numbers of advertised postings.\n\n\nThe ten largest employers account for approximately 43.0% of postings with known employer information.\nEmployer concentration is important because organizations with repeated or highly similar advertisements can disproportionately influence salary distributions and skill frequencies.\nThis issue is examined further in the project’s machine learning analysis through employer-grouped validation and sensitivity testing."
+    "section": "6.3 Employer Concentration",
+    "text": "6.3 Employer Concentration\n\n\n\nEmployers with the largest numbers of advertised postings.\n\n\nThe ten largest employers account for approximately 43.0% of postings with known employer information.\nEmployer concentration is important because organizations with repeated or highly similar advertisements can disproportionately influence salary distributions and skill frequencies.\nThis issue is examined further in the project’s machine learning analysis through employer-grouped validation and sensitivity testing."
   },
   {
     "objectID": "market_analysis.html#most-frequently-identified-skills",
