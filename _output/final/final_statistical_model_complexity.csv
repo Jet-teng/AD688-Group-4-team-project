@@ -1,0 +1,3 @@
+Model,Observations,Design Columns,Design Rank,Variance Parameters,Total Parameters
+Mean Salary Baseline,74,1,1,1,2
+Linear Regression,74,20,18,1,19

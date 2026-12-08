@@ -171,7 +171,13 @@ report_files = {
     "reliability_comparison": "final_reliability_comparison.csv",
     "error_composition": "final_prediction_error_composition.csv",
     "employer_group_performance": "final_employer_group_performance.csv",
-    "weighted_performance": "final_weighted_performance.csv"
+    "weighted_performance": "final_weighted_performance.csv",
+    "statistical_complexity": "final_statistical_model_complexity.csv",
+    "maximum_likelihood": "final_maximum_likelihood_estimates.csv",
+    "information_criteria": "final_information_criteria.csv",
+    "full_rank_validation": "final_full_rank_validation.csv",
+    "integrated_comparison": "final_integrated_model_comparison.csv",
+    "statistical_selected_skills": "final_statistical_selected_skills.csv"
 }
 
 # Validate required files
@@ -229,8 +235,9 @@ assert np.isfinite(
 # Executive Summary
 
 This study evaluates the feasibility of machine learning
-for salary prediction within the consulting industry,
-with a particular focus on analyst career opportunities.
+and statistical modeling for salary prediction within
+the consulting industry, with a particular focus on
+analyst career opportunities.
 
 The objective is to determine whether job posting
 characteristics, including experience requirements,
@@ -255,17 +262,40 @@ A five-fold employer-grouped cross-validation framework
 is implemented to prevent postings from the same employer
 from appearing in both training and validation datasets.
 
+A supplementary likelihood-based statistical analysis
+is conducted using Maximum Likelihood Estimation (MLE),
+the Akaike Information Criterion (AIC), the Bayesian
+Information Criterion (BIC), and the corrected Akaike
+Information Criterion (AICc).
+
+The statistical analysis evaluates the trade-off between
+in-sample model fit and model complexity, while the
+original cross-validation framework evaluates predictive
+generalization to unseen employers.
+
 ## Key Findings
 
 - Shallow Random Forest achieves the lowest pooled
   out-of-fold prediction error among the evaluated models.
 
-- Its improvement over the mean salary baseline is
-  marginal, indicating limited additional predictive value.
+- Its RMSE improvement over the mean salary baseline
+  is approximately 0.11%, indicating limited additional
+  predictive value.
 
 - All evaluated models produce negative pooled
   out-of-fold R-squared values, indicating weak
   generalization to unseen employers.
+
+- Linear Regression achieves a higher maximized
+  Gaussian log-likelihood than the Mean Salary Baseline
+  (-869.71 versus -892.63).
+
+- AIC favors Linear Regression, while BIC and AICc
+  favor the simpler Mean Salary Baseline.
+
+- Linear Regression achieves an in-sample R-squared
+  of 0.4618 but an out-of-fold R-squared of -0.8846,
+  demonstrating a substantial generalization gap.
 
 - Employer concentration and limited sample size
   substantially constrain model development.
@@ -621,6 +651,151 @@ interpreted as exploratory rather than
 representative of the entire consulting
 labor market.
 
+# Feature Engineering
+
+## Predictor Selection
+
+The feature engineering process is designed to preserve
+interpretable job posting characteristics while minimizing
+data leakage and unnecessary model complexity.
+
+Seven raw predictors are selected for the primary
+modeling analysis.
+
+| Predictor | Description |
+|---|---|
+| MIN_YEARS | Minimum required professional experience |
+| N_SKILLS_CLEAN | Number of retained skill tokens |
+| EXPERIENCE_MISSING | Indicator of missing original experience information |
+| SKILLS_MISSING | Indicator of missing skill information |
+| EDU_LEVEL | Educational requirement category |
+| NAICS6 | Six-digit industry classification |
+| SKILL_TOKENS | Normalized professional skill tokens |
+
+Only observed annual salary values are used as the
+dependent variable.
+
+Imputed salary values and salary-related metadata are
+excluded from the predictors to prevent target leakage.
+
+Employer identifiers are retained exclusively for
+grouped cross-validation rather than as predictive
+features.
+
+Geographic variables are excluded because of substantial
+missingness in the original dataset.
+
+## Feature Transformation
+
+The preprocessing pipeline consists of three components:
+
+- Numerical predictors: median imputation and
+  standardization.
+- Categorical predictors: one-hot encoding.
+- Skill predictors: binary indicators for the five
+  most frequent eligible skills, subject to a minimum
+  frequency of three observations.
+
+During predictive cross-validation, preprocessing
+and skill selection are fitted independently within
+each training fold.
+
+This ensures that validation observations do not
+influence feature selection or preprocessing parameters.
+
+For the supplementary likelihood-based analysis,
+the preprocessing pipeline is fitted separately
+to the complete primary modeling population.
+
+This full-sample transformation produces 19 encoded
+predictors and is used exclusively for in-sample
+statistical model selection.
+
+# Model Methodology and Predictive Performance
+
+## Model Configuration
+
+Four regression approaches are selected to evaluate
+whether increasing model complexity provides meaningful
+improvements over a simple salary benchmark.
+
+| Model | Methodology | Purpose |
+|---|---|---|
+| Mean Salary Baseline | Training-sample mean | Establish a reference benchmark |
+| Linear Regression | Ordinary least squares | Evaluate linear relationships |
+| Ridge Regression | L2 regularization, alpha = 10 | Reduce coefficient instability |
+| Shallow Random Forest | 200 trees, maximum depth = 3, minimum leaf size = 5 | Evaluate nonlinear relationships while restricting complexity |
+
+## Employer-Grouped Cross-Validation
+
+The primary modeling population contains 74 observations
+representing 36 distinct employers.
+
+A five-fold employer-grouped cross-validation design
+is implemented to ensure that postings from the same
+employer do not appear in both the training and
+validation datasets within a fold.
+
+This evaluation framework provides a more conservative
+assessment of predictive generalization than conventional
+random train-test splitting.
+
+## Predictive Evaluation Metrics
+
+Three complementary metrics are used to evaluate
+pooled out-of-fold predictions.
+
+### Root Mean Squared Error (RMSE)
+
+$$
+RMSE = \sqrt{\frac{1}{n}
+\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}
+$$
+
+RMSE penalizes larger prediction errors and is used
+as the primary predictive model comparison metric.
+
+### Mean Absolute Error (MAE)
+
+$$
+MAE = \frac{1}{n}
+\sum_{i=1}^{n}|y_i-\hat{y}_i|
+$$
+
+MAE measures the average absolute prediction error
+in annual salary dollars.
+
+### Coefficient of Determination (R-squared)
+
+$$
+R^2 =
+1 -
+\frac{\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}
+{\sum_{i=1}^{n}(y_i-\bar{y})^2}
+$$
+
+Negative out-of-fold R-squared values indicate that
+the pooled prediction errors exceed those of a
+constant prediction based on the evaluation-sample mean.
+
+## Overall Predictive Performance
+
+Shallow Random Forest achieves the lowest pooled
+out-of-fold RMSE and MAE among the four evaluated models.
+
+However, its improvement over the employer-grouped
+mean salary baseline remains marginal.
+
+All four models produce negative pooled out-of-fold
+R-squared values.
+
+These findings indicate that increasing model complexity
+does not necessarily provide meaningful predictive
+improvements within the available modeling population.
+
+The following cross-validation diagnostics further
+examine model stability, generalization, and potential
+overfitting.
 
 # Cross-Validation Diagnostics
 
@@ -723,6 +898,528 @@ The observed variation across validation
 folds limits confidence in its practical
 generalizability.
 :::
+
+
+
+# Likelihood-Based Statistical Model Selection
+
+## Statistical Analysis Objective
+
+The original predictive evaluation compares four
+regression approaches using employer-grouped
+cross-validation.
+
+To complement RMSE, MAE, and out-of-fold R-squared,
+this study evaluates statistical model fit and
+complexity using:
+
+- Maximum Likelihood Estimation (MLE)
+- Maximized Gaussian Log-Likelihood
+- Akaike Information Criterion (AIC)
+- Bayesian Information Criterion (BIC)
+- Corrected Akaike Information Criterion (AICc)
+
+The objective is to determine whether the improved
+statistical fit of Linear Regression justifies
+its additional model complexity.
+
+## Statistical Methodology and Assumptions
+
+The supplementary statistical analysis uses the
+same 74 observed-salary analyst postings representing
+36 distinct employers.
+
+Two Gaussian regression specifications are evaluated:
+
+1. Intercept-only Mean Salary Baseline.
+2. Multivariable Ordinary Least Squares Linear Regression.
+
+Both models are fitted using the complete primary
+modeling population.
+
+The Gaussian likelihood assumes independent,
+normally distributed errors with constant variance.
+
+These assumptions may not fully represent the
+employer-clustered and heterogeneous structure
+of the available salary data.
+
+Unlike employer-grouped cross-validation,
+the likelihood-based analysis evaluates
+in-sample statistical fit rather than
+predictive performance on unseen employers.
+
+## Maximum Likelihood Estimation
+
+Maximum Likelihood Estimation identifies the
+model parameters that maximize the likelihood
+of observing the available data.
+
+The Gaussian regression model is defined as:
+
+$$
+y_i = \mathbf{x}_i^\top\boldsymbol{\beta}
++ \epsilon_i
+$$
+
+where:
+
+$$
+\epsilon_i \sim \mathcal{N}(0,\sigma^2)
+$$
+
+The Gaussian log-likelihood is:
+
+$$
+\ell(\boldsymbol{\beta},\sigma^2)
+=
+-\frac{n}{2}\log(2\pi\sigma^2)
+-\frac{RSS}{2\sigma^2}
+$$
+
+where:
+
+- $n$ represents the number of observations.
+- $RSS$ represents the residual sum of squares.
+- $\boldsymbol{\beta}$ represents regression coefficients.
+- $\sigma^2$ represents residual variance.
+
+Under the Gaussian error assumption, Ordinary
+Least Squares coefficient estimates also maximize
+the Gaussian likelihood.
+
+The maximum likelihood estimate of residual
+variance is:
+
+$$
+\hat{\sigma}^2_{\mathrm{MLE}}
+=
+\frac{RSS}{n}
+$$
+
+The maximized Gaussian log-likelihood becomes:
+
+$$
+\hat{\ell}
+=
+-\frac{n}{2}
+\left[
+\log(2\pi)
++
+\log\left(\frac{RSS}{n}\right)
++
+1
+\right]
+$$
+
+Higher maximized log-likelihood values indicate
+better in-sample fit when comparing models
+using the same observations and likelihood
+specification.
+
+## Model Complexity and Effective Parameters
+
+The full-sample preprocessing pipeline produces
+19 encoded predictors.
+
+Including the intercept, the Linear Regression
+design matrix contains 20 columns.
+
+However, its effective matrix rank is 18 because
+the complete categorical encoding introduces
+two redundant dimensions.
+
+The effective parameter count is calculated
+using the design matrix rank, with one
+additional parameter for Gaussian residual
+variance.
+
+| Model | Coefficient Parameters | Variance Parameters | Total Parameters |
+|---|---:|---:|---:|
+| Mean Salary Baseline | 1 | 1 | 2 |
+| Linear Regression | 18 | 1 | 19 |
+
+A full-rank equivalent specification is constructed
+by removing two redundant encoded columns.
+
+The validation confirms that the full-rank
+specification preserves fitted values,
+maximized log-likelihood, R-squared,
+AIC, BIC, and AICc.
+
+This prevents redundant categorical encoding
+from artificially inflating the complexity penalty.
+
+## Maximum Likelihood Results
+
+```{python}
+#| label: tbl-statistical-mle-results
+#| tbl-cap: "Gaussian maximum likelihood estimation results."
+
+mle_table = (
+    report_data["integrated_comparison"]
+    .loc[
+        report_data["integrated_comparison"]["AIC"].notna(),
+        [
+            "Model",
+            "Observations",
+            "Parameters",
+            "Max_Log_Likelihood",
+            "In_Sample_RMSE",
+            "In_Sample_R2"
+        ]
+    ]
+    .copy()
+)
+
+mle_table["Parameters"] = (
+    mle_table["Parameters"].astype(int)
+)
+
+mle_table["Max_Log_Likelihood"] = (
+    mle_table["Max_Log_Likelihood"]
+    .map(lambda value: f"{value:,.2f}")
+)
+
+mle_table["In_Sample_RMSE"] = (
+    mle_table["In_Sample_RMSE"]
+    .map(lambda value: f"${value:,.2f}")
+)
+
+mle_table["In_Sample_R2"] = (
+    mle_table["In_Sample_R2"]
+    .map(lambda value: f"{value:.4f}")
+)
+
+mle_table = mle_table.rename(
+    columns={
+        "Observations": "N",
+        "Parameters": "k",
+        "Max_Log_Likelihood": "Log-Likelihood",
+        "In_Sample_RMSE": "RMSE",
+        "In_Sample_R2": "R-squared"
+    }
+)
+
+display(Markdown(
+    mle_table.to_markdown(index=False)
+))
+```
+
+Linear Regression improves the maximized
+Gaussian log-likelihood from -892.63 to -869.71.
+
+Its in-sample RMSE decreases from approximately
+$41,926 to $30,758, while its in-sample
+R-squared increases from zero to 0.4618.
+
+The additional predictors therefore explain
+approximately 46.18% of the observed salary
+variation within the fitted sample.
+
+However, improved in-sample statistical fit
+does not establish predictive generalization.
+
+## Information Criteria
+
+### Akaike Information Criterion
+
+AIC balances maximized model likelihood
+against the number of estimated parameters.
+
+$$
+AIC = -2\hat{\ell} + 2k
+$$
+
+Here, $k$ includes all effective coefficient
+parameters and the Gaussian residual variance.
+
+Lower AIC values indicate a more favorable
+estimated trade-off between fit and complexity.
+
+### Bayesian Information Criterion
+
+BIC introduces a sample-size-dependent
+complexity penalty.
+
+$$
+BIC = -2\hat{\ell} + k\log(n)
+$$
+
+With 74 observations, BIC imposes a stronger
+per-parameter penalty than conventional AIC.
+
+Lower BIC values indicate a preferred model
+under this criterion.
+
+### Corrected Akaike Information Criterion
+
+AICc introduces an additional finite-sample
+complexity correction.
+
+$$
+AICc =
+AIC +
+\frac{2k(k+1)}{n-k-1}
+$$
+
+This correction is particularly relevant
+because the available sample is relatively
+small compared with the number of
+estimated regression parameters.
+
+## Information Criteria Comparison
+
+```{python}
+#| label: tbl-statistical-information-criteria
+#| tbl-cap: "Likelihood-based information criteria comparison. Lower values are preferred."
+
+ic_table = (
+    report_data["integrated_comparison"]
+    .loc[
+        report_data["integrated_comparison"]["AIC"].notna(),
+        ["Model", "Parameters", "AIC", "BIC", "AICc"]
+    ]
+    .copy()
+)
+
+ic_table["Parameters"] = (
+    ic_table["Parameters"].astype(int)
+)
+
+for column in ["AIC", "BIC", "AICc"]:
+    ic_table[column] = (
+        ic_table[column]
+        .map(lambda value: f"{value:,.2f}")
+    )
+
+display(Markdown(
+    ic_table.to_markdown(index=False)
+))
+```
+
+The information criteria produce different
+model preferences.
+
+AIC favors Linear Regression:
+
+- Linear Regression: 1,777.42.
+- Mean Salary Baseline: 1,789.27.
+
+BIC favors the Mean Salary Baseline:
+
+- Mean Salary Baseline: 1,793.87.
+- Linear Regression: 1,821.20.
+
+AICc also favors the Mean Salary Baseline:
+
+- Mean Salary Baseline: 1,789.43.
+- Linear Regression: 1,791.50.
+
+The BIC difference provides substantial
+relative support for the simpler specification.
+
+The AICc difference indicates a more modest
+preference for the baseline.
+
+These results demonstrate that model selection
+depends on the balance between statistical
+fit and the complexity penalty applied
+by each criterion.
+
+![Comparison of delta AIC, BIC, and AICc across Gaussian regression specifications. Lower values indicate stronger relative support within each criterion.](../../_output/final/figures/final_information_criteria_comparison.png){#fig-statistical-information-criteria width=100%}
+
+## Statistical Fit and Predictive Generalization
+
+Linear Regression achieves substantially
+better in-sample statistical fit than
+the Mean Salary Baseline.
+
+However, employer-grouped cross-validation
+reveals a different pattern.
+
+Linear Regression achieves:
+
+- In-sample R-squared: 0.4618.
+- Pooled out-of-fold R-squared: -0.8846.
+
+The difference is consistent with potential
+overfitting and limited transferability
+across employers.
+
+In-sample R-squared measures how well
+the full-sample model explains salary
+variation within the fitted dataset.
+
+Out-of-fold R-squared evaluates predictions
+for employers excluded from model training
+within each validation fold.
+
+The full-sample and cross-validation models
+use separately fitted preprocessing pipelines.
+
+Consequently, this comparison is interpreted
+as a diagnostic of statistical fit versus
+predictive generalization rather than a
+comparison of identical fitted models.
+
+![Comparison of in-sample and employer-grouped out-of-fold R-squared values.](../../_output/final/figures/final_statistical_generalization_gap.png){#fig-statistical-generalization-gap width=100%}
+
+## Integrated Model Comparison
+
+The following tables integrate predictive
+evaluation and likelihood-based statistical
+model selection.
+
+Predictive metrics are available for all
+four regression approaches.
+
+Conventional Gaussian information criteria
+are reported for the two unpenalized
+Gaussian regression specifications.
+
+```{python}
+#| label: tbl-integrated-predictive-performance
+#| tbl-cap: "Employer-grouped out-of-fold predictive performance."
+
+predictive_table = (
+    report_data["integrated_comparison"][
+        ["Model", "OOF_RMSE", "OOF_MAE", "OOF_R2"]
+    ]
+    .copy()
+    .sort_values("OOF_RMSE")
+)
+
+for column in ["OOF_RMSE", "OOF_MAE"]:
+    predictive_table[column] = (
+        predictive_table[column]
+        .map(lambda value: f"${value:,.2f}")
+    )
+
+predictive_table["OOF_R2"] = (
+    predictive_table["OOF_R2"]
+    .map(lambda value: f"{value:.4f}")
+)
+
+predictive_table = predictive_table.rename(
+    columns={
+        "OOF_RMSE": "RMSE",
+        "OOF_MAE": "MAE",
+        "OOF_R2": "R-squared"
+    }
+)
+
+display(Markdown(
+    predictive_table.to_markdown(index=False)
+))
+```
+
+```{python}
+#| label: tbl-integrated-statistical-performance
+#| tbl-cap: "Integrated likelihood-based statistical model comparison."
+
+statistical_table = (
+    report_data["integrated_comparison"][
+        [
+            "Model",
+            "Max_Log_Likelihood",
+            "AIC",
+            "BIC",
+            "AICc"
+        ]
+    ]
+    .copy()
+)
+
+for column in [
+    "Max_Log_Likelihood",
+    "AIC",
+    "BIC",
+    "AICc"
+]:
+    statistical_table[column] = (
+        statistical_table[column]
+        .map(
+            lambda value:
+            f"{value:,.2f}"
+            if pd.notna(value)
+            else "N/A"
+        )
+    )
+
+statistical_table = statistical_table.rename(
+    columns={
+        "Max_Log_Likelihood": "Log-Likelihood"
+    }
+)
+
+display(Markdown(
+    statistical_table.to_markdown(index=False)
+))
+```
+
+Conventional Gaussian information criteria
+are not calculated for Ridge Regression
+because its penalized estimation requires
+an appropriate effective-degrees-of-freedom
+framework.
+
+They are also not calculated for Shallow
+Random Forest because the fitted ensemble
+does not provide the conventional Gaussian
+likelihood and parameter-count specification
+used in this analysis.
+
+N/A indicates that the criteria were not
+evaluated under the current methodology,
+rather than indicating poor model performance.
+
+## Statistical Model Selection Findings
+
+::: {.callout-important}
+## Key Statistical Finding
+
+Linear Regression achieves better in-sample
+Gaussian likelihood and is preferred by AIC.
+
+However, BIC and AICc favor the simpler
+Mean Salary Baseline.
+
+Combined with negative out-of-fold R-squared
+values and the marginal Random Forest
+improvement, these findings provide
+complementary evidence of limited practical
+benefits from increased model complexity.
+:::
+
+The statistical analysis reinforces the
+importance of evaluating model complexity
+alongside predictive accuracy.
+
+Limited sample size, employer concentration,
+and heterogeneous salary distributions
+constrain the reliability of complex
+regression models.
+
+Conventional Gaussian information criteria
+also rely on assumptions that may be
+violated by employer-level dependence
+and nonconstant residual variance.
+
+The statistical findings should therefore
+be interpreted as exploratory model-selection
+evidence rather than definitive confirmation
+of an optimal salary prediction model.
+
+For the Consulting Career Readiness platform,
+descriptive salary benchmarking, skill gap
+assessment, and transparent career readiness
+evaluation remain more appropriate than
+individualized salary forecasting.
+
+The complete supplementary statistical
+methodology and validation are documented
+in `05_statistical_model_selection.ipynb`.
 
 
 # Sensitivity Analysis
@@ -1322,6 +2019,44 @@ Extracted skill information may also
 contain incomplete or context-dependent
 measurements.
 
+
+## Statistical Model Selection Assumptions
+
+The supplementary likelihood-based analysis relies
+on conventional Gaussian regression assumptions,
+including independent errors, normally distributed
+errors, and constant residual variance.
+
+Employer-level dependence and heterogeneous
+salary distributions may violate these assumptions.
+
+The primary modeling population contains only
+74 observations, while the multivariable Gaussian
+regression specification estimates 19 effective
+parameters, including residual variance.
+
+Although the corrected Akaike Information
+Criterion accounts for finite-sample complexity,
+it does not eliminate the limitations associated
+with employer concentration or sample selection.
+
+Conventional likelihood-based information criteria
+are evaluated only for the Mean Salary Baseline
+and unpenalized Linear Regression.
+
+Ridge Regression and Shallow Random Forest
+are evaluated through employer-grouped predictive
+validation rather than directly comparable
+Gaussian information criteria.
+
+The statistical results should therefore be
+interpreted as exploratory evidence rather than
+definitive confirmation of an optimal model.
+
+Information criteria complement, but do not
+replace, out-of-sample predictive evaluation.
+
+
 ## External Validation
 
 Employer-grouped cross-validation provides
@@ -1399,9 +2134,9 @@ deployment.
 
 ## Final Conclusion
 
-This study investigates the feasibility
-of salary prediction as a component of
-a consulting career readiness platform.
+This study investigates the feasibility of
+salary prediction as a component of a
+consulting career readiness platform.
 
 Four regression approaches are evaluated
 using employer-grouped cross-validation:
@@ -1416,9 +2151,34 @@ pooled out-of-fold RMSE and MAE within
 the primary analytical population.
 
 However, its RMSE improvement over the
-mean salary baseline is approximately
+Mean Salary Baseline is approximately
 0.11%, and its pooled out-of-fold
 R-squared remains negative.
+
+The supplementary likelihood-based statistical
+analysis provides additional evidence regarding
+the relationship between model fit and complexity.
+
+Linear Regression improves the maximized
+Gaussian log-likelihood from -892.63 to -869.71
+and achieves an in-sample R-squared of 0.4618.
+
+However, its pooled out-of-fold R-squared
+is -0.8846, indicating a substantial
+gap between statistical fit and predictive
+generalization.
+
+The information criteria produce different
+model preferences:
+
+- AIC favors Linear Regression.
+- BIC favors the Mean Salary Baseline.
+- AICc favors the Mean Salary Baseline.
+
+These findings suggest that improved in-sample
+fit does not necessarily justify additional
+model complexity, particularly when the
+available sample is small and heterogeneous.
 
 Sensitivity analysis, residual diagnostics,
 prediction reliability assessment, and
@@ -1426,34 +2186,36 @@ employer-weighted evaluation provide
 consistent evidence of limited practical
 predictive performance.
 
-Within the early-career analytical
-population, the mean salary baseline
-achieves better RMSE than all evaluated
-machine learning models.
+Within the early-career analytical population,
+the Mean Salary Baseline achieves better
+RMSE than all evaluated machine learning models.
 
-These findings demonstrate that increased
-model complexity does not necessarily
-produce meaningful improvements in
-career-related decision support.
+Taken together, the predictive and statistical
+analyses demonstrate the importance of
+evaluating model complexity, statistical fit,
+and out-of-sample generalization separately.
 
-The principal contribution of this
-analysis is therefore the identification
-of the limitations of salary prediction
-within the available consulting job
-posting dataset.
+The principal contribution of this analysis
+is therefore the identification of the
+limitations of salary prediction within
+the available consulting job posting dataset.
 
 The Consulting Career Readiness platform
-should prioritize descriptive market
-benchmarks, skill gap assessment, and
-transparent career readiness evaluation
-rather than unreliable individualized
-salary forecasts.
+should prioritize descriptive market benchmarks,
+skill gap assessment, and transparent career
+readiness evaluation rather than unreliable
+individualized salary forecasts.
 
 Future research should focus on improving
-data quality, employer diversity, and
-sample representativeness before pursuing
-the practical deployment of predictive
-salary models.
+data quality, employer diversity, and sample
+representativeness before pursuing the
+practical deployment of predictive salary models.
+
+Future model development should continue
+to incorporate likelihood-based statistical
+evaluation, appropriate complexity penalties,
+and employer-independent predictive validation.
+
 
 ---
 

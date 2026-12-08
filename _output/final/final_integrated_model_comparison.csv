@@ -1,0 +1,5 @@
+Model,Observations,OOF_RMSE,OOF_MAE,OOF_R2,Parameters,Max_Log_Likelihood,AIC,BIC,AICc,In_Sample_RMSE,In_Sample_R2,Statistical_Applicability
+Mean Salary Baseline,74,43174.918950840765,33107.655518018015,-0.06045167472230206,2.0,-892.6328511185314,1789.265702237063,1793.8738324234712,1789.43471632157,41926.256775226284,0.0,Applicable: Gaussian intercept-only model
+Linear Regression,74,57556.69264095679,43025.15414488337,-0.8846012763772506,19.0,-869.7107348911188,1777.4214697822376,1821.1987065531168,1791.4955438563118,30758.117913921407,0.46179548669271253,Applicable: Gaussian ordinary least squares
+Ridge Regression,74,47685.304257174284,35327.52934129624,-0.29359085408411123,,,,,,,,Not evaluated: penalized estimation requires a justified generalized information criterion
+Shallow Random Forest,74,43126.24837371241,32222.387185475876,-0.05806215297999051,,,,,,,,Not applicable: no conventional likelihood and parameter-count formulation
